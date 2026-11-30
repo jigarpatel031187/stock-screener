@@ -1106,23 +1106,66 @@ def run_nse_market_lens_screen():
 # ==============================================================================
 # TELEGRAM SENDER
 # ==============================================================================
+def _escape_legacy_md(val) -> str:
+    """Normalizes dynamic text safely for Telegram legacy Markdown without literal backslashes."""
+    s = str(val if val is not None else "")
+    return (
+        s.replace("_", " ")
+        .replace("*", "×")
+        .replace("`", "'")
+        .replace("[", "(")
+        .replace("]", ")")
+    )
+
+
+def _split_telegram_chunks(message_text: str, max_chars: int = 3850, max_bytes: int = 3950):
+    """Splits message cleanly at line boundaries respecting both char and UTF-8 byte caps."""
+    chunks = []
+    curr_lines = []
+    curr_chars = 0
+    curr_bytes = 0
+
+    for raw_line in (message_text or "").strip().splitlines(keepends=True):
+        # Handle pathologically long single lines by slicing safely
+        parts = [raw_line[i : i + max_chars] for i in range(0, len(raw_line), max_chars)] if len(raw_line) > max_chars else [raw_line]
+        for line in parts:
+            lc = len(line)
+            lb = len(line.encode("utf-8"))
+            if curr_lines and (curr_chars + lc > max_chars or curr_bytes + lb > max_bytes):
+                chunks.append("".join(curr_lines).strip())
+                curr_lines = [line]
+                curr_chars = lc
+                curr_bytes = lb
+            else:
+                curr_lines.append(line)
+                curr_chars += lc
+                curr_bytes += lb
+    if curr_lines:
+        tail = "".join(curr_lines).strip()
+        if tail:
+            chunks.append(tail)
+    return chunks
+
+
+def _strip_legacy_md_for_plain(text: str) -> str:
+    """Removes Markdown escape backslashes and inline formatting symbols for readable plain fallback."""
+    return (
+        text.replace("\\_", "_")
+        .replace("\\*", "*")
+        .replace("\\`", "`")
+        .replace("\\[", "[")
+        .replace("`", "")
+    )
+
+
 def send_telegram_alert(message_text: str):
-    """Sends message to Telegram via Bot API, chunking cleanly if over 4000 chars."""
+    """Sends message to Telegram via Bot API with UTF-8 safe chunking and plain-text 400 fallback."""
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         logger.warning("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID environment variables. Skipping alert.")
         return False
 
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-    chunks = []
-    remaining = (message_text or "").strip()
-    while len(remaining) > 3950:
-        cut = remaining.rfind("\n", 0, 3950)
-        if cut < 1500:
-            cut = 3950
-        chunks.append(remaining[:cut])
-        remaining = remaining[cut:].lstrip()
-    if remaining:
-        chunks.append(remaining)
+    chunks = _split_telegram_chunks(message_text)
 
     all_ok = True
     for part in chunks:
@@ -1130,12 +1173,27 @@ def send_telegram_alert(message_text: str):
             "chat_id": TELEGRAM_CHAT_ID,
             "text": part,
             "parse_mode": "Markdown",
-            "disable_web_page_preview": True
+            "disable_web_page_preview": True,
         }
         try:
             response = requests.post(url, json=payload, timeout=20)
             if response.status_code == 200:
                 logger.info("Telegram alert dispatched successfully.")
+                continue
+
+            if response.status_code == 400 and ("parse" in response.text.lower() or "entit" in response.text.lower()):
+                logger.warning(f"Telegram Markdown parse failed ({response.status_code}); retrying chunk as plain text: {response.text}")
+                plain_payload = {
+                    "chat_id": TELEGRAM_CHAT_ID,
+                    "text": _strip_legacy_md_for_plain(part),
+                    "disable_web_page_preview": True,
+                }
+                retry_resp = requests.post(url, json=plain_payload, timeout=20)
+                if retry_resp.status_code == 200:
+                    logger.info("Telegram alert dispatched via plain-text fallback.")
+                    continue
+                logger.error(f"Telegram plain fallback error: {retry_resp.status_code} - {retry_resp.text}")
+                all_ok = False
             else:
                 logger.error(f"Telegram API Error: {response.status_code} - {response.text}")
                 all_ok = False
@@ -1176,7 +1234,7 @@ def build_daily_evening_report(active_breakouts, pre_breakout_squeezes, total_sc
             deliv_str = f" | NSE Delivery: `{stock['delivery_pct']}`" if stock['delivery_pct'] != "N/A" else ""
             pass_badge = " [👑 PASS ALL 7]" if stock.get("pass_all_7") else ""
             b_tag = f" · `{stock['bucket']}`" if stock.get("bucket") else ""
-            msg += f"{idx}. ⏳ *{stock['name']}* (`{stock['symbol']}`){b_tag} — *Score: {stock['halo_score']}/100*{pass_badge}\n"
+            msg += f"{idx}. ⏳ *{_escape_legacy_md(stock['name'])}* (`{stock['symbol']}`){b_tag} — *Score: {stock['halo_score']}/100*{pass_badge}\n"
             msg += f"   • *Current Price:* ₹{stock['price']} (Just `{stock['dist_to_high']}` beneath Pivot ₹{stock['pivot_ref']})\n"
             msg += f"   • ⚡ *CLEAR ACTION:* `👉 BUY ABOVE ₹{stock['entry_trigger']}` (GTT / Buy-Stop Limit)\n"
             msg += f"     ⛔ _DO NOT BUY AT CURRENT PRICE (₹{stock['price']}) — Wait for trigger activation_\n"
@@ -1186,10 +1244,10 @@ def build_daily_evening_report(active_breakouts, pre_breakout_squeezes, total_sc
             msg += f"   • 💎 *RUNNER (30%):* Trail with 20-Day EMA (Ride Multibagger Trend)\n"
             msg += f"   • *Squeeze Health:* BBW: `{stock['bbw_percentile']}` rank | ATR: `{stock['atr_pct']}` | Vol Dry-Up: `{stock['vol_dryup_ratio']}`{deliv_str}\n"
             de_val_str = f"{stock.get('de')}" if stock.get('de') is not None else "N/A"
-            roce_str = f"{stock['roce']}%" if stock.get('roce') != 'N/A' else 'N/A (BFSI)'
+            roce_str = f"{stock['roce']}%" if stock['roce'] != 'N/A' else 'N/A (BFSI)'
             ocf_str = f"{stock['ocf_to_pat']}x" if stock.get('ocf_to_pat') != 'BFSI (N/A)' else 'N/A (BFSI)'
-            msg += f"   • *Fundamentals:* ROE: `{stock['roe']}%` | ROCE: `{roce_str}` | OCF/PAT: `{ocf_str}` | D/E: `{de_val_str}` ({stock.get('sec_category', 'General')})\n"
-            msg += f"   • 💡 *RATIONALE:* _{stock['rationale']}_\n\n"
+            msg += f"   • *Fundamentals:* ROE: `{stock['roe']}%` | ROCE: `{roce_str}` | OCF/PAT: `{ocf_str}` | D/E: `{de_val_str}` ({_escape_legacy_md(stock.get('sec_category', 'General'))})\n"
+            msg += f"   • 💡 *RATIONALE:* _{_escape_legacy_md(stock['rationale'])}_\n\n"
 
     # =========================================================
     # SECTION 2: TRACK A - ACTIVE & CONFIRMED BREAKOUTS
@@ -1205,7 +1263,7 @@ def build_daily_evening_report(active_breakouts, pre_breakout_squeezes, total_sc
             deliv_str = f" | NSE Delivery: *{stock['delivery_pct']}*" if stock['delivery_pct'] != "N/A" else ""
             b_tag = f" · `{stock['bucket']}`" if stock.get("bucket") else ""
             max_chase = round(stock['pivot_ref'] * 1.03, 1)
-            msg += f"{idx}. 💎 *{stock['name']}* (`{stock['symbol']}`){b_tag} — *Score: {stock['breakout_score']}/100*\n"
+            msg += f"{idx}. 💎 *{_escape_legacy_md(stock['name'])}* (`{stock['symbol']}`){b_tag} — *Score: {stock['breakout_score']}/100*\n"
             msg += f"   • *State:* `[{stock['state']}]` | Pivot: ₹{stock['pivot_ref']} (Price: ₹{stock['price']} | `{stock['extension_pct']}` from Pivot)\n"
             msg += f"   • ⚡ *CLEAR ACTION:* `👉 BUY AT CURRENT PRICE (₹{stock['price']})`\n"
             msg += f"     🎯 _Valid Entry Window: ₹{stock['pivot_ref']} to ₹{max_chase} (Max 3% Chase)_\n"
@@ -1218,8 +1276,8 @@ def build_daily_evening_report(active_breakouts, pre_breakout_squeezes, total_sc
             de_val_str = f"{stock.get('de')}" if stock.get('de') is not None else "N/A"
             roce_str = f"{stock['roce']}%" if stock.get('roce') != 'N/A' else 'N/A (BFSI)'
             ocf_str = f"{stock['ocf_to_pat']}x" if stock.get('ocf_to_pat') != 'BFSI (N/A)' else 'N/A (BFSI)'
-            msg += f"   • *Fundamentals:* ROE: `{stock['roe']}%` | ROCE: `{roce_str}` | OCF/PAT: `{ocf_str}` | D/E: `{de_val_str}` ({stock.get('sec_category', 'General')})\n"
-            msg += f"   • 💡 *RATIONALE:* _{stock['rationale']}_\n\n"
+            msg += f"   • *Fundamentals:* ROE: `{stock['roe']}%` | ROCE: `{roce_str}` | OCF/PAT: `{ocf_str}` | D/E: `{de_val_str}` ({_escape_legacy_md(stock.get('sec_category', 'General'))})\n"
+            msg += f"   • 💡 *RATIONALE:* _{_escape_legacy_md(stock['rationale'])}_\n\n"
 
     # Strategy Performance Audit Ledger
     if strategy_metrics:
@@ -1333,20 +1391,45 @@ def main():
     report = build_daily_evening_report(
         active_breakouts, pre_breakout_squeezes, total_scanned=total_scanned, strategy_metrics=strategy_metrics
     )
-    if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
-        success = send_telegram_alert(report)
-        if success:
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+    curr_mkt_date = (trade_plan_payload or {}).get("market_date")
+    prev_sent_mkt_date = (trade_plan_payload or {}).get("telegram_dispatched_market_date")
+    skip_duplicate_schedule = (
+        event_name == "schedule"
+        and bool(curr_mkt_date)
+        and prev_sent_mkt_date == curr_mkt_date
+    )
+
+    if skip_duplicate_schedule:
+        logger.info(
+            f"Skipping duplicate Telegram broadcast for market session {curr_mkt_date} on 'schedule' trigger (already delivered)."
+        )
+    elif TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
+        report_ok = send_telegram_alert(report)
+        if report_ok:
             logger.info("Telegram alert dispatched successfully.")
         else:
-            logger.warning("Telegram alert dispatch failed or skipped.")
+            logger.warning("Telegram alert dispatch failed or partially failed.")
 
+        plan_ok = True
         if trade_plan_payload:
             try:
                 plan_msg = build_daily_trade_plan_telegram(trade_plan_payload)
-                if send_telegram_alert(plan_msg):
+                plan_ok = send_telegram_alert(plan_msg)
+                if plan_ok:
                     logger.info("Telegram daily Trade Plan brief dispatched successfully.")
+                else:
+                    logger.warning("Telegram daily Trade Plan brief dispatch failed or partially failed.")
             except Exception as e:
+                plan_ok = False
                 logger.warning(f"Failed sending Telegram Trade Plan brief: {e}")
+
+        if report_ok and plan_ok and trade_plan_payload and curr_mkt_date:
+            trade_plan_payload["telegram_dispatched_market_date"] = curr_mkt_date
+            try:
+                save_trade_plan_cache(trade_plan_payload)
+            except Exception as e:
+                logger.warning(f"Could not persist telegram_dispatched_market_date: {e}")
     else:
         logger.info("Telegram credentials not configured; skipped Telegram broadcast.")
 

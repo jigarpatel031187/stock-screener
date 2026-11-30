@@ -1057,12 +1057,23 @@ def build_trade_plan_payload(
 
     now_ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
     today_prefix = now_ist.strftime("%b %d, %Y")
+    market_date = str((sector_rotation or {}).get("market_date") or now_ist.strftime("%Y-%m-%d"))
+    raw_mkt_wd = (sector_rotation or {}).get("market_weekday")
+    market_weekday = int(raw_mkt_wd) if raw_mkt_wd is not None else int(now_ist.weekday())
 
-    # Resolve yesterday's baseline for daily delta computation
+    # Resolve yesterday's baseline for daily delta computation (market_date handles delayed runs past midnight IST)
     baseline_prev = prev_trade_plan
     if baseline_prev is None:
         cached_curr = load_trade_plan_cache(TRADE_PLAN_CACHE_PATH)
-        if cached_curr and not str(cached_curr.get("generated_at", "")).startswith(today_prefix):
+        prev_mkt_date = str(cached_curr.get("market_date") or "") if cached_curr else ""
+        is_new_session = (
+            bool(cached_curr)
+            and (
+                (bool(prev_mkt_date) and prev_mkt_date != market_date)
+                or (not prev_mkt_date and not str(cached_curr.get("generated_at", "")).startswith(today_prefix))
+            )
+        )
+        if is_new_session:
             baseline_prev = cached_curr
             try:
                 save_trade_plan_cache(cached_curr, PREV_TRADE_PLAN_PATH)
@@ -1073,6 +1084,13 @@ def build_trade_plan_payload(
 
     payload = {
         "generated_at": now_ist.strftime("%b %d, %Y (%I:%M %p IST)"),
+        "market_date": market_date,
+        "market_weekday": market_weekday,
+        "telegram_dispatched_market_date": (
+            cached_curr.get("telegram_dispatched_market_date")
+            if ("cached_curr" in locals() and cached_curr and not prev_trade_plan)
+            else None
+        ),
         "capital": capital,
         "risk_pct": risk_pct,
         "regime": regime,
@@ -1097,6 +1115,23 @@ def build_trade_plan_payload(
     return payload
 
 
+def _md_safe(val: Any) -> str:
+    """Normalizes dynamic text safely for Telegram legacy Markdown without literal backslashes."""
+    s = str(val if val is not None else "")
+    return (
+        s.replace("_", " ")
+        .replace("*", "×")
+        .replace("`", "'")
+        .replace("[", "(")
+        .replace("]", ")")
+    )
+
+
+def _md_label(val: Any) -> str:
+    """Formats internal SNAKE_CASE enums cleanly for Telegram bold/prose without underscores."""
+    return _md_safe(val).strip()
+
+
 def build_daily_trade_plan_telegram(
     trade_plan: dict,
     prev_trade_plan: Optional[dict] = None,
@@ -1106,11 +1141,18 @@ def build_daily_trade_plan_telegram(
     Smart Telegram Cadence:
       - Mon-Thu (5 PM): Sends ONLY daily changes + rationale across Confirm 1-2M,
         Confirm 8-12M, Common in Both, Open Positions, and Watchlist.
-      - Every Friday Evening: Sends Daily Changes + Full Complete Existing Roster of
-        Common in Both, Confirm 1-2M, Confirm 8-12M, and Open Ledger / 25% Runners.
+      - Every Friday Evening (including delayed post-midnight CI catch-ups for Friday's close):
+        Sends Daily Changes + Full Complete Existing Roster of Common in Both,
+        Confirm 1-2M, Confirm 8-12M, and Open Ledger / 25% Runners.
     """
     now_ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
-    is_friday = (now_ist.weekday() == 4) if force_friday_mode is None else bool(force_friday_mode)
+    mkt_wd = trade_plan.get("market_weekday")
+    if force_friday_mode is not None:
+        is_friday = bool(force_friday_mode)
+    elif mkt_wd is not None:
+        is_friday = (int(mkt_wd) == 4)
+    else:
+        is_friday = (now_ist.weekday() == 4) or (now_ist.weekday() == 5 and now_ist.hour < 12)
 
     reg = trade_plan.get("regime", {})
     aud = trade_plan.get("portfolio_audit", {})
@@ -1120,12 +1162,14 @@ def build_daily_trade_plan_telegram(
     watch = trade_plan.get("watchlist", [])
     diff = compute_trade_plan_diff(trade_plan, prev_trade_plan) if prev_trade_plan is not None else trade_plan.get("diff_summary", {})
     gen_at = trade_plan.get("generated_at", "Live")
+    mkt_date = trade_plan.get("market_date")
+    mkt_suffix = f" [Close {mkt_date}]" if mkt_date else ""
     cap = trade_plan.get("capital", DEFAULT_CAPITAL_INR)
 
     header_title = (
-        f"📅 *FRIDAY FULL WEEKLY TRADE PLAN SUMMARY* | _{gen_at}_"
+        f"📅 *FRIDAY FULL WEEKLY TRADE PLAN SUMMARY* | _{_md_safe(gen_at)}{_md_safe(mkt_suffix)}_"
         if is_friday
-        else f"⚡ *DAILY TRADE PLAN CHANGE BRIEF (5 PM)* | _{gen_at}_"
+        else f"⚡ *DAILY TRADE PLAN CHANGE BRIEF (5 PM)* | _{_md_safe(gen_at)}{_md_safe(mkt_suffix)}_"
     )
     lines = [
         header_title,
@@ -1150,16 +1194,16 @@ def build_daily_trade_plan_telegram(
         for key, label in bucket_titles:
             b = diff.get(key, {})
             for item in b.get("added", [])[:5]:
-                lines.append(f"• *+ ADDED [{label}] `{item['ticker']}`:* {item['reason']}")
+                lines.append(f"• *+ ADDED [{label}]* `{item['ticker']}`: {_md_safe(item['reason'])}")
             for item in b.get("removed", [])[:5]:
-                lines.append(f"• *- REMOVED [{label}] `{item['ticker']}`:* {item['reason']}")
+                lines.append(f"• *- REMOVED [{label}]* `{item['ticker']}`: {_md_safe(item['reason'])}")
         op = diff.get("open_positions", {})
         for item in op.get("added", [])[:5]:
-            lines.append(f"• *+ NEW POSITION `{item['ticker']}`:* {item['reason']}")
+            lines.append(f"• *+ NEW POSITION* `{item['ticker']}`: {_md_safe(item['reason'])}")
         for item in op.get("status_changed", [])[:5]:
-            lines.append(f"• *↻ STATUS SHIFT `{item['ticker']}`:* {item['reason']}")
+            lines.append(f"• *↻ STATUS SHIFT* `{item['ticker']}`: {_md_safe(item['reason'])}")
         for item in op.get("removed", [])[:5]:
-            lines.append(f"• *✓ EXITED `{item['ticker']}`:* {item['reason']}")
+            lines.append(f"• *✓ EXITED* `{item['ticker']}`: {_md_safe(item['reason'])}")
     lines.append("")
 
     # Always flag urgent Open Action triggers (18D Time-Stops, T1 Free-Roll, 25% Runners, Spring Reclaim)
@@ -1171,7 +1215,9 @@ def build_daily_trade_plan_telegram(
         lines.append(f"🛡️ *IMMEDIATE POSITION ACTIONS ({len(urgent_actions)}):*")
         for a in urgent_actions[:6]:
             fr = " [0% Heat]" if a.get("freeRoll") else ""
-            lines.append(f"• `{a['symbol']}` ({a['status']}{fr}): *{a['action']}* @ ₹{a['cmp']} — {a['note']}")
+            lines.append(
+                f"• `{a['symbol']}` (`{a['status']}`{fr}): *{_md_label(a['action'])}* @ ₹{a['cmp']} — {_md_safe(a['note'])}"
+            )
         lines.append("")
 
     # Section B: Friday Full Review of All Existing Rosters
@@ -1193,7 +1239,7 @@ def build_daily_trade_plan_telegram(
             sw = s["swing"]
             w_tag = " `[0.5R WATCH: P1 Sector]`" if s.get("isP1Watch") else f" `[{s['guard']}]`"
             lines.append(
-                f"• `{s['ticker']}` ({s['sectorTier']}->{s['stockTier']} {s['stockScore']}){w_tag}: "
+                f"• `{s['ticker']}` ({_md_label(s['sectorTier'])}->{_md_label(s['stockTier'])} {s['stockScore']}){w_tag}: "
                 f"₹{sw['entryRef']} ({sw['shares']}sh) | GTT SL ₹{sw['hardGttSl']} | EOD SL ₹{sw['softEodSl']}"
             )
         lines.append("")
@@ -1202,7 +1248,7 @@ def build_daily_trade_plan_telegram(
         for c in cores[:10]:
             cr = c["core"]
             lines.append(
-                f"• `{c['ticker']}` (ROE `{cr.get('roe', '--')}%` | P/E `{cr.get('pe', '--')}`): *{c['coreAction']}* "
+                f"• `{c['ticker']}` (ROE `{cr.get('roe', '--')}%` | P/E `{cr.get('pe', '--')}`): *{_md_label(c['coreAction'])}* "
                 f"@ `₹{cr['accumBand']}` ({cr['shares']}sh) | 150DMA SL `₹{cr['structSl']}` | Base `₹{cr['baseTarget']:.0f}`"
             )
         lines.append("")
@@ -1210,7 +1256,7 @@ def build_daily_trade_plan_telegram(
         p2_watch = [w for w in watch if not w.get("isCurated")][:5]
         if p2_watch:
             lines.append(f"📋 *WATCHLIST TOP COILS ({len(watch)} Total — Focus + Early Coils):*")
-            lines.append("• " + ", ".join(f"`{w['ticker']}` ({w['stockTier']} {w['stockScore']})" for w in p2_watch))
+            lines.append("• " + ", ".join(f"`{w['ticker']}` ({_md_label(w['stockTier'])} {w['stockScore']})" for w in p2_watch))
             lines.append("")
     else:
         lines.append(f"📊 *Roster Snapshot:* Common Dual `{len(commons)}` · Confirm 1–2M `{len(swings)}` · Confirm 8–12M `{len(cores)}` · Watchlist `{len(watch)}` _(Full roster sent every Friday 5 PM)_")
