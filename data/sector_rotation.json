@@ -3462,1494 +3462,972 @@
   ],
   "curated_stocks": [
     {
-      "ticker": "ICICIBANK",
-      "name": "ICICI Bank Ltd",
-      "sector": "Financials",
-      "capTier": "NIFTY_50",
-      "desc": "Private Sector Bank L1",
-      "price": 1611.0,
-      "chg": -1.77,
-      "atr14": 41.4,
-      "dma20": 1533.7,
-      "dma150": 1377.4,
-      "swingLow": 1361.4,
-      "fwdPe": 20.06,
-      "secPe": 18.5,
-      "peg": 1.09,
-      "epsCagr": 18.5,
-      "roe": 18.2,
-      "roce": 18.2,
-      "valMethod": "P/B-ROE Gordon Growth",
-      "fairValue": 1860,
-      "verdict": "UNDERVALUED",
-      "stage": "Stage 2A (Breakout)",
-      "fiiQoq": 0.85,
-      "diiQoq": 0.32,
-      "mfNetCr": 1940,
-      "netInstCr": 6270,
-      "smScore": 94,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 323.6,
-      "radius": 105.74,
-      "ipoNatal": "17-Sep-1997 | Jupiter 5H trine natal Meena Moon; Merc Direct fee income",
-      "assigned": "Vina",
-      "isCore": true,
-      "isSwing": true,
-      "cap": 18,
-      "entry": "1589-1630",
-      "sl": 1505,
-      "t1": 1711,
-      "t2": 1820,
-      "base": 1860,
-      "bull": 1980,
-      "kpiStop": "ROA < 1.8% or GNPA > 2.4%",
-      "ema20": 1547.5,
-      "shelfLow5d": 1585.5,
-      "dailyTail": [
-        {
-          "x": 4.21,
-          "y": -2.88
-        },
-        {
-          "x": 3.25,
-          "y": -4.06
-        },
-        {
-          "x": 3.92,
-          "y": -4.06
-        },
-        {
-          "x": 5.93,
-          "y": -2.91
-        },
-        {
-          "x": 7.4,
-          "y": -0.74
-        },
-        {
-          "x": 7.33,
-          "y": 0.9
-        },
-        {
-          "x": 7.39,
-          "y": 2.46
-        },
-        {
-          "x": 7.27,
-          "y": 3.07
-        },
-        {
-          "x": 6.99,
-          "y": 2.28
-        },
-        {
-          "x": 6.81,
-          "y": 0.88
-        },
-        {
-          "x": 6.84,
-          "y": -0.03
-        },
-        {
-          "x": 6.45,
-          "y": -0.91
-        },
-        {
-          "x": 6.38,
-          "y": -1.5
-        },
-        {
-          "x": 5.5,
-          "y": -2.24
-        },
-        {
-          "x": 5.47,
-          "y": -2.66
-        },
-        {
-          "x": 4.62,
-          "y": -3.41
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 2.3,
-          "y": -1.74
-        },
-        {
-          "x": 0.44,
-          "y": -2.06
-        },
-        {
-          "x": -0.69,
-          "y": -2.5
-        },
-        {
-          "x": -0.48,
-          "y": -2.69
-        },
-        {
-          "x": 1.09,
-          "y": -1.94
-        },
-        {
-          "x": 2.43,
-          "y": -0.34
-        },
-        {
-          "x": 4.54,
-          "y": 1.72
-        },
-        {
-          "x": 4.54,
-          "y": 2.75
-        },
-        {
-          "x": 6.17,
-          "y": 3.24
-        },
-        {
-          "x": 6.53,
-          "y": 3.09
-        },
-        {
-          "x": 7.12,
-          "y": 2.35
-        },
-        {
-          "x": 6.31,
-          "y": 1.48
-        }
-      ],
-      "w1": 0.61,
-      "m1": 14.83,
-      "m3": 13.85,
-      "y1": 18.29,
-      "sectorTier": "EXTENDED",
-      "sectorScore": 15,
-      "preExplodeScore": 36,
-      "preExplodeTier": "PHASE_1",
-      "bbwPct": 95.0,
-      "atrDecay": 1.42,
-      "volDryRatio": 0.97,
-      "upDownVol": 2.33,
-      "distHighPct": 2.5,
-      "alphaSec1W": -1.8,
-      "alphaSec1M": -2.03,
-      "stage2Pass": true,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "Near High (2.5%)",
-        "Accum 2.3x",
-        "Stage 2"
-      ]
-    },
-    {
-      "ticker": "HDFCBANK",
-      "name": "HDFC Bank Ltd",
-      "sector": "Financials",
-      "capTier": "NIFTY_50",
-      "desc": "Private Sector Bank L1",
-      "price": 862.0,
-      "chg": 1.87,
-      "atr14": 23.0,
-      "dma20": 781.3,
-      "dma150": 750.7,
-      "swingLow": 669.2,
-      "fwdPe": 16.25,
-      "secPe": 18.5,
-      "peg": 0.98,
-      "epsCagr": 16.5,
-      "roe": 17.5,
-      "roce": 17.5,
-      "valMethod": "P/B-ROE Gordon Growth",
-      "fairValue": 945,
-      "verdict": "UNDERVALUED",
-      "stage": "Stage 2A (Base Turn)",
-      "fiiQoq": 1.15,
-      "diiQoq": -0.4,
-      "mfNetCr": 1120,
-      "netInstCr": 4590,
-      "smScore": 86,
-      "smRegime": "FII + MF Accumulation",
-      "angle": 359.5,
-      "radius": 106.89,
-      "ipoNatal": "19-May-1995 | Jupiter 4H Kendra stabilizes CD ratio; FII inflows",
-      "assigned": "Vina",
-      "isCore": true,
-      "isSwing": false,
-      "cap": 10,
-      "entry": "775-798",
-      "sl": 715,
-      "t1": 875,
-      "t2": 925,
-      "base": 945,
-      "bull": 1020,
-      "kpiStop": "NIM < 3.05% for 2 Qtrs",
-      "ema20": 794.4,
-      "shelfLow5d": 804.2,
-      "dailyTail": [
-        {
-          "x": 0.9,
-          "y": -5.33
-        },
-        {
-          "x": 1.3,
-          "y": -4.17
-        },
-        {
-          "x": 1.88,
-          "y": -2.39
-        },
-        {
-          "x": 3.01,
-          "y": -0.17
-        },
-        {
-          "x": 4.03,
-          "y": 2.38
-        },
-        {
-          "x": 4.77,
-          "y": 4.35
-        },
-        {
-          "x": 5.33,
-          "y": 5.71
-        },
-        {
-          "x": 5.53,
-          "y": 6.17
-        },
-        {
-          "x": 5.99,
-          "y": 5.84
-        },
-        {
-          "x": 6.09,
-          "y": 4.82
-        },
-        {
-          "x": 6.03,
-          "y": 3.48
-        },
-        {
-          "x": 6.02,
-          "y": 2.14
-        },
-        {
-          "x": 6.5,
-          "y": 1.5
-        },
-        {
-          "x": 6.14,
-          "y": 0.41
-        },
-        {
-          "x": 6.39,
-          "y": -0.16
-        },
-        {
-          "x": 6.89,
-          "y": -0.06
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": -0.39,
-          "y": -3.08
-        },
-        {
-          "x": 2.17,
-          "y": -0.76
-        },
-        {
-          "x": 4.54,
-          "y": 1.62
-        },
-        {
-          "x": 6.32,
-          "y": 3.5
-        },
-        {
-          "x": 6.24,
-          "y": 3.94
-        },
-        {
-          "x": 6.43,
-          "y": 3.19
-        },
-        {
-          "x": 5.9,
-          "y": 1.61
-        },
-        {
-          "x": 4.72,
-          "y": -0.48
-        },
-        {
-          "x": 6.1,
-          "y": -1.13
-        },
-        {
-          "x": 6.85,
-          "y": -1.27
-        },
-        {
-          "x": 7.98,
-          "y": -0.69
-        },
-        {
-          "x": 8.56,
-          "y": 0.35
-        }
-      ],
-      "w1": 6.66,
-      "m1": 25.28,
-      "m3": 18.24,
-      "y1": -11.71,
-      "sectorTier": "EXTENDED",
-      "sectorScore": 15,
-      "preExplodeScore": 38,
+      "ticker": "ACUTAAS",
+      "name": "Acutaas Chemicals Ltd.",
+      "sector": "Pharmaceuticals",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 61,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 4079.9,
+      "chg": 2.18,
+      "w1": 2.22,
+      "m1": 21.83,
+      "m3": 28.68,
+      "y1": 138.21,
+      "alpha3m": 21.8,
+      "atr14": 147.4,
+      "dma20": 3914.8,
+      "ema20": 3847.8,
+      "dma150": 3267.5,
+      "swingLow": 3360.5,
+      "shelfLow5d": 3720.2,
+      "angle": 275.2,
+      "radius": 104.49,
+      "signalTag": "TRACK B",
+      "preExplodeScore": 73,
       "preExplodeTier": "EXTENDED",
-      "bbwPct": 95.8,
-      "atrDecay": 1.46,
-      "volDryRatio": 1.23,
-      "upDownVol": 4.35,
-      "distHighPct": 1.1,
-      "alphaSec1W": 4.25,
-      "alphaSec1M": 8.42,
-      "stage2Pass": false,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "Near High (1.1%)",
-        "Accum 4.3x",
-        "+Sec Leader"
-      ]
-    },
-    {
-      "ticker": "INDIANB",
-      "name": "Indian Bank",
-      "sector": "PSU Banks",
-      "capTier": "NIFTY_MID150",
-      "desc": "Public Sector Bank L2",
-      "price": 933.0,
-      "chg": 0.32,
-      "atr14": 24.3,
-      "dma20": 909.0,
-      "dma150": 851.0,
-      "swingLow": 830.0,
-      "fwdPe": 9.39,
-      "secPe": 11.0,
-      "peg": 0.44,
-      "epsCagr": 22.0,
-      "roe": 16.8,
-      "roce": 16.8,
-      "valMethod": "P/B-ROE Gordon Growth",
-      "fairValue": 1165,
-      "verdict": "UNDERVALUED",
-      "stage": "Stage 2B (Momentum)",
-      "fiiQoq": 0.52,
-      "diiQoq": 0.48,
-      "mfNetCr": 680,
-      "netInstCr": 1620,
-      "smScore": 91,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 264.9,
-      "radius": 101.46,
-      "ipoNatal": "01-Mar-2007 | Jupiter + Mars 2H wealth house; pristine asset quality",
-      "assigned": "Vina",
-      "isCore": true,
-      "isSwing": true,
-      "cap": 14,
-      "entry": "925-958",
-      "sl": 868,
-      "t1": 1015,
-      "t2": 1110,
-      "base": 1165,
-      "bull": 1280,
-      "kpiStop": "NNPA > 0.35%",
-      "ema20": 912.6,
-      "shelfLow5d": 920.2,
-      "dailyTail": [
-        {
-          "x": 2.27,
-          "y": -2.68
-        },
-        {
-          "x": 0.22,
-          "y": -4.53
-        },
-        {
-          "x": -0.18,
-          "y": -6.14
-        },
-        {
-          "x": -0.45,
-          "y": -7.38
-        },
-        {
-          "x": 0.91,
-          "y": -6.8
-        },
-        {
-          "x": 1.49,
-          "y": -4.78
-        },
-        {
-          "x": 2.25,
-          "y": -1.8
-        },
-        {
-          "x": 2.32,
-          "y": 0.5
-        },
-        {
-          "x": 2.28,
-          "y": 2.21
-        },
-        {
-          "x": 2.22,
-          "y": 2.49
-        },
-        {
-          "x": 2.6,
-          "y": 2.55
-        },
-        {
-          "x": 2.76,
-          "y": 2.22
-        },
-        {
-          "x": 2.53,
-          "y": 1.81
-        },
-        {
-          "x": 2.06,
-          "y": 1.24
-        },
-        {
-          "x": 0.82,
-          "y": 0.12
-        },
-        {
-          "x": -0.13,
-          "y": -1.45
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 0.51,
-          "y": 3.3
-        },
-        {
-          "x": 0.32,
-          "y": 2.68
-        },
-        {
-          "x": 0.32,
-          "y": 1.99
-        },
-        {
-          "x": -0.0,
-          "y": 1.03
-        },
-        {
-          "x": 1.74,
-          "y": 1.2
-        },
-        {
-          "x": 3.9,
-          "y": 2.38
-        },
-        {
-          "x": 6.48,
-          "y": 4.18
-        },
-        {
-          "x": 7.65,
-          "y": 5.72
-        },
-        {
-          "x": 6.33,
-          "y": 5.18
-        },
-        {
-          "x": 6.16,
-          "y": 3.71
-        },
-        {
-          "x": 5.88,
-          "y": 0.58
-        },
-        {
-          "x": 4.67,
-          "y": -4.84
-        }
-      ],
-      "w1": -0.43,
-      "m1": 12.41,
-      "m3": 7.19,
-      "y1": 7.44,
-      "sectorTier": "EXTENDED",
-      "sectorScore": 15,
-      "preExplodeScore": 36,
-      "preExplodeTier": "PHASE_1",
-      "bbwPct": 93.3,
-      "atrDecay": 1.03,
-      "volDryRatio": 1.02,
-      "upDownVol": 4.76,
-      "distHighPct": 3.3,
-      "alphaSec1W": -0.29,
-      "alphaSec1M": -5.33,
+      "bbwPct": 16.7,
+      "atrDecay": 1.0,
+      "volDryRatio": 0.63,
+      "upDownVol": 1.99,
+      "distHighPct": 1.2,
+      "alphaSec1W": -0.94,
+      "alphaSec1M": 8.96,
       "stage2Pass": true,
       "confluence": "STANDARD",
       "preExplodeReasons": [
-        "Near High (3.3%)",
-        "Accum 4.8x",
+        "BBW 17% Squeeze",
+        "Near High (1.2%)",
+        "Accum 2.0x",
+        "VolDry 0.63x",
         "Stage 2"
       ]
     },
     {
-      "ticker": "BSE",
-      "name": "BSE Limited",
-      "sector": "Capital Markets",
-      "capTier": "NIFTY_MID150",
-      "desc": "Asia's Oldest Stock Exchange L1",
-      "price": 3990.4,
-      "chg": 5.7,
-      "atr14": 127.5,
-      "dma20": 3749.5,
-      "dma150": 3629.1,
-      "swingLow": 3375.1,
-      "fwdPe": 50.51,
-      "secPe": 42.0,
-      "peg": 1.06,
-      "epsCagr": 42.0,
-      "roe": 46.0,
-      "roce": 52.4,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 4445,
-      "verdict": "GROWTH PREMIUM / GARP",
-      "stage": "Stage 2B (Breakout)",
-      "fiiQoq": 1.48,
-      "diiQoq": 0.76,
-      "mfNetCr": 1180,
-      "netInstCr": 2740,
-      "smScore": 95,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 285.3,
-      "radius": 106.16,
-      "ipoNatal": "03-Feb-2017 | Jupiter Leo 5H trine natal Mesha Moon; Merc Direct ADTO",
-      "assigned": "Kritika",
-      "isCore": true,
-      "isSwing": true,
-      "cap": 15,
-      "entry": "3712-3780",
-      "sl": 3490,
-      "t1": 4150,
-      "t2": 4445,
-      "base": 4445,
-      "bull": 4800,
-      "kpiStop": "Options ADTO -15% QoQ",
-      "ema20": 3734.1,
-      "shelfLow5d": 3694.0,
-      "dailyTail": [
-        {
-          "x": 6.79,
-          "y": -1.82
-        },
-        {
-          "x": 6.24,
-          "y": -2.52
-        },
-        {
-          "x": 6.3,
-          "y": -2.96
-        },
-        {
-          "x": 6.09,
-          "y": -3.35
-        },
-        {
-          "x": 5.83,
-          "y": -3.38
-        },
-        {
-          "x": 5.77,
-          "y": -3.52
-        },
-        {
-          "x": 5.55,
-          "y": -3.36
-        },
-        {
-          "x": 5.51,
-          "y": -3.3
-        },
-        {
-          "x": 5.13,
-          "y": -3.35
-        },
-        {
-          "x": 4.61,
-          "y": -3.52
-        },
-        {
-          "x": 3.78,
-          "y": -4.11
-        },
-        {
-          "x": 2.94,
-          "y": -4.86
-        },
-        {
-          "x": 2.16,
-          "y": -5.75
-        },
-        {
-          "x": 1.66,
-          "y": -6.31
-        },
-        {
-          "x": 1.08,
-          "y": -6.62
-        },
-        {
-          "x": 1.63,
-          "y": -5.94
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": -5.22,
-          "y": 1.67
-        },
-        {
-          "x": -4.93,
-          "y": 2.4
-        },
-        {
-          "x": -4.7,
-          "y": 2.65
-        },
-        {
-          "x": -4.49,
-          "y": 2.6
-        },
-        {
-          "x": -3.4,
-          "y": 2.75
-        },
-        {
-          "x": -2.58,
-          "y": 3.17
-        },
-        {
-          "x": -1.99,
-          "y": 3.7
-        },
-        {
-          "x": -0.84,
-          "y": 4.53
-        },
-        {
-          "x": 0.07,
-          "y": 4.94
-        },
-        {
-          "x": 1.04,
-          "y": 5.09
-        },
-        {
-          "x": 1.04,
-          "y": 4.82
-        },
-        {
-          "x": 1.98,
-          "y": 4.46
-        }
-      ],
-      "w1": 6.25,
-      "m1": 18.8,
-      "m3": 20.46,
-      "y1": 41.17,
-      "sectorTier": "EXTENDED",
-      "sectorScore": 27,
-      "preExplodeScore": 43,
-      "preExplodeTier": "PHASE_1",
-      "bbwPct": 89.2,
-      "atrDecay": 1.09,
-      "volDryRatio": 0.88,
-      "upDownVol": 2.04,
+      "ticker": "ACE",
+      "name": "Action Construction Equipment Ltd.",
+      "sector": "Capital Goods",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 50,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 1295.0,
+      "chg": 8.79,
+      "w1": 8.9,
+      "m1": 28.05,
+      "m3": 11.15,
+      "y1": 33.54,
+      "alpha3m": 4.27,
+      "atr14": 44.9,
+      "dma20": 1138.8,
+      "ema20": 1166.4,
+      "dma150": 1050.3,
+      "swingLow": 982.2,
+      "shelfLow5d": 1156.2,
+      "angle": 102.0,
+      "radius": 102.02,
+      "signalTag": "TRACK A",
+      "preExplodeScore": 71,
+      "preExplodeTier": "EXTENDED",
+      "bbwPct": 92.5,
+      "atrDecay": 1.08,
+      "volDryRatio": 1.7,
+      "upDownVol": 6.01,
       "distHighPct": 0.3,
-      "alphaSec1W": 3.81,
-      "alphaSec1M": 0.13,
-      "stage2Pass": false,
+      "alphaSec1W": 9.96,
+      "alphaSec1M": 25.72,
+      "stage2Pass": true,
       "confluence": "STANDARD",
       "preExplodeReasons": [
         "Near High (0.3%)",
-        "Accum 2.0x",
-        "+Sec Leader"
-      ]
-    },
-    {
-      "ticker": "NSE",
-      "name": "NSE India Ltd",
-      "sector": "Capital Markets",
-      "capTier": "NIFTY_NEXT50",
-      "desc": "India's Premier Market Venue L1",
-      "price": 2307.0,
-      "chg": 4.43,
-      "atr14": 48.0,
-      "dma20": 2145.0,
-      "dma150": 1920.0,
-      "swingLow": 1822.0,
-      "fwdPe": 52.09,
-      "secPe": 42.0,
-      "peg": 1.24,
-      "epsCagr": 34.0,
-      "roe": 46.0,
-      "roce": 54.0,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 2540,
-      "verdict": "FAIRLY VALUED",
-      "stage": "Stage 2A (Accumulation)",
-      "fiiQoq": 0.92,
-      "diiQoq": 0.38,
-      "mfNetCr": 1540,
-      "netInstCr": 4070,
-      "smScore": 90,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 24,
-      "radius": 112,
-      "ipoNatal": "04-Nov-1994 | Mercury Direct transiting natal Tula Sun drives volumes",
-      "assigned": "Kritika",
-      "isCore": true,
-      "isSwing": false,
-      "cap": 10,
-      "entry": "1950-2080",
-      "sl": 1750,
-      "t1": 2380,
-      "t2": 2540,
-      "base": 2540,
-      "bull": 2750,
-      "kpiStop": "Anchor Unlock Supply Dip"
-    },
-    {
-      "ticker": "BHARTIARTL",
-      "name": "Bharti Airtel Ltd",
-      "sector": "Telecom",
-      "capTier": "NIFTY_50",
-      "desc": "Telecom Core Operator L1",
-      "price": 2102.5,
-      "chg": -0.71,
-      "atr14": 44.7,
-      "dma20": 2082.1,
-      "dma150": 1888.5,
-      "swingLow": 1910.6,
-      "fwdPe": 41.64,
-      "secPe": 31.0,
-      "peg": 1.18,
-      "epsCagr": 28.5,
-      "roe": 16.8,
-      "roce": 15.4,
-      "valMethod": "EV/EBITDA + DCF",
-      "fairValue": 2490,
-      "verdict": "GROWTH PREMIUM / GARP",
-      "stage": "Stage 2A (Uptrend)",
-      "fiiQoq": 0.64,
-      "diiQoq": 0.29,
-      "mfNetCr": 1410,
-      "netInstCr": 3820,
-      "smScore": 89,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 277.4,
-      "radius": 102.47,
-      "ipoNatal": "18-Feb-2002 | Rahu Aquarius over natal Sun accelerates 5G ARPU cycle",
-      "assigned": "Kritika",
-      "isCore": true,
-      "isSwing": true,
-      "cap": 14,
-      "entry": "2109-2155",
-      "sl": 2010,
-      "t1": 2320,
-      "t2": 2480,
-      "base": 2490,
-      "bull": 2980,
-      "kpiStop": "India ARPU < \u20b9265",
-      "ema20": 2074.1,
-      "shelfLow5d": 2107.0,
-      "dailyTail": [
-        {
-          "x": 9.08,
-          "y": -0.99
-        },
-        {
-          "x": 8.48,
-          "y": -1.93
-        },
-        {
-          "x": 7.17,
-          "y": -2.83
-        },
-        {
-          "x": 6.48,
-          "y": -3.44
-        },
-        {
-          "x": 5.27,
-          "y": -3.96
-        },
-        {
-          "x": 4.52,
-          "y": -4.54
-        },
-        {
-          "x": 3.6,
-          "y": -5.04
-        },
-        {
-          "x": 3.11,
-          "y": -5.05
-        },
-        {
-          "x": 3.26,
-          "y": -4.74
-        },
-        {
-          "x": 3.02,
-          "y": -4.14
-        },
-        {
-          "x": 2.9,
-          "y": -3.47
-        },
-        {
-          "x": 2.58,
-          "y": -2.78
-        },
-        {
-          "x": 2.28,
-          "y": -2.24
-        },
-        {
-          "x": 1.95,
-          "y": -2.05
-        },
-        {
-          "x": 1.19,
-          "y": -2.12
-        },
-        {
-          "x": 0.32,
-          "y": -2.45
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": -0.11,
-          "y": -8.59
-        },
-        {
-          "x": 2.14,
-          "y": -7.75
-        },
-        {
-          "x": -0.0,
-          "y": -6.43
-        },
-        {
-          "x": -0.54,
-          "y": -4.64
-        },
-        {
-          "x": 1.99,
-          "y": -2.14
-        },
-        {
-          "x": 5.89,
-          "y": 0.04
-        },
-        {
-          "x": 9.28,
-          "y": 3.52
-        },
-        {
-          "x": 10.58,
-          "y": 5.92
-        },
-        {
-          "x": 10.03,
-          "y": 5.79
-        },
-        {
-          "x": 8.39,
-          "y": 3.52
-        },
-        {
-          "x": 7.43,
-          "y": 0.53
-        },
-        {
-          "x": 5.43,
-          "y": -2.47
-        }
-      ],
-      "w1": -1.38,
-      "m1": 9.65,
-      "m3": 8.66,
-      "y1": -0.94,
-      "sectorTier": "NEUTRAL",
-      "sectorScore": 22,
-      "preExplodeScore": 49,
-      "preExplodeTier": "PHASE_1",
-      "bbwPct": 83.3,
-      "atrDecay": 0.98,
-      "volDryRatio": 0.66,
-      "upDownVol": 1.26,
-      "distHighPct": 3.2,
-      "alphaSec1W": 3.94,
-      "alphaSec1M": 15.52,
-      "stage2Pass": true,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "Near High (3.2%)",
-        "VolDry 0.66x",
+        "Accum 6.0x",
+        "RRG Improving (E)",
         "+Sec Leader",
         "Stage 2"
       ]
     },
     {
-      "ticker": "TANLA",
-      "name": "Tanla Platforms Ltd",
-      "sector": "Telecom",
+      "ticker": "CHOICEIN",
+      "name": "Choice International Ltd.",
+      "sector": "PSU Banks",
+      "sectorTier": "EXTENDED",
+      "sectorScore": 15,
       "capTier": "NIFTY_SML250",
-      "desc": "Enterprise CPaaS Platform L3",
-      "price": 624.7,
-      "chg": -3.82,
-      "atr14": 34.3,
-      "dma20": 665.1,
-      "dma150": 550.6,
-      "swingLow": 560.4,
-      "fwdPe": 15.45,
-      "secPe": 26.0,
-      "peg": 0.75,
-      "epsCagr": 21.8,
-      "roe": 26.3,
-      "roce": 31.2,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 860,
-      "verdict": "UNDERVALUED",
-      "stage": "Stage 2A (Re-Rating)",
-      "fiiQoq": 0.44,
-      "diiQoq": 0.35,
-      "mfNetCr": 210,
-      "netInstCr": 480,
-      "smScore": 84,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 275.0,
-      "radius": 106.51,
-      "ipoNatal": "05-Jan-2007 | Mercury 4H Kendra + Jupiter 2H favors CPaaS margins",
-      "assigned": "Kritika",
-      "isCore": true,
-      "isSwing": true,
-      "cap": 10,
-      "entry": "642-678",
-      "sl": 618,
-      "t1": 760,
-      "t2": 860,
-      "base": 860,
-      "bull": 980,
-      "kpiStop": "Platform OPM < 22%",
-      "ema20": 651.6,
-      "shelfLow5d": 642.5,
-      "dailyTail": [
-        {
-          "x": 8.59,
-          "y": 1.92
-        },
-        {
-          "x": 8.24,
-          "y": 1.47
-        },
-        {
-          "x": 7.53,
-          "y": 0.59
-        },
-        {
-          "x": 6.7,
-          "y": -0.55
-        },
-        {
-          "x": 5.89,
-          "y": -1.81
-        },
-        {
-          "x": 5.86,
-          "y": -2.68
-        },
-        {
-          "x": 6.22,
-          "y": -2.89
-        },
-        {
-          "x": 6.4,
-          "y": -2.6
-        },
-        {
-          "x": 5.88,
-          "y": -2.26
-        },
-        {
-          "x": 5.49,
-          "y": -1.86
-        },
-        {
-          "x": 4.98,
-          "y": -1.88
-        },
-        {
-          "x": 4.0,
-          "y": -2.63
-        },
-        {
-          "x": 2.99,
-          "y": -3.83
-        },
-        {
-          "x": 2.6,
-          "y": -4.67
-        },
-        {
-          "x": 1.69,
-          "y": -5.56
-        },
-        {
-          "x": 0.57,
-          "y": -6.49
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": -3.01,
-          "y": -5.63
-        },
-        {
-          "x": -4.95,
-          "y": -6.06
-        },
-        {
-          "x": -6.05,
-          "y": -5.86
-        },
-        {
-          "x": -6.26,
-          "y": -5.02
-        },
-        {
-          "x": -5.55,
-          "y": -3.58
-        },
-        {
-          "x": -2.32,
-          "y": -0.84
-        },
-        {
-          "x": 0.61,
-          "y": 2.6
-        },
-        {
-          "x": 4.89,
-          "y": 6.88
-        },
-        {
-          "x": 6.12,
-          "y": 9.52
-        },
-        {
-          "x": 8.37,
-          "y": 9.74
-        },
-        {
-          "x": 6.24,
-          "y": 7.69
-        },
-        {
-          "x": 3.62,
-          "y": 4.21
-        }
-      ],
-      "w1": -10.51,
-      "m1": 11.08,
-      "m3": 11.75,
-      "y1": 4.95,
-      "sectorTier": "NEUTRAL",
-      "sectorScore": 22,
-      "preExplodeScore": 35,
-      "preExplodeTier": "PHASE_1",
-      "bbwPct": 78.3,
-      "atrDecay": 1.35,
-      "volDryRatio": 0.5,
-      "upDownVol": 1.47,
-      "distHighPct": 15.5,
-      "alphaSec1W": -5.19,
-      "alphaSec1M": 16.95,
+      "bucket": "Smallcap 250",
+      "price": 760.7,
+      "chg": 1.66,
+      "w1": 6.42,
+      "m1": 8.98,
+      "m3": -4.63,
+      "y1": -2.96,
+      "alpha3m": -11.51,
+      "atr14": 17.0,
+      "dma20": 737.3,
+      "ema20": 736.3,
+      "dma150": 741.4,
+      "swingLow": 692.0,
+      "shelfLow5d": 709.5,
+      "angle": 135.6,
+      "radius": 106.6,
+      "signalTag": null,
+      "preExplodeScore": 85,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 7.5,
+      "atrDecay": 0.85,
+      "volDryRatio": 0.74,
+      "upDownVol": 1.9,
+      "distHighPct": 4.8,
+      "alphaSec1W": 6.56,
+      "alphaSec1M": -8.76,
       "stage2Pass": true,
-      "confluence": "STANDARD",
+      "confluence": "SOLO_ALPHA",
       "preExplodeReasons": [
-        "Accum 1.5x",
-        "Stage 2"
+        "BBW 8% Squeeze",
+        "ATR 0.85x",
+        "Near High (4.8%)",
+        "Accum 1.9x",
+        "VolDry 0.74x"
       ]
     },
     {
-      "ticker": "INDUSTOWER",
-      "name": "Indus Towers Ltd",
-      "sector": "Telecom",
-      "capTier": "NIFTY_MID150",
-      "desc": "Telecom Tower Infrastructure L1",
-      "price": 379.0,
-      "chg": -0.73,
-      "atr14": 9.4,
-      "dma20": 386.1,
-      "dma150": 386.7,
-      "swingLow": 370.0,
-      "fwdPe": 14.04,
-      "secPe": 18.0,
-      "peg": 0.78,
-      "epsCagr": 18.4,
-      "roe": 31.0,
-      "roce": 24.5,
-      "valMethod": "EV/EBITDA + DCF",
-      "fairValue": 448,
-      "verdict": "UNDERVALUED",
-      "stage": "Stage 2A (Yield Base)",
-      "fiiQoq": 0.31,
-      "diiQoq": -0.18,
-      "mfNetCr": 145,
-      "netInstCr": 290,
-      "smScore": 78,
-      "smRegime": "FII + MF Accumulation",
-      "angle": 196.1,
-      "radius": 109.29,
-      "ipoNatal": "28-Dec-2012 | Mercury trine natal Mithuna Moon supports FCF recovery",
-      "assigned": "Kritika",
-      "isCore": true,
-      "isSwing": false,
-      "cap": 8,
-      "entry": "376-386",
-      "sl": 356,
-      "t1": 425,
-      "t2": 448,
-      "base": 448,
-      "bull": 480,
-      "kpiStop": "Tenancy Ratio -5%",
-      "ema20": 385.5,
-      "shelfLow5d": 376.7,
-      "dailyTail": [
-        {
-          "x": 1.57,
-          "y": -6.6
-        },
-        {
-          "x": 0.56,
-          "y": -7.29
-        },
-        {
-          "x": -1.25,
-          "y": -8.66
-        },
-        {
-          "x": -3.09,
-          "y": -10.02
-        },
-        {
-          "x": -4.69,
-          "y": -11.06
-        },
-        {
-          "x": -5.07,
-          "y": -11.26
-        },
-        {
-          "x": -6.5,
-          "y": -11.27
-        },
-        {
-          "x": -6.44,
-          "y": -9.99
-        },
-        {
-          "x": -6.29,
-          "y": -8.05
-        },
-        {
-          "x": -6.52,
-          "y": -6.07
-        },
-        {
-          "x": -6.38,
-          "y": -4.51
-        },
-        {
-          "x": -6.99,
-          "y": -3.02
-        },
-        {
-          "x": -7.65,
-          "y": -2.4
-        },
-        {
-          "x": -8.13,
-          "y": -2.29
-        },
-        {
-          "x": -8.53,
-          "y": -2.3
-        },
-        {
-          "x": -8.93,
-          "y": -2.57
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": -0.58,
-          "y": 4.09
-        },
-        {
-          "x": 0.1,
-          "y": 4.37
-        },
-        {
-          "x": 1.08,
-          "y": 4.5
-        },
-        {
-          "x": 3.57,
-          "y": 5.07
-        },
-        {
-          "x": 6.12,
-          "y": 5.43
-        },
-        {
-          "x": 6.65,
-          "y": 5.39
-        },
-        {
-          "x": 7.41,
-          "y": 5.22
-        },
-        {
-          "x": 6.43,
-          "y": 3.9
-        },
-        {
-          "x": 3.78,
-          "y": 0.48
-        },
-        {
-          "x": 2.93,
-          "y": -3.51
-        },
-        {
-          "x": 1.17,
-          "y": -7.5
-        },
-        {
-          "x": -0.47,
-          "y": -8.85
-        }
-      ],
-      "w1": -3.22,
-      "m1": -2.57,
-      "m3": 1.27,
-      "y1": -2.22,
-      "sectorTier": "NEUTRAL",
-      "sectorScore": 22,
-      "preExplodeScore": 16,
-      "preExplodeTier": "NEUTRAL",
-      "bbwPct": 41.7,
-      "atrDecay": 0.98,
-      "volDryRatio": 0.69,
-      "upDownVol": 0.64,
-      "distHighPct": 5.8,
-      "alphaSec1W": 2.1,
-      "alphaSec1M": 3.3,
-      "stage2Pass": false,
-      "confluence": "STANDARD",
+      "ticker": "BEML",
+      "name": "BEML Ltd.",
+      "sector": "Capital Goods",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 50,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 2040.2,
+      "chg": -0.05,
+      "w1": 0.99,
+      "m1": 10.6,
+      "m3": 7.17,
+      "y1": 4.05,
+      "alpha3m": 0.29,
+      "atr14": 82.9,
+      "dma20": 2036.4,
+      "ema20": 2028.7,
+      "dma150": 1885.2,
+      "swingLow": 1859.0,
+      "shelfLow5d": 1996.0,
+      "angle": 166.0,
+      "radius": 106.64,
+      "signalTag": null,
+      "preExplodeScore": 84,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 13.3,
+      "atrDecay": 0.95,
+      "volDryRatio": 0.41,
+      "upDownVol": 3.63,
+      "distHighPct": 8.8,
+      "alphaSec1W": 2.05,
+      "alphaSec1M": 8.27,
+      "stage2Pass": true,
+      "confluence": "DUAL_CONFLUENCE",
       "preExplodeReasons": [
-        "Near High (5.8%)",
+        "BBW 13% Squeeze",
+        "Accum 3.6x",
+        "VolDry 0.41x",
+        "RRG Improving (N)",
         "+Sec Leader"
       ]
     },
     {
-      "ticker": "LTTS",
-      "name": "L&T Technology Services",
-      "sector": "IT",
+      "ticker": "GLAND",
+      "name": "Gland Pharma Ltd.",
+      "sector": "Pharmaceuticals",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 61,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 3370.8,
+      "chg": 0.67,
+      "w1": 4.34,
+      "m1": 18.53,
+      "m3": 20.32,
+      "y1": 87.09,
+      "alpha3m": 13.44,
+      "atr14": 100.1,
+      "dma20": 3231.7,
+      "ema20": 3234.8,
+      "dma150": 2613.0,
+      "swingLow": 2858.9,
+      "shelfLow5d": 3208.7,
+      "angle": 172.5,
+      "radius": 105.69,
+      "signalTag": null,
+      "preExplodeScore": 75,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 57.5,
+      "atrDecay": 0.93,
+      "volDryRatio": 0.47,
+      "upDownVol": 2.86,
+      "distHighPct": 1.7,
+      "alphaSec1W": 1.18,
+      "alphaSec1M": 5.66,
+      "stage2Pass": true,
+      "confluence": "DUAL_CONFLUENCE",
+      "preExplodeReasons": [
+        "Near High (1.7%)",
+        "Accum 2.9x",
+        "VolDry 0.47x",
+        "RRG Improving (NE)",
+        "+Sec Leader"
+      ]
+    },
+    {
+      "ticker": "NAUKRI",
+      "name": "Info Edge (India) Ltd.",
+      "sector": "FMCG & Consumer",
+      "sectorTier": "EXTENDED",
+      "sectorScore": 42,
       "capTier": "NIFTY_MID150",
-      "desc": "Engineering R&D Services L3",
+      "bucket": "Midcap 150",
+      "price": 1229.0,
+      "chg": 0.74,
+      "w1": 6.41,
+      "m1": 2.96,
+      "m3": -8.67,
+      "y1": -6.35,
+      "alpha3m": -15.55,
+      "atr14": 34.3,
+      "dma20": 1186.2,
+      "ema20": 1193.6,
+      "dma150": 1149.5,
+      "swingLow": 1135.6,
+      "shelfLow5d": 1140.0,
+      "angle": 124.4,
+      "radius": 108.19,
+      "signalTag": null,
+      "preExplodeScore": 74,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 11.7,
+      "atrDecay": 0.92,
+      "volDryRatio": 0.87,
+      "upDownVol": 1.68,
+      "distHighPct": 6.9,
+      "alphaSec1W": 1.99,
+      "alphaSec1M": -13.1,
+      "stage2Pass": true,
+      "confluence": "SOLO_ALPHA",
+      "preExplodeReasons": [
+        "BBW 12% Squeeze",
+        "Accum 1.7x",
+        "RRG Improving (NE)",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "SUDEEPPHRM",
+      "name": "Sudeep Pharma Ltd.",
+      "sector": "Chemicals",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 50,
+      "capTier": "NIFTY_MIC250",
+      "bucket": "Microcap 250",
+      "price": 1302.6,
+      "chg": 4.3,
+      "w1": 8.35,
+      "m1": 32.51,
+      "m3": 15.16,
+      "y1": 68.56,
+      "alpha3m": 8.28,
+      "atr14": 68.9,
+      "dma20": 1181.3,
+      "ema20": 1186.9,
+      "dma150": 958.1,
+      "swingLow": 973.9,
+      "shelfLow5d": 1112.4,
+      "angle": 94.8,
+      "radius": 102.64,
+      "signalTag": null,
+      "preExplodeScore": 73,
+      "preExplodeTier": "EXTENDED",
+      "bbwPct": 21.7,
+      "atrDecay": 1.17,
+      "volDryRatio": 1.41,
+      "upDownVol": 2.1,
+      "distHighPct": 2.4,
+      "alphaSec1W": 8.8,
+      "alphaSec1M": 27.6,
+      "stage2Pass": true,
+      "confluence": "STANDARD",
+      "preExplodeReasons": [
+        "BBW 22% Squeeze",
+        "Near High (2.4%)",
+        "Accum 2.1x",
+        "RRG Improving (NE)",
+        "+Sec Leader"
+      ]
+    },
+    {
+      "ticker": "PWL",
+      "name": "Physicswallah Ltd.",
+      "sector": "FMCG & Consumer",
+      "sectorTier": "EXTENDED",
+      "sectorScore": 42,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 136.38,
+      "chg": 0.53,
+      "w1": 6.45,
+      "m1": 9.24,
+      "m3": 12.28,
+      "y1": -12.15,
+      "alpha3m": 5.4,
+      "atr14": 6.1,
+      "dma20": 131.4,
+      "ema20": 132.5,
+      "dma150": 123.8,
+      "swingLow": 123.7,
+      "shelfLow5d": 126.6,
+      "angle": 126.8,
+      "radius": 103.97,
+      "signalTag": null,
+      "preExplodeScore": 72,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 5.8,
+      "atrDecay": 0.91,
+      "volDryRatio": 1.91,
+      "upDownVol": 4.36,
+      "distHighPct": 5.9,
+      "alphaSec1W": 2.03,
+      "alphaSec1M": -6.82,
+      "stage2Pass": true,
+      "confluence": "SOLO_ALPHA",
+      "preExplodeReasons": [
+        "BBW 6% Squeeze",
+        "Near High (5.9%)",
+        "Accum 4.4x",
+        "RRG Improving (N)",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "PERSISTENT",
+      "name": "Persistent Systems Ltd.",
+      "sector": "IT",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 63,
+      "capTier": "NIFTY_MID150",
+      "bucket": "Midcap 150",
+      "price": 6200.0,
+      "chg": 1.31,
+      "w1": 5.86,
+      "m1": 5.98,
+      "m3": 8.89,
+      "y1": 2.7,
+      "alpha3m": 2.01,
+      "atr14": 176.4,
+      "dma20": 6027.6,
+      "ema20": 6004.5,
+      "dma150": 5347.4,
+      "swingLow": 5650.0,
+      "shelfLow5d": 5768.0,
+      "angle": 155.8,
+      "radius": 105.49,
+      "signalTag": null,
+      "preExplodeScore": 72,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 8.3,
+      "atrDecay": 0.93,
+      "volDryRatio": 1.52,
+      "upDownVol": 1.38,
+      "distHighPct": 3.4,
+      "alphaSec1W": -0.94,
+      "alphaSec1M": 2.53,
+      "stage2Pass": true,
+      "confluence": "DUAL_CONFLUENCE",
+      "preExplodeReasons": [
+        "BBW 8% Squeeze",
+        "Near High (3.4%)",
+        "Accum 1.4x",
+        "RRG Improving (N)",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "AEGISLOG",
+      "name": "Aegis Logistics Ltd.",
+      "sector": "Energy & Power",
+      "sectorTier": "NEUTRAL",
+      "sectorScore": 12,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 1211.2,
+      "chg": 1.92,
+      "w1": 2.94,
+      "m1": -6.19,
+      "m3": -9.71,
+      "y1": 52.79,
+      "alpha3m": -16.59,
+      "atr14": 50.4,
+      "dma20": 1186.7,
+      "ema20": 1211.3,
+      "dma150": 1143.8,
+      "swingLow": 1080.2,
+      "shelfLow5d": 1140.0,
+      "angle": 153.1,
+      "radius": 105.35,
+      "signalTag": null,
+      "preExplodeScore": 72,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 0.8,
+      "atrDecay": 0.8,
+      "volDryRatio": 0.41,
+      "upDownVol": 1.99,
+      "distHighPct": 20.8,
+      "alphaSec1W": 3.21,
+      "alphaSec1M": -11.5,
+      "stage2Pass": false,
+      "confluence": "SOLO_ALPHA",
+      "preExplodeReasons": [
+        "BBW 1% Squeeze",
+        "ATR 0.80x",
+        "Accum 2.0x",
+        "VolDry 0.41x",
+        "RRG Improving (E)"
+      ]
+    },
+    {
+      "ticker": "ZENSARTECH",
+      "name": "Zensar Technolgies Ltd.",
+      "sector": "IT",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 63,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 554.5,
+      "chg": 4.03,
+      "w1": 5.15,
+      "m1": 9.74,
+      "m3": 16.27,
+      "y1": -19.02,
+      "alpha3m": 9.39,
+      "atr14": 20.7,
+      "dma20": 539.9,
+      "ema20": 531.2,
+      "dma150": 486.0,
+      "swingLow": 491.0,
+      "shelfLow5d": 510.0,
+      "angle": 256.0,
+      "radius": 104.59,
+      "signalTag": null,
+      "preExplodeScore": 70,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 35.0,
+      "atrDecay": 1.11,
+      "volDryRatio": 0.56,
+      "upDownVol": 2.02,
+      "distHighPct": 4.7,
+      "alphaSec1W": -1.65,
+      "alphaSec1M": 6.29,
+      "stage2Pass": true,
+      "confluence": "DUAL_CONFLUENCE",
+      "preExplodeReasons": [
+        "Near High (4.7%)",
+        "Accum 2.0x",
+        "VolDry 0.56x",
+        "Bottom Turn (N)",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "TCS",
+      "name": "Tata Consultancy Services Ltd.",
+      "sector": "IT",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 63,
+      "capTier": "NIFTY_NEXT50",
+      "bucket": "Largecap 100",
+      "price": 2640.3,
+      "chg": 4.89,
+      "w1": 10.96,
+      "m1": 4.15,
+      "m3": 16.21,
+      "y1": -10.78,
+      "alpha3m": 9.33,
+      "atr14": 72.0,
+      "dma20": 2459.8,
+      "ema20": 2444.3,
+      "dma150": 2274.9,
+      "swingLow": 2317.0,
+      "shelfLow5d": 2317.0,
+      "angle": 191.2,
+      "radius": 101.85,
+      "signalTag": null,
+      "preExplodeScore": 70,
+      "preExplodeTier": "EXTENDED",
+      "bbwPct": 20.0,
+      "atrDecay": 1.0,
+      "volDryRatio": 1.3,
+      "upDownVol": 1.68,
+      "distHighPct": 0.0,
+      "alphaSec1W": 4.16,
+      "alphaSec1M": 0.7,
+      "stage2Pass": true,
+      "confluence": "STANDARD",
+      "preExplodeReasons": [
+        "BBW 20% Squeeze",
+        "Near High (0.0%)",
+        "Accum 1.7x",
+        "Bottom Turn (NE)",
+        "+Sec Leader"
+      ]
+    },
+    {
+      "ticker": "PTCIL",
+      "name": "PTC Industries Ltd.",
+      "sector": "Capital Goods",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 50,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 24875.0,
+      "chg": 2.03,
+      "w1": 4.85,
+      "m1": 7.27,
+      "m3": 14.78,
+      "y1": 43.59,
+      "alpha3m": 7.9,
+      "atr14": 833.9,
+      "dma20": 24226.2,
+      "ema20": 24205.2,
+      "dma150": 20129.3,
+      "swingLow": 23220.0,
+      "shelfLow5d": 23605.0,
+      "angle": 149.2,
+      "radius": 107.47,
+      "signalTag": null,
+      "preExplodeScore": 70,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 2.5,
+      "atrDecay": 0.91,
+      "volDryRatio": 1.06,
+      "upDownVol": 1.31,
+      "distHighPct": 4.6,
+      "alphaSec1W": 5.91,
+      "alphaSec1M": 4.94,
+      "stage2Pass": true,
+      "confluence": "DUAL_CONFLUENCE",
+      "preExplodeReasons": [
+        "BBW 2% Squeeze",
+        "Near High (4.6%)",
+        "RRG Improving (NE)",
+        "+Sec Leader",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "ANTHEM",
+      "name": "Anthem Biosciences Ltd.",
+      "sector": "Pharmaceuticals",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 61,
+      "capTier": "NIFTY_MID150",
+      "bucket": "Midcap 150",
+      "price": 975.5,
+      "chg": 0.75,
+      "w1": 6.69,
+      "m1": 18.64,
+      "m3": 10.43,
+      "y1": 48.29,
+      "alpha3m": 3.55,
+      "atr14": 27.6,
+      "dma20": 912.4,
+      "ema20": 921.7,
+      "dma150": 832.5,
+      "swingLow": 815.8,
+      "shelfLow5d": 907.5,
+      "angle": 90.5,
+      "radius": 103.37,
+      "signalTag": null,
+      "preExplodeScore": 70,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 91.7,
+      "atrDecay": 0.95,
+      "volDryRatio": 0.89,
+      "upDownVol": 2.9,
+      "distHighPct": 1.4,
+      "alphaSec1W": 3.53,
+      "alphaSec1M": 5.77,
+      "stage2Pass": true,
+      "confluence": "DUAL_CONFLUENCE",
+      "preExplodeReasons": [
+        "Near High (1.4%)",
+        "Accum 2.9x",
+        "RRG Improving (NE)",
+        "+Sec Leader",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "SAGILITY",
+      "name": "Sagility Ltd.",
+      "sector": "IT",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 63,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 46.6,
+      "chg": 1.59,
+      "w1": 3.21,
+      "m1": 5.07,
+      "m3": 8.16,
+      "y1": -8.15,
+      "alpha3m": 1.28,
+      "atr14": 1.2,
+      "dma20": 44.2,
+      "ema20": 44.7,
+      "dma150": 42.8,
+      "swingLow": 41.8,
+      "shelfLow5d": 43.8,
+      "angle": 125.8,
+      "radius": 106.52,
+      "signalTag": null,
+      "preExplodeScore": 70,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 70.0,
+      "atrDecay": 0.86,
+      "volDryRatio": 0.45,
+      "upDownVol": 2.53,
+      "distHighPct": 0.8,
+      "alphaSec1W": -3.59,
+      "alphaSec1M": 1.62,
+      "stage2Pass": true,
+      "confluence": "DUAL_CONFLUENCE",
+      "preExplodeReasons": [
+        "Near High (0.8%)",
+        "Accum 2.5x",
+        "VolDry 0.45x",
+        "RRG Improving (E)",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "LTM",
+      "name": "LTM Ltd.",
+      "sector": "IT",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 63,
+      "capTier": "NIFTY_NEXT50",
+      "bucket": "Largecap 100",
+      "price": 4406.7,
+      "chg": 3.2,
+      "w1": 8.14,
+      "m1": 8.14,
+      "m3": -2.06,
+      "y1": -21.96,
+      "alpha3m": -8.94,
+      "atr14": 140.3,
+      "dma20": 4222.4,
+      "ema20": 4216.8,
+      "dma150": 4173.7,
+      "swingLow": 3926.0,
+      "shelfLow5d": 4002.5,
+      "angle": 168.2,
+      "radius": 104.17,
+      "signalTag": null,
+      "preExplodeScore": 70,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 10.8,
+      "atrDecay": 0.94,
+      "volDryRatio": 1.34,
+      "upDownVol": 1.23,
+      "distHighPct": 3.0,
+      "alphaSec1W": 1.34,
+      "alphaSec1M": 4.69,
+      "stage2Pass": true,
+      "confluence": "DUAL_CONFLUENCE",
+      "preExplodeReasons": [
+        "BBW 11% Squeeze",
+        "Near High (3.0%)",
+        "RRG Improving (NE)",
+        "+Sec Leader",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "CPPLUS",
+      "name": "Aditya Infotech Ltd.",
+      "sector": "Capital Goods",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 50,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 4235.0,
+      "chg": 0.72,
+      "w1": 7.44,
+      "m1": 9.51,
+      "m3": 23.85,
+      "y1": 152.09,
+      "alpha3m": 16.97,
+      "atr14": 166.3,
+      "dma20": 4051.3,
+      "ema20": 4064.0,
+      "dma150": 3481.6,
+      "swingLow": 3619.3,
+      "shelfLow5d": 3928.0,
+      "angle": 187.5,
+      "radius": 104.55,
+      "signalTag": null,
+      "preExplodeScore": 69,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 19.2,
+      "atrDecay": 0.82,
+      "volDryRatio": 0.58,
+      "upDownVol": 0.97,
+      "distHighPct": 8.3,
+      "alphaSec1W": 8.5,
+      "alphaSec1M": 7.18,
+      "stage2Pass": true,
+      "confluence": "DUAL_CONFLUENCE",
+      "preExplodeReasons": [
+        "BBW 19% Squeeze",
+        "ATR 0.82x",
+        "VolDry 0.58x",
+        "Bottom Turn (NE)",
+        "+Sec Leader"
+      ]
+    },
+    {
+      "ticker": "GLAXO",
+      "name": "Glaxosmithkline Pharmaceuticals Ltd.",
+      "sector": "Pharmaceuticals",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 61,
+      "capTier": "NIFTY_MID150",
+      "bucket": "Midcap 150",
+      "price": 2779.8,
+      "chg": 2.42,
+      "w1": 5.37,
+      "m1": 13.65,
+      "m3": -5.18,
+      "y1": 14.58,
+      "alpha3m": -12.06,
+      "atr14": 87.3,
+      "dma20": 2627.5,
+      "ema20": 2656.9,
+      "dma150": 2550.2,
+      "swingLow": 2435.3,
+      "shelfLow5d": 2595.9,
+      "angle": 107.0,
+      "radius": 103.86,
+      "signalTag": null,
+      "preExplodeScore": 68,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 56.7,
+      "atrDecay": 1.09,
+      "volDryRatio": 0.72,
+      "upDownVol": 2.72,
+      "distHighPct": 6.9,
+      "alphaSec1W": 2.21,
+      "alphaSec1M": 0.78,
+      "stage2Pass": true,
+      "confluence": "DUAL_CONFLUENCE",
+      "preExplodeReasons": [
+        "Accum 2.7x",
+        "VolDry 0.72x",
+        "RRG Improving (NE)",
+        "+Sec Leader",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "WAKEFIT",
+      "name": "Wakefit Innovations Ltd.",
+      "sector": "Consumer Durables",
+      "sectorTier": "NEUTRAL",
+      "sectorScore": 28,
+      "capTier": "NIFTY_MIC250",
+      "bucket": "Microcap 250",
+      "price": 135.94,
+      "chg": 2.04,
+      "w1": 1.49,
+      "m1": 1.93,
+      "m3": -1.36,
+      "y1": -29.3,
+      "alpha3m": -8.24,
+      "atr14": 4.2,
+      "dma20": 136.0,
+      "ema20": 135.7,
+      "dma150": 133.9,
+      "swingLow": 131.4,
+      "shelfLow5d": 132.1,
+      "angle": 169.2,
+      "radius": 105.3,
+      "signalTag": null,
+      "preExplodeScore": 67,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 0.8,
+      "atrDecay": 0.74,
+      "volDryRatio": 0.61,
+      "upDownVol": 1.89,
+      "distHighPct": 14.1,
+      "alphaSec1W": -1.61,
+      "alphaSec1M": -12.63,
+      "stage2Pass": false,
+      "confluence": "SOLO_ALPHA",
+      "preExplodeReasons": [
+        "BBW 1% Squeeze",
+        "ATR 0.74x",
+        "Accum 1.9x",
+        "VolDry 0.61x",
+        "RRG Improving (NE)"
+      ]
+    },
+    {
+      "ticker": "WELSPUNLIV",
+      "name": "Welspun Living Ltd.",
+      "sector": "Textiles",
+      "sectorTier": "PHASE_1",
+      "sectorScore": 41,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 280.35,
+      "chg": 1.37,
+      "w1": 9.52,
+      "m1": 34.16,
+      "m3": 47.22,
+      "y1": 99.06,
+      "alpha3m": 40.34,
+      "atr14": 13.8,
+      "dma20": 251.2,
+      "ema20": 253.6,
+      "dma150": 183.8,
+      "swingLow": 204.8,
+      "shelfLow5d": 249.5,
+      "angle": 137.1,
+      "radius": 102.09,
+      "signalTag": null,
+      "preExplodeScore": 66,
+      "preExplodeTier": "EXTENDED",
+      "bbwPct": 78.3,
+      "atrDecay": 1.35,
+      "volDryRatio": 0.79,
+      "upDownVol": 4.48,
+      "distHighPct": 1.5,
+      "alphaSec1W": 9.28,
+      "alphaSec1M": 18.39,
+      "stage2Pass": true,
+      "confluence": "STANDARD",
+      "preExplodeReasons": [
+        "Near High (1.5%)",
+        "Accum 4.5x",
+        "RRG Improving (NE)",
+        "+Sec Leader",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "EPL",
+      "name": "EPL Ltd.",
+      "sector": "Capital Goods",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 50,
+      "capTier": "NIFTY_MIC250",
+      "bucket": "Microcap 250",
+      "price": 235.72,
+      "chg": -0.08,
+      "w1": 1.91,
+      "m1": 6.4,
+      "m3": -10.54,
+      "y1": 18.02,
+      "alpha3m": -17.42,
+      "atr14": 8.6,
+      "dma20": 229.5,
+      "ema20": 232.3,
+      "dma150": 232.3,
+      "swingLow": 211.6,
+      "shelfLow5d": 227.1,
+      "angle": 142.2,
+      "radius": 104.37,
+      "signalTag": null,
+      "preExplodeScore": 66,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 75.8,
+      "atrDecay": 1.06,
+      "volDryRatio": 0.83,
+      "upDownVol": 1.39,
+      "distHighPct": 3.7,
+      "alphaSec1W": 2.97,
+      "alphaSec1M": 4.07,
+      "stage2Pass": true,
+      "confluence": "DUAL_CONFLUENCE",
+      "preExplodeReasons": [
+        "Near High (3.7%)",
+        "Accum 1.4x",
+        "RRG Improving (E)",
+        "+Sec Leader",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "CUPID",
+      "name": "Cupid Ltd.",
+      "sector": "FMCG & Consumer",
+      "sectorTier": "EXTENDED",
+      "sectorScore": 42,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 371.1,
+      "chg": 1.3,
+      "w1": 2.18,
+      "m1": 18.17,
+      "m3": 29.57,
+      "y1": 491.56,
+      "alpha3m": 22.69,
+      "atr14": 14.8,
+      "dma20": 351.8,
+      "ema20": 354.7,
+      "dma150": 239.0,
+      "swingLow": 309.0,
+      "shelfLow5d": 356.6,
+      "angle": 172.7,
+      "radius": 103.55,
+      "signalTag": null,
+      "preExplodeScore": 65,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 35.8,
+      "atrDecay": 0.86,
+      "volDryRatio": 0.61,
+      "upDownVol": 1.28,
+      "distHighPct": 5.6,
+      "alphaSec1W": -2.24,
+      "alphaSec1M": 2.11,
+      "stage2Pass": true,
+      "confluence": "SOLO_ALPHA",
+      "preExplodeReasons": [
+        "Near High (5.6%)",
+        "VolDry 0.61x",
+        "Stage 2"
+      ]
+    },
+    {
+      "ticker": "LTTS",
+      "name": "L&T Technology Services Ltd.",
+      "sector": "IT",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 63,
+      "capTier": "NIFTY_MID150",
+      "bucket": "Midcap 150",
       "price": 4245.2,
       "chg": 1.61,
-      "atr14": 113.5,
-      "dma20": 4192.9,
-      "dma150": 3534.7,
-      "swingLow": 3995.1,
-      "fwdPe": 28.87,
-      "secPe": 28.5,
-      "peg": 1.35,
-      "epsCagr": 21.5,
-      "roe": 26.7,
-      "roce": 32.8,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 4750,
-      "verdict": "GROWTH PREMIUM / GARP",
-      "stage": "Stage 2B (Breakout)",
-      "fiiQoq": 0.56,
-      "diiQoq": 0.31,
-      "mfNetCr": 410,
-      "netInstCr": 930,
-      "smScore": 88,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 235.9,
-      "radius": 102.84,
-      "ipoNatal": "23-Sep-2016 | Mercury Direct Swati 2H strengthens ER&D mobility deals",
-      "assigned": "Kritika",
-      "isCore": false,
-      "isSwing": true,
-      "cap": 12,
-      "entry": "4035-4105",
-      "sl": 3840,
-      "t1": 4410,
-      "t2": 4750,
-      "base": 4750,
-      "bull": 5100,
-      "kpiStop": "CC Rev Growth < 10%",
-      "ema20": 4112.0,
-      "shelfLow5d": 4001.0,
-      "dailyTail": [
-        {
-          "x": 8.46,
-          "y": -3.52
-        },
-        {
-          "x": 7.06,
-          "y": -4.51
-        },
-        {
-          "x": 5.95,
-          "y": -5.23
-        },
-        {
-          "x": 5.01,
-          "y": -5.82
-        },
-        {
-          "x": 3.97,
-          "y": -6.11
-        },
-        {
-          "x": 3.08,
-          "y": -6.13
-        },
-        {
-          "x": 2.42,
-          "y": -5.8
-        },
-        {
-          "x": 1.86,
-          "y": -5.32
-        },
-        {
-          "x": 1.31,
-          "y": -4.83
-        },
-        {
-          "x": 0.75,
-          "y": -4.3
-        },
-        {
-          "x": 0.03,
-          "y": -3.88
-        },
-        {
-          "x": -0.86,
-          "y": -3.67
-        },
-        {
-          "x": -1.51,
-          "y": -3.55
-        },
-        {
-          "x": -1.39,
-          "y": -3.22
-        },
-        {
-          "x": -1.6,
-          "y": -2.86
-        },
-        {
-          "x": -1.59,
-          "y": -2.35
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 4.34,
-          "y": -2.98
-        },
-        {
-          "x": 3.55,
-          "y": -5.03
-        },
-        {
-          "x": 1.51,
-          "y": -7.16
-        },
-        {
-          "x": 2.68,
-          "y": -7.1
-        },
-        {
-          "x": 3.38,
-          "y": -5.52
-        },
-        {
-          "x": 8.56,
-          "y": -0.33
-        },
-        {
-          "x": 12.32,
-          "y": 6.76
-        },
-        {
-          "x": 12.92,
-          "y": 9.2
-        },
-        {
-          "x": 10.32,
-          "y": 8.13
-        },
-        {
-          "x": 8.21,
-          "y": 3.75
-        },
-        {
-          "x": 5.78,
-          "y": -2.19
-        },
-        {
-          "x": 4.79,
-          "y": -6.12
-        }
-      ],
       "w1": 3.65,
       "m1": 5.72,
       "m3": 19.02,
       "y1": 5.89,
-      "sectorTier": "PHASE_2",
-      "sectorScore": 63,
+      "alpha3m": 12.14,
+      "atr14": 113.5,
+      "dma20": 4192.9,
+      "ema20": 4112.0,
+      "dma150": 3534.7,
+      "swingLow": 3995.1,
+      "shelfLow5d": 4001.0,
+      "angle": 235.9,
+      "radius": 102.84,
+      "signalTag": null,
       "preExplodeScore": 65,
       "preExplodeTier": "PHASE_3",
       "bbwPct": 11.7,
@@ -4970,2746 +4448,300 @@
       ]
     },
     {
-      "ticker": "COFORGE",
-      "name": "Coforge Limited",
-      "sector": "IT",
+      "ticker": "JSWINFRA",
+      "name": "JSW Infrastructure Ltd.",
+      "sector": "Services & Logistics",
+      "sectorTier": "PHASE_1",
+      "sectorScore": 45,
       "capTier": "NIFTY_MID150",
-      "desc": "Mid-Cap Digital IT Leader L2",
-      "price": 2000.0,
-      "chg": -2.91,
-      "atr14": 81.0,
-      "dma20": 2045.0,
-      "dma150": 1673.0,
-      "swingLow": 1903.8,
-      "fwdPe": 37.61,
-      "secPe": 32.0,
-      "peg": 1.25,
-      "epsCagr": 28.6,
-      "roe": 23.5,
-      "roce": 27.4,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 2580,
-      "verdict": "GROWTH PREMIUM / GARP",
-      "stage": "Stage 2B (Leadership)",
-      "fiiQoq": 1.35,
-      "diiQoq": 0.48,
-      "mfNetCr": 890,
-      "netInstCr": 2100,
-      "smScore": 93,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 165.0,
-      "radius": 105.99,
-      "ipoNatal": "30-Aug-2004 | Jupiter + Mars over natal Simha Sun ignites deal TCV",
-      "assigned": "Kritika",
-      "isCore": true,
-      "isSwing": true,
-      "cap": 15,
-      "entry": "2026-2135",
-      "sl": 1935,
-      "t1": 2350,
-      "t2": 2580,
-      "base": 2580,
-      "bull": 2850,
-      "kpiStop": "Adj. EBIT < 15.0%",
-      "ema20": 2030.2,
-      "shelfLow5d": 2011.2,
-      "dailyTail": [
-        {
-          "x": 0.84,
-          "y": 0.88
-        },
-        {
-          "x": 0.21,
-          "y": 0.62
-        },
-        {
-          "x": -0.58,
-          "y": 0.3
-        },
-        {
-          "x": -1.5,
-          "y": -0.77
-        },
-        {
-          "x": -2.66,
-          "y": -2.55
-        },
-        {
-          "x": -4.07,
-          "y": -4.34
-        },
-        {
-          "x": -5.02,
-          "y": -5.62
-        },
-        {
-          "x": -5.63,
-          "y": -6.24
-        },
-        {
-          "x": -6.24,
-          "y": -6.35
-        },
-        {
-          "x": -6.35,
-          "y": -5.76
-        },
-        {
-          "x": -6.12,
-          "y": -4.43
-        },
-        {
-          "x": -6.19,
-          "y": -3.09
-        },
-        {
-          "x": -5.89,
-          "y": -1.7
-        },
-        {
-          "x": -4.77,
-          "y": 0.2
-        },
-        {
-          "x": -5.0,
-          "y": 1.37
-        },
-        {
-          "x": -5.79,
-          "y": 1.55
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 5.03,
-          "y": -4.94
-        },
-        {
-          "x": 4.16,
-          "y": -6.23
-        },
-        {
-          "x": 3.12,
-          "y": -7.15
-        },
-        {
-          "x": 2.83,
-          "y": -7.15
-        },
-        {
-          "x": 2.66,
-          "y": -6.47
-        },
-        {
-          "x": 2.6,
-          "y": -5.52
-        },
-        {
-          "x": 2.46,
-          "y": -4.32
-        },
-        {
-          "x": 2.92,
-          "y": -3.06
-        },
-        {
-          "x": 1.85,
-          "y": -2.78
-        },
-        {
-          "x": -0.05,
-          "y": -3.68
-        },
-        {
-          "x": -1.5,
-          "y": -4.89
-        },
-        {
-          "x": -3.74,
-          "y": -7.1
-        }
-      ],
-      "w1": -2.39,
-      "m1": 0.35,
-      "m3": 6.78,
-      "y1": 12.62,
-      "sectorTier": "PHASE_2",
-      "sectorScore": 63,
-      "preExplodeScore": 40,
-      "preExplodeTier": "PHASE_1",
-      "bbwPct": 0.8,
-      "atrDecay": 1.17,
-      "volDryRatio": 1.83,
-      "upDownVol": 0.9,
-      "distHighPct": 8.5,
-      "alphaSec1W": -9.19,
-      "alphaSec1M": -3.1,
+      "bucket": "Midcap 150",
+      "price": 365.65,
+      "chg": 2.24,
+      "w1": 7.94,
+      "m1": 15.18,
+      "m3": 7.48,
+      "y1": 32.81,
+      "alpha3m": 0.6,
+      "atr14": 9.9,
+      "dma20": 338.1,
+      "ema20": 342.4,
+      "dma150": 319.6,
+      "swingLow": 302.5,
+      "shelfLow5d": 333.5,
+      "angle": 115.1,
+      "radius": 104.08,
+      "signalTag": null,
+      "preExplodeScore": 65,
+      "preExplodeTier": "EXTENDED",
+      "bbwPct": 78.3,
+      "atrDecay": 0.94,
+      "volDryRatio": 1.41,
+      "upDownVol": 2.99,
+      "distHighPct": 2.6,
+      "alphaSec1W": 8.54,
+      "alphaSec1M": 9.02,
       "stage2Pass": true,
       "confluence": "STANDARD",
       "preExplodeReasons": [
-        "BBW 1% Squeeze",
+        "Near High (2.6%)",
+        "Accum 3.0x",
+        "RRG Improving (NE)",
+        "+Sec Leader",
         "Stage 2"
       ]
     },
     {
-      "ticker": "TECHM",
-      "name": "Tech Mahindra Ltd",
-      "sector": "IT",
-      "capTier": "NIFTY_50",
-      "desc": "IT Margin Turnaround L1",
-      "price": 1854.7,
-      "chg": 2.97,
-      "atr14": 45.1,
-      "dma20": 1783.6,
-      "dma150": 1541.8,
-      "swingLow": 1698.5,
-      "fwdPe": 28.84,
-      "secPe": 26.0,
-      "peg": 1.04,
-      "epsCagr": 24.0,
-      "roe": 16.2,
-      "roce": 19.8,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 2110,
-      "verdict": "UNDERVALUED",
-      "stage": "Stage 2A (Turnaround)",
-      "fiiQoq": 0.88,
-      "diiQoq": -0.25,
-      "mfNetCr": 390,
-      "netInstCr": 900,
-      "smScore": 83,
-      "smRegime": "FII + MF Accumulation",
-      "angle": 202.3,
-      "radius": 103.48,
-      "ipoNatal": "28-Aug-2006 | Mercury Direct over natal Tula Moon accelerates Fortius",
-      "assigned": "Kritika",
-      "isCore": false,
-      "isSwing": true,
-      "cap": 10,
-      "entry": "1693-1765",
-      "sl": 1645,
-      "t1": 1880,
-      "t2": 2110,
-      "base": 2110,
-      "bull": 2350,
-      "kpiStop": "EBIT Trajectory < 14.5%",
-      "ema20": 1767.6,
-      "shelfLow5d": 1698.5,
-      "dailyTail": [
-        {
-          "x": 5.59,
-          "y": -3.13
-        },
-        {
-          "x": 4.42,
-          "y": -4.08
-        },
-        {
-          "x": 3.49,
-          "y": -4.58
-        },
-        {
-          "x": 2.61,
-          "y": -4.95
-        },
-        {
-          "x": 1.52,
-          "y": -5.21
-        },
-        {
-          "x": 0.32,
-          "y": -5.4
-        },
-        {
-          "x": -0.84,
-          "y": -5.48
-        },
-        {
-          "x": -1.73,
-          "y": -5.49
-        },
-        {
-          "x": -2.3,
-          "y": -5.34
-        },
-        {
-          "x": -2.91,
-          "y": -5.04
-        },
-        {
-          "x": -3.32,
-          "y": -4.54
-        },
-        {
-          "x": -4.07,
-          "y": -4.05
-        },
-        {
-          "x": -4.48,
-          "y": -3.55
-        },
-        {
-          "x": -4.19,
-          "y": -2.92
-        },
-        {
-          "x": -3.92,
-          "y": -2.19
-        },
-        {
-          "x": -3.22,
-          "y": -1.32
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 3.71,
-          "y": -3.49
-        },
-        {
-          "x": 2.51,
-          "y": -5.03
-        },
-        {
-          "x": 2.15,
-          "y": -5.63
-        },
-        {
-          "x": 2.59,
-          "y": -4.94
-        },
-        {
-          "x": 2.18,
-          "y": -3.93
-        },
-        {
-          "x": 6.53,
-          "y": -0.64
-        },
-        {
-          "x": 9.06,
-          "y": 2.61
-        },
-        {
-          "x": 8.64,
-          "y": 3.9
-        },
-        {
-          "x": 6.72,
-          "y": 3.79
-        },
-        {
-          "x": 4.14,
-          "y": 0.43
-        },
-        {
-          "x": 1.6,
-          "y": -3.95
-        },
-        {
-          "x": 1.29,
-          "y": -6.1
-        }
-      ],
-      "w1": 5.98,
-      "m1": 3.33,
-      "m3": 18.06,
-      "y1": 34.92,
+      "ticker": "SRF",
+      "name": "SRF Ltd.",
+      "sector": "Chemicals",
       "sectorTier": "PHASE_2",
-      "sectorScore": 63,
-      "preExplodeScore": 57,
-      "preExplodeTier": "PHASE_2",
-      "bbwPct": 20.0,
-      "atrDecay": 0.89,
-      "volDryRatio": 1.06,
-      "upDownVol": 1.11,
-      "distHighPct": 0.3,
-      "alphaSec1W": -0.82,
-      "alphaSec1M": -0.12,
-      "stage2Pass": true,
-      "confluence": "SECTOR_TAILWIND",
+      "sectorScore": 50,
+      "capTier": "NIFTY_MID150",
+      "bucket": "Midcap 150",
+      "price": 2516.4,
+      "chg": 0.02,
+      "w1": 2.92,
+      "m1": 7.54,
+      "m3": -2.5,
+      "y1": -10.32,
+      "alpha3m": -9.38,
+      "atr14": 50.7,
+      "dma20": 2459.3,
+      "ema20": 2474.9,
+      "dma150": 2595.8,
+      "swingLow": 2300.3,
+      "shelfLow5d": 2429.1,
+      "angle": 141.7,
+      "radius": 103.55,
+      "signalTag": null,
+      "preExplodeScore": 65,
+      "preExplodeTier": "PHASE_3",
+      "bbwPct": 64.2,
+      "atrDecay": 0.78,
+      "volDryRatio": 0.8,
+      "upDownVol": 2.13,
+      "distHighPct": 2.1,
+      "alphaSec1W": 3.37,
+      "alphaSec1M": 2.63,
+      "stage2Pass": false,
+      "confluence": "DUAL_CONFLUENCE",
       "preExplodeReasons": [
-        "BBW 20% Squeeze",
-        "Near High (0.3%)",
-        "Bottom Turn (NE)",
-        "Stage 2"
+        "ATR 0.78x",
+        "Near High (2.1%)",
+        "Accum 2.1x",
+        "RRG Improving (N)",
+        "+Sec Leader"
       ]
     },
     {
-      "ticker": "HCLTECH",
-      "name": "HCL Technologies Ltd",
-      "sector": "IT",
-      "capTier": "NIFTY_50",
-      "desc": "Large Cap IT Yield L1",
-      "price": 1468.6,
-      "chg": 6.42,
-      "atr14": 40.2,
-      "dma20": 1395.9,
-      "dma150": 1244.8,
-      "swingLow": 1309.4,
-      "fwdPe": 20.27,
-      "secPe": 25.5,
-      "peg": 1.27,
-      "epsCagr": 15.8,
-      "roe": 24.8,
-      "roce": 30.2,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 1620,
-      "verdict": "UNDERVALUED",
-      "stage": "Stage 2A (Accumulation)",
-      "fiiQoq": 0.42,
-      "diiQoq": -0.1,
-      "mfNetCr": 510,
-      "netInstCr": 1180,
-      "smScore": 81,
-      "smRegime": "FII + MF Accumulation",
-      "angle": 191.8,
-      "radius": 104.17,
-      "ipoNatal": "11-Jan-2000 | Jupiter 7H aspect supports stable Tier-1 software renewals",
-      "assigned": "Kritika",
-      "isCore": true,
-      "isSwing": false,
-      "cap": 8,
-      "entry": "1327-1355",
-      "sl": 1200,
-      "t1": 1500,
-      "t2": 1620,
-      "base": 1620,
-      "bull": 1780,
-      "kpiStop": "EBIT Margin < 17.0%",
-      "ema20": 1380.7,
-      "shelfLow5d": 1309.4,
-      "dailyTail": [
-        {
-          "x": 4.75,
-          "y": -1.23
-        },
-        {
-          "x": 3.54,
-          "y": -2.41
-        },
-        {
-          "x": 2.51,
-          "y": -3.37
-        },
-        {
-          "x": 1.59,
-          "y": -4.33
-        },
-        {
-          "x": 0.31,
-          "y": -5.32
-        },
-        {
-          "x": -1.04,
-          "y": -6.25
-        },
-        {
-          "x": -2.33,
-          "y": -6.8
-        },
-        {
-          "x": -3.22,
-          "y": -6.99
-        },
-        {
-          "x": -3.78,
-          "y": -6.85
-        },
-        {
-          "x": -4.6,
-          "y": -6.48
-        },
-        {
-          "x": -5.13,
-          "y": -5.82
-        },
-        {
-          "x": -5.79,
-          "y": -5.1
-        },
-        {
-          "x": -6.15,
-          "y": -4.37
-        },
-        {
-          "x": -5.8,
-          "y": -3.49
-        },
-        {
-          "x": -5.46,
-          "y": -2.41
-        },
-        {
-          "x": -4.08,
-          "y": -0.85
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 4.07,
-          "y": -1.84
-        },
-        {
-          "x": 3.72,
-          "y": -3.27
-        },
-        {
-          "x": 3.74,
-          "y": -3.71
-        },
-        {
-          "x": 4.05,
-          "y": -3.36
-        },
-        {
-          "x": 3.78,
-          "y": -2.57
-        },
-        {
-          "x": 5.31,
-          "y": -1.28
-        },
-        {
-          "x": 6.69,
-          "y": -0.01
-        },
-        {
-          "x": 6.63,
-          "y": 0.46
-        },
-        {
-          "x": 5.43,
-          "y": 0.22
-        },
-        {
-          "x": 3.8,
-          "y": -1.57
-        },
-        {
-          "x": 2.08,
-          "y": -4.23
-        },
-        {
-          "x": 2.11,
-          "y": -5.52
-        }
-      ],
-      "w1": 9.21,
-      "m1": 3.64,
-      "m3": 12.08,
-      "y1": -3.68,
+      "ticker": "GALLANTT",
+      "name": "Gallantt Ispat Ltd.",
+      "sector": "Capital Goods",
       "sectorTier": "PHASE_2",
-      "sectorScore": 63,
-      "preExplodeScore": 58,
+      "sectorScore": 50,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 539.25,
+      "chg": -2.05,
+      "w1": 1.13,
+      "m1": 0.17,
+      "m3": -6.72,
+      "y1": -10.67,
+      "alpha3m": -13.6,
+      "atr14": 19.4,
+      "dma20": 537.2,
+      "ema20": 540.7,
+      "dma150": 626.9,
+      "swingLow": 505.1,
+      "shelfLow5d": 526.8,
+      "angle": 148.5,
+      "radius": 103.54,
+      "signalTag": null,
+      "preExplodeScore": 64,
       "preExplodeTier": "PHASE_2",
-      "bbwPct": 36.7,
-      "atrDecay": 1.03,
-      "volDryRatio": 1.2,
-      "upDownVol": 1.13,
-      "distHighPct": 0.0,
-      "alphaSec1W": 2.41,
-      "alphaSec1M": 0.19,
-      "stage2Pass": true,
+      "bbwPct": 11.7,
+      "atrDecay": 0.72,
+      "volDryRatio": 0.43,
+      "upDownVol": 3.91,
+      "distHighPct": 20.6,
+      "alphaSec1W": 2.19,
+      "alphaSec1M": -2.16,
+      "stage2Pass": false,
       "confluence": "SECTOR_TAILWIND",
       "preExplodeReasons": [
-        "Near High (0.0%)",
+        "BBW 12% Squeeze",
+        "ATR 0.72x",
+        "Accum 3.9x",
+        "VolDry 0.43x",
+        "RRG Improving (N)"
+      ]
+    },
+    {
+      "ticker": "BATAINDIA",
+      "name": "Bata India Ltd.",
+      "sector": "Consumer Durables",
+      "sectorTier": "NEUTRAL",
+      "sectorScore": 28,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 631.7,
+      "chg": 0.03,
+      "w1": 1.23,
+      "m1": 1.18,
+      "m3": -7.95,
+      "y1": -34.78,
+      "alpha3m": -14.83,
+      "atr14": 13.0,
+      "dma20": 637.4,
+      "ema20": 634.0,
+      "dma150": 659.5,
+      "swingLow": 613.2,
+      "shelfLow5d": 618.8,
+      "angle": 178.9,
+      "radius": 106.46,
+      "signalTag": null,
+      "preExplodeScore": 64,
+      "preExplodeTier": "PHASE_2",
+      "bbwPct": 4.2,
+      "atrDecay": 0.79,
+      "volDryRatio": 0.79,
+      "upDownVol": 1.46,
+      "distHighPct": 7.5,
+      "alphaSec1W": -1.87,
+      "alphaSec1M": -13.38,
+      "stage2Pass": false,
+      "confluence": "STANDARD",
+      "preExplodeReasons": [
+        "BBW 4% Squeeze",
+        "ATR 0.79x",
+        "Accum 1.5x",
+        "RRG Improving (N)"
+      ]
+    },
+    {
+      "ticker": "DIVISLAB",
+      "name": "Divi's Laboratories Ltd.",
+      "sector": "Pharmaceuticals",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 61,
+      "capTier": "NIFTY_NEXT50",
+      "bucket": "Largecap 100",
+      "price": 11631.0,
+      "chg": -0.73,
+      "w1": 5.27,
+      "m1": 28.52,
+      "m3": 36.9,
+      "y1": 80.41,
+      "alpha3m": 30.02,
+      "atr14": 389.0,
+      "dma20": 10777.9,
+      "ema20": 10838.2,
+      "dma150": 8224.0,
+      "swingLow": 9067.0,
+      "shelfLow5d": 10965.0,
+      "angle": 256.6,
+      "radius": 100.65,
+      "signalTag": null,
+      "preExplodeScore": 63,
+      "preExplodeTier": "EXTENDED",
+      "bbwPct": 89.2,
+      "atrDecay": 1.25,
+      "volDryRatio": 0.84,
+      "upDownVol": 1.93,
+      "distHighPct": 1.6,
+      "alphaSec1W": 2.11,
+      "alphaSec1M": 15.65,
+      "stage2Pass": true,
+      "confluence": "STANDARD",
+      "preExplodeReasons": [
+        "Near High (1.6%)",
+        "Accum 1.9x",
         "Bottom Turn (NE)",
         "+Sec Leader",
         "Stage 2"
       ]
     },
     {
-      "ticker": "BAJAJ-AUTO",
-      "name": "Bajaj Auto Ltd",
-      "sector": "Auto",
-      "capTier": "NIFTY_50",
-      "desc": "2W/EV & Export Cash Cow L3",
-      "price": 10850.0,
-      "chg": -0.17,
-      "atr14": 228.9,
-      "dma20": 10709.7,
-      "dma150": 10677.4,
-      "swingLow": 10075.0,
-      "fwdPe": 23.01,
-      "secPe": 24.5,
-      "peg": 1.06,
-      "epsCagr": 21.5,
-      "roe": 29.2,
-      "roce": 36.5,
-      "valMethod": "EV/EBITDA + DCF",
-      "fairValue": 13200,
-      "verdict": "UNDERVALUED",
-      "stage": "Stage 2B (Leadership)",
-      "fiiQoq": 0.54,
-      "diiQoq": 0.36,
-      "mfNetCr": 940,
-      "netInstCr": 2130,
-      "smScore": 92,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 165.6,
-      "radius": 102.5,
-      "ipoNatal": "26-May-2008 | Venus/Mars synergy fuels Chetak EV + CNG export margins",
-      "assigned": "Kritika",
-      "isCore": true,
-      "isSwing": true,
-      "cap": 14,
-      "entry": "10649-10880",
-      "sl": 10020,
-      "t1": 11850,
-      "t2": 12850,
-      "base": 13200,
-      "bull": 14600,
-      "kpiStop": "OPM < 19.0%",
-      "ema20": 10707.8,
-      "shelfLow5d": 10433.0,
-      "dailyTail": [
-        {
-          "x": -2.12,
-          "y": 4.83
-        },
-        {
-          "x": -2.1,
-          "y": 3.92
-        },
-        {
-          "x": -2.15,
-          "y": 3.1
-        },
-        {
-          "x": -2.1,
-          "y": 2.45
-        },
-        {
-          "x": -1.96,
-          "y": 2.13
-        },
-        {
-          "x": -1.89,
-          "y": 1.9
-        },
-        {
-          "x": -2.03,
-          "y": 1.62
-        },
-        {
-          "x": -2.17,
-          "y": 1.38
-        },
-        {
-          "x": -2.45,
-          "y": 1.0
-        },
-        {
-          "x": -2.61,
-          "y": 0.56
-        },
-        {
-          "x": -2.89,
-          "y": 0.05
-        },
-        {
-          "x": -2.79,
-          "y": -0.15
-        },
-        {
-          "x": -2.93,
-          "y": -0.29
-        },
-        {
-          "x": -2.9,
-          "y": -0.2
-        },
-        {
-          "x": -2.61,
-          "y": 0.12
-        },
-        {
-          "x": -2.42,
-          "y": 0.62
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 4.9,
-          "y": 1.48
-        },
-        {
-          "x": 2.95,
-          "y": 0.18
-        },
-        {
-          "x": 1.31,
-          "y": -1.09
-        },
-        {
-          "x": -3.55,
-          "y": -3.17
-        },
-        {
-          "x": -7.11,
-          "y": -4.91
-        },
-        {
-          "x": -7.09,
-          "y": -5.21
-        },
-        {
-          "x": -6.64,
-          "y": -4.74
-        },
-        {
-          "x": -5.96,
-          "y": -3.11
-        },
-        {
-          "x": -5.83,
-          "y": -1.25
-        },
-        {
-          "x": -5.95,
-          "y": -0.15
-        },
-        {
-          "x": -6.32,
-          "y": 0.36
-        },
-        {
-          "x": -6.0,
-          "y": 0.63
-        }
-      ],
-      "w1": 2.65,
-      "m1": 7.74,
-      "m3": -8.05,
-      "y1": 23.33,
-      "sectorTier": "NEUTRAL",
-      "sectorScore": 27,
-      "preExplodeScore": 52,
-      "preExplodeTier": "PHASE_2",
-      "bbwPct": 37.5,
-      "atrDecay": 0.9,
-      "volDryRatio": 1.04,
-      "upDownVol": 1.33,
-      "distHighPct": 7.4,
-      "alphaSec1W": -1.83,
-      "alphaSec1M": -6.89,
-      "stage2Pass": true,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "RRG Improving (N)",
-        "Stage 2"
-      ]
-    },
-    {
-      "ticker": "TVSMOTOR",
-      "name": "TVS Motor Company",
-      "sector": "Auto",
-      "capTier": "NIFTY_NEXT50",
-      "desc": "2W/EV Growth Compounder L3",
-      "price": 4550.1,
-      "chg": -1.3,
-      "atr14": 117.3,
-      "dma20": 4436.7,
-      "dma150": 3920.9,
-      "swingLow": 3987.1,
-      "fwdPe": 57.28,
-      "secPe": 26.0,
-      "peg": 1.38,
-      "epsCagr": 28.4,
-      "roe": 33.6,
-      "roce": 29.8,
-      "valMethod": "EV/EBITDA + DCF",
-      "fairValue": 5250,
-      "verdict": "GROWTH PREMIUM / GARP",
-      "stage": "Stage 2B (Momentum)",
-      "fiiQoq": 0.41,
-      "diiQoq": 0.22,
-      "mfNetCr": 520,
-      "netInstCr": 1130,
-      "smScore": 87,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 108.5,
-      "radius": 101.82,
-      "ipoNatal": "12-Aug-1982 | Jupiter 5H trine natal Mesha Moon supports 2W share gains",
-      "assigned": "Kritika",
-      "isCore": false,
-      "isSwing": true,
-      "cap": 9,
-      "entry": "4590-4650",
-      "sl": 4380,
-      "t1": 4950,
-      "t2": 5250,
-      "base": 5250,
-      "bull": 5800,
-      "kpiStop": "ROE < 30%",
-      "ema20": 4428.3,
-      "shelfLow5d": 4360.0,
-      "dailyTail": [
-        {
-          "x": 0.2,
-          "y": 7.49
-        },
-        {
-          "x": 0.19,
-          "y": 6.41
-        },
-        {
-          "x": 0.34,
-          "y": 5.19
-        },
-        {
-          "x": 0.43,
-          "y": 4.26
-        },
-        {
-          "x": 0.46,
-          "y": 3.68
-        },
-        {
-          "x": 0.56,
-          "y": 3.25
-        },
-        {
-          "x": 0.17,
-          "y": 2.65
-        },
-        {
-          "x": -0.04,
-          "y": 1.96
-        },
-        {
-          "x": -0.54,
-          "y": 1.02
-        },
-        {
-          "x": -0.97,
-          "y": -0.0
-        },
-        {
-          "x": -1.8,
-          "y": -1.46
-        },
-        {
-          "x": -1.05,
-          "y": -1.59
-        },
-        {
-          "x": -0.84,
-          "y": -1.35
-        },
-        {
-          "x": -0.64,
-          "y": -0.64
-        },
-        {
-          "x": -0.21,
-          "y": 0.56
-        },
-        {
-          "x": -0.58,
-          "y": 1.73
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 4.08,
-          "y": -1.56
-        },
-        {
-          "x": 3.53,
-          "y": -2.76
-        },
-        {
-          "x": 3.11,
-          "y": -3.21
-        },
-        {
-          "x": 2.63,
-          "y": -3.13
-        },
-        {
-          "x": 1.37,
-          "y": -3.09
-        },
-        {
-          "x": 1.29,
-          "y": -2.86
-        },
-        {
-          "x": 1.27,
-          "y": -2.65
-        },
-        {
-          "x": 1.72,
-          "y": -2.33
-        },
-        {
-          "x": 1.76,
-          "y": -1.84
-        },
-        {
-          "x": 1.31,
-          "y": -1.82
-        },
-        {
-          "x": 0.93,
-          "y": -1.95
-        },
-        {
-          "x": 0.24,
-          "y": -2.41
-        }
-      ],
-      "w1": 4.15,
-      "m1": 13.87,
-      "m3": 4.28,
-      "y1": 31.21,
-      "sectorTier": "NEUTRAL",
-      "sectorScore": 27,
-      "preExplodeScore": 44,
-      "preExplodeTier": "PHASE_1",
-      "bbwPct": 57.5,
-      "atrDecay": 1.04,
-      "volDryRatio": 1.01,
-      "upDownVol": 1.29,
-      "distHighPct": 1.9,
-      "alphaSec1W": -0.33,
-      "alphaSec1M": -0.76,
-      "stage2Pass": true,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "Near High (1.9%)",
-        "RRG Improving (N)",
-        "Stage 2"
-      ]
-    },
-    {
-      "ticker": "M&M",
-      "name": "Mahindra & Mahindra",
-      "sector": "Auto",
-      "capTier": "NIFTY_50",
-      "desc": "SUV, EV & Tractor Leader L2",
-      "price": 3487.5,
-      "chg": -0.63,
-      "atr14": 107.4,
-      "dma20": 3243.8,
-      "dma150": 3135.7,
-      "swingLow": 2826.0,
-      "fwdPe": 20.19,
-      "secPe": 24.5,
-      "peg": 0.87,
-      "epsCagr": 24.8,
-      "roe": 23.5,
-      "roce": 25.1,
-      "valMethod": "EV/EBITDA + DCF",
-      "fairValue": 4250,
-      "verdict": "UNDERVALUED",
-      "stage": "Stage 2A (Accumulation)",
-      "fiiQoq": 0.78,
-      "diiQoq": 0.14,
-      "mfNetCr": 1150,
-      "netInstCr": 2630,
-      "smScore": 91,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 9.5,
-      "radius": 107.96,
-      "ipoNatal": "03-Jan-1956 | Jupiter + Mars on natal Simha Moon powers SUV dominance",
-      "assigned": "Kritika",
-      "isCore": true,
-      "isSwing": false,
-      "cap": 10,
-      "entry": "3240-3380",
-      "sl": 3050,
-      "t1": 3950,
-      "t2": 4250,
-      "base": 4250,
-      "bull": 4650,
-      "kpiStop": "Auto PBIT < 7.5%",
-      "ema20": 3297.8,
-      "shelfLow5d": 3331.0,
-      "dailyTail": [
-        {
-          "x": -0.74,
-          "y": 2.61
-        },
-        {
-          "x": -0.6,
-          "y": 2.05
-        },
-        {
-          "x": 0.44,
-          "y": 2.21
-        },
-        {
-          "x": 2.37,
-          "y": 3.55
-        },
-        {
-          "x": 3.79,
-          "y": 5.32
-        },
-        {
-          "x": 6.09,
-          "y": 7.63
-        },
-        {
-          "x": 7.09,
-          "y": 9.21
-        },
-        {
-          "x": 7.32,
-          "y": 9.48
-        },
-        {
-          "x": 7.41,
-          "y": 8.6
-        },
-        {
-          "x": 7.76,
-          "y": 7.48
-        },
-        {
-          "x": 7.76,
-          "y": 5.69
-        },
-        {
-          "x": 8.46,
-          "y": 4.37
-        },
-        {
-          "x": 8.8,
-          "y": 3.53
-        },
-        {
-          "x": 8.79,
-          "y": 2.89
-        },
-        {
-          "x": 8.45,
-          "y": 2.12
-        },
-        {
-          "x": 7.85,
-          "y": 1.31
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 2.66,
-          "y": -7.78
-        },
-        {
-          "x": 0.87,
-          "y": -8.85
-        },
-        {
-          "x": -0.0,
-          "y": -8.37
-        },
-        {
-          "x": -1.46,
-          "y": -7.36
-        },
-        {
-          "x": -3.01,
-          "y": -6.47
-        },
-        {
-          "x": -2.79,
-          "y": -5.19
-        },
-        {
-          "x": -1.87,
-          "y": -3.84
-        },
-        {
-          "x": -2.36,
-          "y": -2.73
-        },
-        {
-          "x": 0.77,
-          "y": -0.56
-        },
-        {
-          "x": 2.72,
-          "y": 1.26
-        },
-        {
-          "x": 5.57,
-          "y": 2.9
-        },
-        {
-          "x": 6.12,
-          "y": 4.05
-        }
-      ],
-      "w1": 3.82,
-      "m1": 22.24,
-      "m3": 2.15,
-      "y1": -4.62,
-      "sectorTier": "NEUTRAL",
-      "sectorScore": 27,
-      "preExplodeScore": 33,
-      "preExplodeTier": "EXTENDED",
-      "bbwPct": 96.7,
-      "atrDecay": 1.36,
-      "volDryRatio": 0.96,
-      "upDownVol": 4.22,
-      "distHighPct": 2.3,
-      "alphaSec1W": -0.66,
-      "alphaSec1M": 7.61,
-      "stage2Pass": false,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "Near High (2.3%)",
-        "Accum 4.2x"
-      ]
-    },
-    {
-      "ticker": "UNOMINDA",
-      "name": "Uno Minda Limited",
-      "sector": "Auto",
-      "capTier": "NIFTY_MID150",
-      "desc": "EV Sensor & Lighting Ancillary L1",
-      "price": 1390.0,
-      "chg": 1.09,
-      "atr14": 49.2,
-      "dma20": 1293.2,
-      "dma150": 1173.3,
-      "swingLow": 1056.7,
-      "fwdPe": 58.64,
-      "secPe": 30.0,
-      "peg": 1.46,
-      "epsCagr": 25.0,
-      "roe": 19.5,
-      "roce": 21.4,
-      "valMethod": "EV/EBITDA + DCF",
-      "fairValue": 1580,
-      "verdict": "FAIRLY VALUED",
-      "stage": "Stage 2A (Base Breakout)",
-      "fiiQoq": 0.34,
-      "diiQoq": 0.45,
-      "mfNetCr": 340,
-      "netInstCr": 730,
-      "smScore": 82,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 344.7,
-      "radius": 105.3,
-      "ipoNatal": "12-Aug-1996 | Mercury 5H trine natal Moon boosts EV kit content",
-      "assigned": "Kritika",
-      "isCore": true,
-      "isSwing": false,
-      "cap": 7,
-      "entry": "1295-1345",
-      "sl": 1140,
-      "t1": 1510,
-      "t2": 1580,
-      "base": 1580,
-      "bull": 1750,
-      "kpiStop": "OPM < 10.0%",
-      "ema20": 1309.3,
-      "shelfLow5d": 1353.0,
-      "dailyTail": [
-        {
-          "x": -3.52,
-          "y": 5.25
-        },
-        {
-          "x": -2.04,
-          "y": 5.46
-        },
-        {
-          "x": 1.3,
-          "y": 7.17
-        },
-        {
-          "x": 3.34,
-          "y": 9.06
-        },
-        {
-          "x": 5.19,
-          "y": 10.64
-        },
-        {
-          "x": 6.57,
-          "y": 11.75
-        },
-        {
-          "x": 7.53,
-          "y": 11.81
-        },
-        {
-          "x": 8.13,
-          "y": 10.46
-        },
-        {
-          "x": 7.69,
-          "y": 8.54
-        },
-        {
-          "x": 7.74,
-          "y": 6.61
-        },
-        {
-          "x": 7.5,
-          "y": 4.74
-        },
-        {
-          "x": 7.17,
-          "y": 3.02
-        },
-        {
-          "x": 6.57,
-          "y": 1.41
-        },
-        {
-          "x": 5.97,
-          "y": 0.27
-        },
-        {
-          "x": 5.44,
-          "y": -0.71
-        },
-        {
-          "x": 5.11,
-          "y": -1.4
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 5.95,
-          "y": -6.1
-        },
-        {
-          "x": 6.74,
-          "y": -6.37
-        },
-        {
-          "x": 5.39,
-          "y": -6.61
-        },
-        {
-          "x": 2.51,
-          "y": -7.21
-        },
-        {
-          "x": 0.42,
-          "y": -7.31
-        },
-        {
-          "x": -1.69,
-          "y": -8.1
-        },
-        {
-          "x": -3.35,
-          "y": -8.11
-        },
-        {
-          "x": -4.2,
-          "y": -7.08
-        },
-        {
-          "x": 0.52,
-          "y": -4.17
-        },
-        {
-          "x": 4.42,
-          "y": -0.37
-        },
-        {
-          "x": 5.38,
-          "y": 2.8
-        },
-        {
-          "x": 5.69,
-          "y": 4.89
-        }
-      ],
-      "w1": 1.46,
-      "m1": 29.99,
-      "m3": 11.08,
-      "y1": 7.81,
-      "sectorTier": "NEUTRAL",
-      "sectorScore": 27,
-      "preExplodeScore": 51,
-      "preExplodeTier": "EXTENDED",
-      "bbwPct": 92.5,
-      "atrDecay": 1.25,
-      "volDryRatio": 0.7,
-      "upDownVol": 3.1,
-      "distHighPct": 1.4,
-      "alphaSec1W": -3.02,
-      "alphaSec1M": 15.36,
-      "stage2Pass": true,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "Near High (1.4%)",
-        "Accum 3.1x",
-        "VolDry 0.70x",
-        "Stage 2"
-      ]
-    },
-    {
-      "ticker": "HAPPYFORGE",
-      "name": "Happy Forgings Ltd",
+      "ticker": "INOXINDIA",
+      "name": "INOX India Ltd.",
       "sector": "Capital Goods",
+      "sectorTier": "PHASE_2",
+      "sectorScore": 50,
       "capTier": "NIFTY_SML250",
-      "desc": "Heavy Forging & Machining L2",
-      "price": 1790.1,
-      "chg": 0.53,
-      "atr14": 97.8,
-      "dma20": 1811.6,
-      "dma150": 1740.7,
-      "swingLow": 1694.5,
-      "fwdPe": 47.49,
-      "secPe": 36.0,
-      "peg": 1.45,
-      "epsCagr": 26.5,
-      "roe": 20.5,
-      "roce": 24.8,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 2150,
-      "verdict": "GROWTH PREMIUM / GARP",
-      "stage": "Stage 2A (Pullback Buy)",
-      "fiiQoq": 0.38,
-      "diiQoq": 0.62,
-      "mfNetCr": 245,
-      "netInstCr": 475,
-      "smScore": 85,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 138.4,
-      "radius": 104.8,
-      "ipoNatal": "27-Dec-2023 | Saturn 10H Karmic expansion supports export machining",
-      "assigned": "Vina",
-      "isCore": false,
-      "isSwing": true,
-      "cap": 8,
-      "entry": "1770-1815",
-      "sl": 1685,
-      "t1": 2050,
-      "t2": 2180,
-      "base": 2150,
-      "bull": 2450,
-      "kpiStop": "OPM < 27.0%",
-      "ema20": 1825.2,
-      "shelfLow5d": 1753.1,
-      "dailyTail": [
-        {
-          "x": -5.69,
-          "y": 1.85
-        },
-        {
-          "x": -5.31,
-          "y": 1.87
-        },
-        {
-          "x": -4.97,
-          "y": 1.95
-        },
-        {
-          "x": -5.49,
-          "y": 1.8
-        },
-        {
-          "x": -5.37,
-          "y": 1.83
-        },
-        {
-          "x": -5.23,
-          "y": 2.01
-        },
-        {
-          "x": -4.79,
-          "y": 2.31
-        },
-        {
-          "x": -4.06,
-          "y": 2.88
-        },
-        {
-          "x": -3.71,
-          "y": 3.91
-        },
-        {
-          "x": -3.49,
-          "y": 4.74
-        },
-        {
-          "x": -3.61,
-          "y": 5.17
-        },
-        {
-          "x": -3.59,
-          "y": 5.22
-        },
-        {
-          "x": -3.64,
-          "y": 4.72
-        },
-        {
-          "x": -3.66,
-          "y": 4.12
-        },
-        {
-          "x": -3.67,
-          "y": 3.52
-        },
-        {
-          "x": -3.59,
-          "y": 3.19
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 7.13,
-          "y": 2.58
-        },
-        {
-          "x": 5.28,
-          "y": -0.77
-        },
-        {
-          "x": 3.18,
-          "y": -3.35
-        },
-        {
-          "x": 1.57,
-          "y": -4.68
-        },
-        {
-          "x": -0.48,
-          "y": -5.33
-        },
-        {
-          "x": -2.76,
-          "y": -5.73
-        },
-        {
-          "x": -4.49,
-          "y": -5.68
-        },
-        {
-          "x": -5.83,
-          "y": -5.43
-        },
-        {
-          "x": -7.5,
-          "y": -5.02
-        },
-        {
-          "x": -6.44,
-          "y": -3.75
-        },
-        {
-          "x": -6.77,
-          "y": -2.58
-        },
-        {
-          "x": -6.71,
-          "y": -1.48
-        }
-      ],
-      "w1": 0.63,
-      "m1": 1.8,
-      "m3": -18.3,
-      "y1": 76.01,
-      "sectorTier": "PHASE_2",
-      "sectorScore": 50,
-      "preExplodeScore": 30,
-      "preExplodeTier": "NEUTRAL",
-      "bbwPct": 26.7,
-      "atrDecay": 1.08,
-      "volDryRatio": 0.5,
-      "upDownVol": 0.65,
-      "distHighPct": 20.3,
-      "alphaSec1W": 1.69,
-      "alphaSec1M": -0.53,
-      "stage2Pass": false,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "Stage 2"
-      ]
-    },
-    {
-      "ticker": "UNIMECH",
-      "name": "Unimech Aerospace",
-      "sector": "Capital Goods",
-      "capTier": "NIFTY_SML250",
-      "desc": "Aero-Engine & Nuclear Tooling L3",
-      "price": 1759.4,
-      "chg": 2.11,
-      "atr14": 87.3,
-      "dma20": 1772.7,
-      "dma150": 1378.1,
-      "swingLow": 1515.1,
-      "fwdPe": 100.15,
-      "secPe": 44.0,
-      "peg": 1.18,
-      "epsCagr": 42.0,
-      "roe": 25.8,
-      "roce": 31.5,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 2180,
-      "verdict": "GROWTH PREMIUM / GARP",
-      "stage": "Stage 2A (Accumulation)",
-      "fiiQoq": 0.55,
-      "diiQoq": 0.42,
-      "mfNetCr": 195,
-      "netInstCr": 415,
-      "smScore": 86,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 187.6,
-      "radius": 106.55,
-      "ipoNatal": "31-Dec-2024 | Jupiter 9H fortune trine activates aero tooling exports",
-      "assigned": "Vina",
-      "isCore": true,
-      "isSwing": false,
-      "cap": 7,
-      "entry": "1775-1820",
-      "sl": 1675,
-      "t1": 2025,
-      "t2": 2180,
-      "base": 2180,
-      "bull": 2480,
-      "kpiStop": "OPM < 32.0%",
-      "ema20": 1777.8,
-      "shelfLow5d": 1701.1,
-      "dailyTail": [
-        {
-          "x": -9.9,
-          "y": -2.17
-        },
-        {
-          "x": -8.52,
-          "y": -1.49
-        },
-        {
-          "x": -7.48,
-          "y": -0.61
-        },
-        {
-          "x": -7.47,
-          "y": 0.33
-        },
-        {
-          "x": -6.83,
-          "y": 1.5
-        },
-        {
-          "x": -5.5,
-          "y": 2.88
-        },
-        {
-          "x": -4.05,
-          "y": 3.89
-        },
-        {
-          "x": -3.29,
-          "y": 4.5
-        },
-        {
-          "x": -3.34,
-          "y": 4.92
-        },
-        {
-          "x": -3.39,
-          "y": 4.94
-        },
-        {
-          "x": -3.98,
-          "y": 4.21
-        },
-        {
-          "x": -4.08,
-          "y": 3.13
-        },
-        {
-          "x": -4.89,
-          "y": 1.8
-        },
-        {
-          "x": -5.5,
-          "y": 0.69
-        },
-        {
-          "x": -6.28,
-          "y": -0.34
-        },
-        {
-          "x": -6.49,
-          "y": -0.87
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 4.99,
-          "y": -0.48
-        },
-        {
-          "x": 4.53,
-          "y": -0.93
-        },
-        {
-          "x": 4.67,
-          "y": -0.88
-        },
-        {
-          "x": 5.92,
-          "y": 0.05
-        },
-        {
-          "x": 5.72,
-          "y": 0.22
-        },
-        {
-          "x": 5.09,
-          "y": 0.29
-        },
-        {
-          "x": 2.07,
-          "y": -1.43
-        },
-        {
-          "x": -0.61,
-          "y": -5.36
-        },
-        {
-          "x": -2.14,
-          "y": -10.09
-        },
-        {
-          "x": -1.44,
-          "y": -10.64
-        },
-        {
-          "x": -3.98,
-          "y": -9.24
-        },
-        {
-          "x": -6.61,
-          "y": -8.26
-        }
-      ],
-      "w1": -2.06,
-      "m1": 8.88,
-      "m3": 17.34,
-      "y1": 79.24,
-      "sectorTier": "PHASE_2",
-      "sectorScore": 50,
-      "preExplodeScore": 45,
-      "preExplodeTier": "PHASE_1",
-      "bbwPct": 71.7,
-      "atrDecay": 0.99,
-      "volDryRatio": 0.54,
-      "upDownVol": 1.82,
-      "distHighPct": 13.1,
-      "alphaSec1W": -1.0,
-      "alphaSec1M": 6.55,
-      "stage2Pass": true,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "Accum 1.8x",
-        "VolDry 0.54x",
-        "Stage 2"
-      ]
-    },
-    {
-      "ticker": "MTARTECH",
-      "name": "MTAR Technologies",
-      "sector": "Capital Goods",
-      "capTier": "NIFTY_SML250",
-      "desc": "Nuclear & Clean Energy Engg L3",
-      "price": 5653.5,
-      "chg": 0.12,
-      "atr14": 259.6,
-      "dma20": 6019.4,
-      "dma150": 6837.9,
-      "swingLow": 5434.5,
-      "fwdPe": 89.78,
-      "secPe": 45.0,
-      "peg": 1.88,
-      "epsCagr": 34.0,
-      "roe": 18.5,
-      "roce": 21.0,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 6450,
-      "verdict": "RICH / STAGGERED BUY",
-      "stage": "Stage 1B (Staggered Base)",
-      "fiiQoq": 0.24,
-      "diiQoq": -0.35,
-      "mfNetCr": 65,
-      "netInstCr": -20,
-      "smScore": 68,
-      "smRegime": "Early Rotation",
-      "angle": 143.9,
-      "radius": 107.83,
-      "ipoNatal": "15-Mar-2021 | Saturn Rx over natal Moon; nuclear orderbook underpins base",
-      "assigned": "Vina",
-      "isCore": true,
-      "isSwing": false,
-      "cap": 6,
-      "entry": "5150-5450",
-      "sl": 4720,
-      "t1": 6150,
-      "t2": 6450,
-      "base": 6450,
-      "bull": 7740,
-      "kpiStop": "Operating Cash Flow < 0",
-      "ema20": 6027.7,
-      "shelfLow5d": 5460.0,
-      "dailyTail": [
-        {
-          "x": -7.33,
-          "y": -7.2
-        },
-        {
-          "x": -9.84,
-          "y": -8.96
-        },
-        {
-          "x": -12.2,
-          "y": -10.94
-        },
-        {
-          "x": -13.3,
-          "y": -11.83
-        },
-        {
-          "x": -13.3,
-          "y": -11.24
-        },
-        {
-          "x": -12.87,
-          "y": -9.57
-        },
-        {
-          "x": -11.64,
-          "y": -6.81
-        },
-        {
-          "x": -10.43,
-          "y": -3.32
-        },
-        {
-          "x": -9.62,
-          "y": -0.0
-        },
-        {
-          "x": -9.17,
-          "y": 2.5
-        },
-        {
-          "x": -8.36,
-          "y": 4.36
-        },
-        {
-          "x": -7.62,
-          "y": 5.32
-        },
-        {
-          "x": -7.47,
-          "y": 5.37
-        },
-        {
-          "x": -7.05,
-          "y": 5.19
-        },
-        {
-          "x": -6.7,
-          "y": 4.99
-        },
-        {
-          "x": -6.33,
-          "y": 4.61
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": -3.78,
-          "y": 3.72
-        },
-        {
-          "x": -3.48,
-          "y": 3.57
-        },
-        {
-          "x": -3.51,
-          "y": 3.18
-        },
-        {
-          "x": -2.44,
-          "y": 3.01
-        },
-        {
-          "x": -1.9,
-          "y": 2.79
-        },
-        {
-          "x": -2.39,
-          "y": 2.36
-        },
-        {
-          "x": -2.98,
-          "y": 1.93
-        },
-        {
-          "x": -3.04,
-          "y": 1.38
-        },
-        {
-          "x": -4.74,
-          "y": 0.34
-        },
-        {
-          "x": -5.18,
-          "y": -0.19
-        },
-        {
-          "x": -5.95,
-          "y": -0.52
-        },
-        {
-          "x": -6.3,
-          "y": -0.83
-        }
-      ],
-      "w1": -3.93,
-      "m1": -14.11,
-      "m3": -17.01,
-      "y1": 118.8,
-      "sectorTier": "PHASE_2",
-      "sectorScore": 50,
-      "preExplodeScore": 17,
-      "preExplodeTier": "NEUTRAL",
-      "bbwPct": 64.2,
-      "atrDecay": 0.83,
-      "volDryRatio": 0.78,
-      "upDownVol": 0.94,
-      "distHighPct": 30.9,
-      "alphaSec1W": -2.87,
-      "alphaSec1M": -16.44,
-      "stage2Pass": false,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "ATR 0.83x"
-      ]
-    },
-    {
-      "ticker": "BEL",
-      "name": "Bharat Electronics Ltd",
-      "sector": "Capital Goods",
-      "capTier": "NIFTY_50",
-      "desc": "Defence Radar & Avionics L1",
-      "price": 404.5,
-      "chg": 0.05,
-      "atr14": 7.7,
-      "dma20": 392.8,
-      "dma150": 404.8,
-      "swingLow": 361.9,
-      "fwdPe": 36.2,
-      "secPe": 38.0,
-      "peg": 1.48,
-      "epsCagr": 24.5,
-      "roe": 26.8,
-      "roce": 34.2,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 375,
-      "verdict": "FAIRLY VALUED",
-      "stage": "Stage 2A (Base Building)",
-      "fiiQoq": 0.28,
-      "diiQoq": -0.15,
-      "mfNetCr": 420,
-      "netInstCr": 540,
-      "smScore": 79,
-      "smRegime": "FII + MF Accumulation",
-      "angle": 134.8,
-      "radius": 103.68,
-      "ipoNatal": "19-Jul-2000 | Mars Leo 10H backs indigenous defence electronics orders",
-      "assigned": "Vina",
-      "isCore": false,
-      "isSwing": false,
-      "cap": 5,
-      "entry": "302-316",
-      "sl": 280,
-      "t1": 352,
-      "t2": 375,
-      "base": 375,
-      "bull": 415,
-      "kpiStop": "Order Inflow < \u20b922,000 Cr",
-      "ema20": 394.8,
-      "shelfLow5d": 392.6,
-      "dailyTail": [
-        {
-          "x": -2.11,
-          "y": -0.62
-        },
-        {
-          "x": -0.39,
-          "y": -0.01
-        },
-        {
-          "x": -0.47,
-          "y": 0.35
-        },
-        {
-          "x": -1.03,
-          "y": 0.38
-        },
-        {
-          "x": -2.08,
-          "y": -0.01
-        },
-        {
-          "x": -2.81,
-          "y": -0.46
-        },
-        {
-          "x": -2.56,
-          "y": -1.23
-        },
-        {
-          "x": -2.63,
-          "y": -1.69
-        },
-        {
-          "x": -2.53,
-          "y": -1.74
-        },
-        {
-          "x": -2.96,
-          "y": -1.5
-        },
-        {
-          "x": -3.28,
-          "y": -1.11
-        },
-        {
-          "x": -2.63,
-          "y": -0.55
-        },
-        {
-          "x": -3.13,
-          "y": -0.26
-        },
-        {
-          "x": -3.51,
-          "y": -0.28
-        },
-        {
-          "x": -2.94,
-          "y": 0.73
-        },
-        {
-          "x": -2.59,
-          "y": 2.61
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": -1.03,
-          "y": 6.09
-        },
-        {
-          "x": -0.97,
-          "y": 5.78
-        },
-        {
-          "x": -0.45,
-          "y": 5.26
-        },
-        {
-          "x": 0.35,
-          "y": 4.86
-        },
-        {
-          "x": -0.32,
-          "y": 3.68
-        },
-        {
-          "x": -0.36,
-          "y": 2.86
-        },
-        {
-          "x": -0.18,
-          "y": 2.12
-        },
-        {
-          "x": 0.3,
-          "y": 1.41
-        },
-        {
-          "x": 1.05,
-          "y": 1.71
-        },
-        {
-          "x": 2.08,
-          "y": 2.46
-        },
-        {
-          "x": 1.88,
-          "y": 2.65
-        },
-        {
-          "x": 2.54,
-          "y": 2.88
-        }
-      ],
-      "w1": 2.2,
-      "m1": 11.43,
-      "m3": -1.1,
-      "y1": -3.36,
-      "sectorTier": "PHASE_2",
-      "sectorScore": 50,
+      "bucket": "Smallcap 250",
+      "price": 2162.8,
+      "chg": 1.19,
+      "w1": 1.87,
+      "m1": 13.79,
+      "m3": 11.4,
+      "y1": 75.85,
+      "alpha3m": 4.52,
+      "atr14": 92.3,
+      "dma20": 1979.3,
+      "ema20": 2027.3,
+      "dma150": 1878.4,
+      "swingLow": 1806.0,
+      "shelfLow5d": 1925.4,
+      "angle": 93.8,
+      "radius": 107.34,
+      "signalTag": null,
       "preExplodeScore": 63,
       "preExplodeTier": "PHASE_2",
-      "bbwPct": 92.5,
-      "atrDecay": 0.97,
+      "bbwPct": 76.7,
+      "atrDecay": 1.04,
       "volDryRatio": 0.75,
-      "upDownVol": 1.58,
-      "distHighPct": 1.3,
-      "alphaSec1W": 3.26,
-      "alphaSec1M": 9.1,
-      "stage2Pass": false,
+      "upDownVol": 5.63,
+      "distHighPct": 6.5,
+      "alphaSec1W": 2.93,
+      "alphaSec1M": 11.46,
+      "stage2Pass": true,
       "confluence": "SECTOR_TAILWIND",
       "preExplodeReasons": [
-        "Near High (1.3%)",
-        "Accum 1.6x",
+        "Accum 5.6x",
         "VolDry 0.75x",
-        "RRG Improving (N)",
-        "+Sec Leader"
+        "+Sec Leader",
+        "Stage 2"
       ]
     },
     {
-      "ticker": "SUNPHARMA",
-      "name": "Sun Pharmaceutical Ind",
-      "sector": "Pharmaceuticals",
-      "capTier": "NIFTY_50",
-      "desc": "Specialty & US Generics L1",
-      "price": 1915.7,
-      "chg": 0.77,
-      "atr14": 45.9,
-      "dma20": 1847.0,
-      "dma150": 1853.6,
-      "swingLow": 1722.0,
-      "fwdPe": 32.4,
-      "secPe": 31.0,
-      "peg": 1.62,
-      "epsCagr": 20.0,
-      "roe": 18.4,
-      "roce": 22.1,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 2080,
-      "verdict": "FAIRLY VALUED",
-      "stage": "Stage 2B (Defensive Hold)",
-      "fiiQoq": 0.22,
-      "diiQoq": 0.34,
-      "mfNetCr": 610,
-      "netInstCr": 1290,
-      "smScore": 81,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 170.0,
-      "radius": 101.78,
-      "ipoNatal": "29-Nov-1994 | Sun Anuradha stabilizes global specialty dermatology franchise",
-      "assigned": "Vina",
-      "isCore": false,
-      "isSwing": false,
-      "cap": 5,
-      "entry": "1790-1835",
-      "sl": 1695,
-      "t1": 1965,
-      "t2": 2080,
-      "base": 2080,
-      "bull": 2260,
-      "kpiStop": "US Specialty Growth < 12%",
-      "ema20": 1857.2,
-      "shelfLow5d": 1851.5,
-      "dailyTail": [
-        {
-          "x": -2.7,
-          "y": 2.54
-        },
-        {
-          "x": -5.1,
-          "y": -0.42
-        },
-        {
-          "x": -5.65,
-          "y": -2.76
-        },
-        {
-          "x": -5.16,
-          "y": -4.68
-        },
-        {
-          "x": -2.58,
-          "y": -4.11
-        },
-        {
-          "x": -1.64,
-          "y": -2.1
-        },
-        {
-          "x": -2.26,
-          "y": 0.43
-        },
-        {
-          "x": -2.31,
-          "y": 2.53
-        },
-        {
-          "x": -3.05,
-          "y": 3.1
-        },
-        {
-          "x": -3.66,
-          "y": 1.21
-        },
-        {
-          "x": -3.11,
-          "y": -0.37
-        },
-        {
-          "x": -2.24,
-          "y": -0.4
-        },
-        {
-          "x": -3.25,
-          "y": -1.16
-        },
-        {
-          "x": -3.81,
-          "y": -1.56
-        },
-        {
-          "x": -3.02,
-          "y": -0.77
-        },
-        {
-          "x": -1.75,
-          "y": 0.31
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": -4.41,
-          "y": -2.56
-        },
-        {
-          "x": -4.9,
-          "y": -1.75
-        },
-        {
-          "x": -4.61,
-          "y": -0.66
-        },
-        {
-          "x": -4.11,
-          "y": 0.55
-        },
-        {
-          "x": -5.05,
-          "y": 1.02
-        },
-        {
-          "x": -6.67,
-          "y": 0.49
-        },
-        {
-          "x": -5.74,
-          "y": 0.29
-        },
-        {
-          "x": -5.13,
-          "y": 0.0
-        },
-        {
-          "x": -6.0,
-          "y": -0.28
-        },
-        {
-          "x": -6.24,
-          "y": 1.05
-        },
-        {
-          "x": -6.79,
-          "y": 0.59
-        },
-        {
-          "x": -5.79,
-          "y": 0.9
-        }
-      ],
-      "w1": 2.36,
-      "m1": 10.1,
-      "m3": 0.3,
-      "y1": 9.92,
-      "sectorTier": "PHASE_2",
-      "sectorScore": 61,
-      "preExplodeScore": 48,
-      "preExplodeTier": "PHASE_1",
-      "bbwPct": 92.5,
-      "atrDecay": 1.27,
-      "volDryRatio": 0.83,
-      "upDownVol": 2.09,
-      "distHighPct": 1.5,
-      "alphaSec1W": -0.8,
-      "alphaSec1M": -2.77,
-      "stage2Pass": false,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "Near High (1.5%)",
-        "Accum 2.1x",
-        "RRG Improving (NE)"
-      ]
-    },
-    {
-      "ticker": "NTPC",
-      "name": "NTPC Limited",
-      "sector": "Energy & Power",
-      "capTier": "NIFTY_50",
-      "desc": "Thermal & Green Utility L1",
-      "price": 320.25,
-      "chg": 0.71,
-      "atr14": 7.1,
-      "dma20": 318.9,
-      "dma150": 341.1,
-      "swingLow": 296.6,
-      "fwdPe": 16.8,
-      "secPe": 18.0,
-      "peg": 1.29,
-      "epsCagr": 13.0,
-      "roe": 13.8,
-      "roce": 11.4,
-      "valMethod": "EV/EBITDA + DCF",
-      "fairValue": 468,
-      "verdict": "UNDERVALUED",
-      "stage": "Stage 2A (Utility Base)",
-      "fiiQoq": -0.14,
-      "diiQoq": 0.42,
-      "mfNetCr": 530,
-      "netInstCr": 790,
-      "smScore": 74,
-      "smRegime": "DII + MF Absorption",
-      "angle": 207.4,
-      "radius": 106.88,
-      "ipoNatal": "05-Nov-2004 | Saturn-Sun regulated ROE model cushions power digestion",
-      "assigned": "Vina",
-      "isCore": false,
-      "isSwing": false,
-      "cap": 5,
-      "entry": "396-410",
-      "sl": 372,
-      "t1": 445,
-      "t2": 468,
-      "base": 468,
-      "bull": 510,
-      "kpiStop": "Regulated Equity < 15%",
-      "ema20": 318.4,
-      "shelfLow5d": 313.5,
-      "dailyTail": [
-        {
-          "x": 2.99,
-          "y": 4.26
-        },
-        {
-          "x": 2.71,
-          "y": 5.19
-        },
-        {
-          "x": 0.74,
-          "y": 4.09
-        },
-        {
-          "x": 0.25,
-          "y": 2.1
-        },
-        {
-          "x": 0.47,
-          "y": 0.01
-        },
-        {
-          "x": -0.08,
-          "y": -1.87
-        },
-        {
-          "x": -1.34,
-          "y": -3.66
-        },
-        {
-          "x": -2.66,
-          "y": -4.39
-        },
-        {
-          "x": -3.29,
-          "y": -4.89
-        },
-        {
-          "x": -3.78,
-          "y": -5.54
-        },
-        {
-          "x": -3.88,
-          "y": -5.63
-        },
-        {
-          "x": -3.72,
-          "y": -4.85
-        },
-        {
-          "x": -4.59,
-          "y": -4.07
-        },
-        {
-          "x": -5.4,
-          "y": -3.63
-        },
-        {
-          "x": -6.05,
-          "y": -3.39
-        },
-        {
-          "x": -6.11,
-          "y": -3.17
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": -2.81,
-          "y": 6.18
-        },
-        {
-          "x": -2.49,
-          "y": 5.86
-        },
-        {
-          "x": -1.77,
-          "y": 5.78
-        },
-        {
-          "x": -1.14,
-          "y": 5.46
-        },
-        {
-          "x": -0.75,
-          "y": 4.85
-        },
-        {
-          "x": -0.48,
-          "y": 4.35
-        },
-        {
-          "x": -0.48,
-          "y": 3.61
-        },
-        {
-          "x": 0.75,
-          "y": 3.38
-        },
-        {
-          "x": 0.83,
-          "y": 3.01
-        },
-        {
-          "x": 0.37,
-          "y": 2.35
-        },
-        {
-          "x": 0.03,
-          "y": 1.73
-        },
-        {
-          "x": -0.02,
-          "y": 0.63
-        }
-      ],
-      "w1": -0.05,
-      "m1": 7.77,
-      "m3": -3.74,
-      "y1": 0.25,
-      "sectorTier": "NEUTRAL",
-      "sectorScore": 12,
-      "preExplodeScore": 35,
-      "preExplodeTier": "PHASE_1",
-      "bbwPct": 57.5,
-      "atrDecay": 1.05,
-      "volDryRatio": 0.98,
-      "upDownVol": 1.08,
-      "distHighPct": 4.1,
-      "alphaSec1W": 0.22,
-      "alphaSec1M": 2.46,
-      "stage2Pass": false,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "Near High (4.1%)",
-        "Bottom Turn (N)",
-        "+Sec Leader"
-      ]
-    },
-    {
-      "ticker": "ABB",
-      "name": "ABB India Limited",
+      "ticker": "JYOTICNC",
+      "name": "Jyoti CNC Automation Ltd.",
       "sector": "Capital Goods",
-      "capTier": "NIFTY_NEXT50",
-      "desc": "Electrification & Robotics L1",
-      "price": 6960.5,
-      "chg": -0.97,
-      "atr14": 207.5,
-      "dma20": 6802.9,
-      "dma150": 7038.8,
-      "swingLow": 6330.0,
-      "fwdPe": 68.5,
-      "secPe": 55.0,
-      "peg": 2.28,
-      "epsCagr": 30.0,
-      "roe": 24.2,
-      "roce": 32.0,
-      "valMethod": "Forward P/E + PEG",
-      "fairValue": 8450,
-      "verdict": "RICH / STAGGERED BUY",
-      "stage": "Stage 2B (Consolidation)",
-      "fiiQoq": -0.28,
-      "diiQoq": -0.19,
-      "mfNetCr": -180,
-      "netInstCr": -640,
-      "smScore": 62,
-      "smRegime": "Institutional Profit-Booking",
-      "angle": 116.9,
-      "radius": 105.63,
-      "ipoNatal": "08-Feb-1995 | Digesting multiple expansion while industrial orders hold",
-      "assigned": "Vina",
-      "isCore": false,
-      "isSwing": false,
-      "cap": 4,
-      "entry": "7420-7680",
-      "sl": 7100,
-      "t1": 8180,
-      "t2": 8450,
-      "base": 8450,
-      "bull": 9200,
-      "kpiStop": "Base Order Growth < 10%",
-      "ema20": 6862.0,
-      "shelfLow5d": 6750.0,
-      "dailyTail": [
-        {
-          "x": -7.08,
-          "y": 3.16
-        },
-        {
-          "x": -6.48,
-          "y": 4.25
-        },
-        {
-          "x": -7.16,
-          "y": 3.98
-        },
-        {
-          "x": -7.11,
-          "y": 3.99
-        },
-        {
-          "x": -6.42,
-          "y": 4.19
-        },
-        {
-          "x": -5.87,
-          "y": 4.77
-        },
-        {
-          "x": -5.65,
-          "y": 4.81
-        },
-        {
-          "x": -4.57,
-          "y": 6.46
-        },
-        {
-          "x": -4.48,
-          "y": 7.46
-        },
-        {
-          "x": -4.27,
-          "y": 7.52
-        },
-        {
-          "x": -4.11,
-          "y": 7.12
-        },
-        {
-          "x": -3.76,
-          "y": 6.88
-        },
-        {
-          "x": -3.78,
-          "y": 5.71
-        },
-        {
-          "x": -3.5,
-          "y": 5.06
-        },
-        {
-          "x": -2.74,
-          "y": 5.05
-        },
-        {
-          "x": -2.55,
-          "y": 5.02
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": -3.59,
-          "y": 5.92
-        },
-        {
-          "x": -3.64,
-          "y": 5.73
-        },
-        {
-          "x": -4.14,
-          "y": 4.84
-        },
-        {
-          "x": -4.14,
-          "y": 4.2
-        },
-        {
-          "x": -4.61,
-          "y": 3.28
-        },
-        {
-          "x": -5.29,
-          "y": 2.01
-        },
-        {
-          "x": -7.51,
-          "y": -0.58
-        },
-        {
-          "x": -8.31,
-          "y": -2.89
-        },
-        {
-          "x": -8.73,
-          "y": -4.1
-        },
-        {
-          "x": -7.38,
-          "y": -2.81
-        },
-        {
-          "x": -7.11,
-          "y": 0.45
-        },
-        {
-          "x": -6.58,
-          "y": 3.89
-        }
-      ],
-      "w1": 1.6,
-      "m1": 9.48,
-      "m3": -7.24,
-      "y1": 39.18,
       "sectorTier": "PHASE_2",
       "sectorScore": 50,
-      "preExplodeScore": 60,
+      "capTier": "NIFTY_SML250",
+      "bucket": "Smallcap 250",
+      "price": 1050.35,
+      "chg": 3.06,
+      "w1": 0.03,
+      "m1": 16.38,
+      "m3": 7.15,
+      "y1": 6.91,
+      "alpha3m": 0.27,
+      "atr14": 40.8,
+      "dma20": 1020.4,
+      "ema20": 1028.8,
+      "dma150": 865.0,
+      "swingLow": 897.5,
+      "shelfLow5d": 1011.2,
+      "angle": 161.7,
+      "radius": 103.78,
+      "signalTag": null,
+      "preExplodeScore": 63,
       "preExplodeTier": "PHASE_2",
-      "bbwPct": 51.7,
-      "atrDecay": 0.87,
-      "volDryRatio": 0.61,
-      "upDownVol": 1.29,
-      "distHighPct": 6.0,
-      "alphaSec1W": 2.66,
-      "alphaSec1M": 7.15,
-      "stage2Pass": false,
+      "bbwPct": 47.5,
+      "atrDecay": 1.01,
+      "volDryRatio": 0.44,
+      "upDownVol": 2.11,
+      "distHighPct": 7.4,
+      "alphaSec1W": 1.09,
+      "alphaSec1M": 14.05,
+      "stage2Pass": true,
       "confluence": "SECTOR_TAILWIND",
       "preExplodeReasons": [
-        "Near High (6.0%)",
-        "VolDry 0.61x",
-        "RRG Improving (E)",
-        "+Sec Leader"
-      ]
-    },
-    {
-      "ticker": "TRENT",
-      "name": "Trent Limited",
-      "sector": "FMCG & Consumer",
-      "capTier": "NIFTY_50",
-      "desc": "Zudio & Westside Retail L1",
-      "price": 3262.6,
-      "chg": -1.72,
-      "atr14": 85.8,
-      "dma20": 3129.9,
-      "dma150": 2921.2,
-      "swingLow": 2745.6,
-      "fwdPe": 78.0,
-      "secPe": 58.0,
-      "peg": 1.85,
-      "epsCagr": 42.0,
-      "roe": 31.5,
-      "roce": 36.8,
-      "valMethod": "EV/EBITDA + DCF",
-      "fairValue": 7850,
-      "verdict": "GROWTH PREMIUM / GARP",
-      "stage": "Stage 2B (Uptrend)",
-      "fiiQoq": 0.35,
-      "diiQoq": 0.22,
-      "mfNetCr": 490,
-      "netInstCr": 1060,
-      "smScore": 84,
-      "smRegime": "Accumulating (FII+DII+MF)",
-      "angle": 339.9,
-      "radius": 102.56,
-      "ipoNatal": "07-Jun-2004 | Venus + Jupiter 5H drives Zudio store rollout velocity",
-      "assigned": "Kritika",
-      "isCore": false,
-      "isSwing": false,
-      "cap": 5,
-      "entry": "6650-6880",
-      "sl": 6240,
-      "t1": 7420,
-      "t2": 7850,
-      "base": 7850,
-      "bull": 8600,
-      "kpiStop": "LFL Same-Store Growth < 8%",
-      "ema20": 3136.6,
-      "shelfLow5d": 3146.5,
-      "dailyTail": [
-        {
-          "x": 5.84,
-          "y": -1.03
-        },
-        {
-          "x": 5.49,
-          "y": -0.65
-        },
-        {
-          "x": 4.59,
-          "y": -0.57
-        },
-        {
-          "x": 3.8,
-          "y": -1.22
-        },
-        {
-          "x": 3.37,
-          "y": -1.98
-        },
-        {
-          "x": 3.6,
-          "y": -2.31
-        },
-        {
-          "x": 3.25,
-          "y": -2.51
-        },
-        {
-          "x": 2.94,
-          "y": -2.42
-        },
-        {
-          "x": 2.94,
-          "y": -2.07
-        },
-        {
-          "x": 2.57,
-          "y": -1.82
-        },
-        {
-          "x": 2.56,
-          "y": -1.74
-        },
-        {
-          "x": 2.48,
-          "y": -1.59
-        },
-        {
-          "x": 2.39,
-          "y": -1.4
-        },
-        {
-          "x": 2.26,
-          "y": -1.33
-        },
-        {
-          "x": 2.68,
-          "y": -1.0
-        },
-        {
-          "x": 2.4,
-          "y": -0.88
-        }
-      ],
-      "weeklyTail": [
-        {
-          "x": 0.5,
-          "y": -3.93
-        },
-        {
-          "x": 0.24,
-          "y": -3.57
-        },
-        {
-          "x": -0.96,
-          "y": -3.65
-        },
-        {
-          "x": -2.14,
-          "y": -3.96
-        },
-        {
-          "x": 0.43,
-          "y": -2.4
-        },
-        {
-          "x": 2.32,
-          "y": -0.05
-        },
-        {
-          "x": 1.9,
-          "y": 2.26
-        },
-        {
-          "x": 4.53,
-          "y": 6.79
-        },
-        {
-          "x": 3.87,
-          "y": 7.42
-        },
-        {
-          "x": 3.8,
-          "y": 6.27
-        },
-        {
-          "x": 3.98,
-          "y": 5.84
-        },
-        {
-          "x": 3.84,
-          "y": 3.27
-        }
-      ],
-      "w1": 2.28,
-      "m1": 18.47,
-      "m3": 12.31,
-      "y1": -25.3,
-      "sectorTier": "EXTENDED",
-      "sectorScore": 42,
-      "preExplodeScore": 41,
-      "preExplodeTier": "PHASE_1",
-      "bbwPct": 52.5,
-      "atrDecay": 1.1,
-      "volDryRatio": 0.91,
-      "upDownVol": 2.41,
-      "distHighPct": 2.6,
-      "alphaSec1W": -2.14,
-      "alphaSec1M": 2.41,
-      "stage2Pass": true,
-      "confluence": "STANDARD",
-      "preExplodeReasons": [
-        "Near High (2.6%)",
-        "Accum 2.4x",
+        "Accum 2.1x",
+        "VolDry 0.44x",
+        "+Sec Leader",
         "Stage 2"
       ]
     }
@@ -91950,5 +88982,7 @@
       "confluence": "STANDARD",
       "preExplodeReasons": []
     }
-  ]
+  ],
+  "market_date": "2026-11-27",
+  "market_weekday": 4
 }

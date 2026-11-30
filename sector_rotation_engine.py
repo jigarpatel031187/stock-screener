@@ -1023,14 +1023,12 @@ def compute_sector_rotation_payload(
     now_ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
     date_label = now_ist.strftime("%b %d, %Y (%I:%M %p IST)")
 
-    # 1. Batch download official tape + index tickers + 24 curated stocks
-    curated_yf = [f"{s['ticker']}.NS" for s in CURATED_STOCK_BASE if s["ticker"] != "NSE"]
+    # 1. Batch download official tape + index tickers (no fixed curated stock override)
     needed_tickers = (
         list(TAPE_TICKERS.values())
         + ["^CRSLDX"]
         + [s["yf"] for s in CAP_INDEX_SPECS if s.get("yf")]
         + [s["yf"] for s in SECTOR_SPECS if s.get("yf")]
-        + [t for t in curated_yf if t not in all_hist]
     )
     yf_cache = _fetch_yf_batch(needed_tickers)
 
@@ -1400,48 +1398,17 @@ def compute_sector_rotation_payload(
 
     universe_nodes.sort(key=lambda n: spec_order_map.get(n["id"], 999))
 
-    # 5. Update the 24 Curated Fundamental/Astro-Quant Equities with live prices, technicals, JdK RRG & 3-Phase SM
-    live_stocks = []
-    for base in CURATED_STOCK_BASE:
-        st = dict(base)
-        yf_sym = f"{st['ticker']}.NS"
-        raw = get_stock_raw(yf_sym)
-        if raw is not None:
-            st.update(raw["tech"])
-            d_rrg = get_stock_daily_rrg(yf_sym)
-            w_rrg = get_stock_weekly_rrg(yf_sym)
-            if d_rrg:
-                st["angle"], st["radius"], st["dailyTail"] = d_rrg
-            if w_rrg:
-                st["weeklyTail"] = w_rrg[2]
-            s_rets = raw["s_rets"]
-            sec_ctx = sector_context_map.get(st["sector"], {"rets": {"w1": 0.0, "m1": 0.0}, "tier": "NEUTRAL", "score": 0})
-            sm_s, sm_t, sm_meta = compute_stock_smart_money_phase(
-                hist_df=None,
-                daily_tail=st.get("dailyTail") or [{"x": 0.0, "y": 0.0}],
-                angle=st.get("angle", 45.0),
-                stock_rets=s_rets,
-                sector_rets=sec_ctx["rets"],
-                sector_tier=sec_ctx["tier"],
-                signal_tag="TRACK A" if st["ticker"] in track_a_syms else ("TRACK B" if st["ticker"] in track_b_syms else None),
-                precomputed_raw=raw,
-            )
-            st.update({
-                "w1": s_rets["w1"],
-                "m1": s_rets["m1"],
-                "m3": s_rets["m3"],
-                "y1": s_rets["y1"],
-                "sectorTier": sec_ctx["tier"],
-                "sectorScore": sec_ctx["score"],
-                "preExplodeScore": sm_s,
-                "preExplodeTier": sm_t,
-                **sm_meta,
-            })
-        if st["ticker"] in track_a_syms:
-            st["signalTag"] = "TRACK A"
-        elif st["ticker"] in track_b_syms:
-            st["signalTag"] = "TRACK B"
-        live_stocks.append(st)
+    # 5. Live sorted equities snapshot (100% dynamic from NSE 750 universe — zero fixed 24 curated list)
+    all_scored_list = sorted(
+        list(all_stocks_by_ticker.values()),
+        key=lambda x: (1 if x.get("signalTag") else 0, x.get("preExplodeScore", 0), x.get("m3", 0)),
+        reverse=True,
+    )
+    if not all_scored_list:
+        # Offline emergency fallback only when zero live price history was downloaded
+        for base in CURATED_STOCK_BASE:
+            if base.get("ticker") != "NSE":
+                all_scored_list.append(dict(base))
 
     payload = {
         "generated_at": date_label,
@@ -1450,13 +1417,9 @@ def compute_sector_rotation_payload(
         "benchmark_name": "NIFTY 500" if (nifty500_hist is not None and not nifty500_hist.empty) else "NIFTY 50",
         "tape": tape,
         "universe_nodes": universe_nodes,
-        "curated_stocks": live_stocks,
+        "curated_stocks": all_scored_list[:30],
         "sector_constituents": sector_constituents,
-        "all_stocks_scored": sorted(
-            list(all_stocks_by_ticker.values()),
-            key=lambda x: (1 if x.get("signalTag") else 0, x.get("preExplodeScore", 0), x.get("m3", 0)),
-            reverse=True,
-        ),
+        "all_stocks_scored": all_scored_list,
     }
     return payload
 

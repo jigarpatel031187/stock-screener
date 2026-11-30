@@ -543,42 +543,45 @@ def _enrich_candidate_ticket(
     sw_t2_sh = int(round(swing_shares * 0.45))
     sw_t3_sh = max(0, swing_shares - sw_t1_sh - sw_t2_sh)
 
-    # Fundamental quality (Yahoo live .info cache or Curated fallback)
+    # Live Yahoo Finance Quality & Fair Value Check (uniform across full 750 NSE universe)
     f_qualifies = bool((fund_info or {}).get("qualifiesCore", False))
     roe_val = (fund_info or {}).get("roePct")
-    if roe_val is None and curated:
-        roe_val = curated.get("roe")
     de_val = (fund_info or {}).get("deRatio")
     pe_val = (fund_info or {}).get("peRatio")
-    if pe_val is None and curated:
-        pe_val = curated.get("fwdPe")
-    fund_reason = (fund_info or {}).get("fundReason") or ("Curated Core Baseline" if (curated and curated.get("isCore")) else "Pending Fund Check")
+    pb_val = (fund_info or {}).get("pbRatio")
+    fund_reason = (fund_info or {}).get("fundReason") or "Pending Yahoo Q-Check"
 
-    # Core valuation (auto-refresh stale curated FV if price deviated >25%, e.g. splits/reratings)
-    if curated and curated.get("fairValue") and abs(float(curated["fairValue"]) - price) / price <= 0.45:
-        fv = float(curated["fairValue"])
-        core_band = f"{round(fv * 0.85):.0f}-{round(fv * 0.95):.0f}"
-        core_base = round(float(curated.get("base") or fv), 0)
-        core_bull = round(float(curated.get("bull") or fv * 1.15), 0)
-        core_upside = round(((core_base - price) / price) * 100.0, 1)
-        val_model = curated.get("valMethod", "DCF / Fwd PE")
-        kpi_stop = curated.get("kpiStop", f"Weekly Close < ₹{stops['coreStructSl']:.0f}")
+    d150 = float(st.get("dma150") or price * 0.9)
+    core_band = f"{round(min(price, d150)):.0f}-{round(price * 0.99):.0f}"
+    if f_qualifies and roe_val is not None and pe_val is not None:
+        if roe_val >= 18.0 and pe_val <= 28.0:
+            upside_mult, val_verdict = 1.30, "UNDERVALUED"
+        elif pe_val <= 42.0:
+            upside_mult, val_verdict = 1.24, "GROWTH PREMIUM / GARP" if roe_val >= 18.0 else "FAIRLY VALUED"
+        else:
+            upside_mult, val_verdict = 1.16, "RICH / STAGGERED BUY"
+        val_model = f"Yahoo Q-Check (P/E {pe_val} | ROE {roe_val}%)"
+    elif f_qualifies and roe_val is not None and pb_val is not None:
+        upside_mult = 1.26 if pb_val <= 3.0 else 1.20
+        val_verdict = "UNDERVALUED" if pb_val <= 2.8 else "FAIRLY VALUED"
+        val_model = f"P/B-ROE Model (P/B {pb_val} | ROE {roe_val}%)"
     else:
-        d150 = float(st.get("dma150") or price * 0.9)
-        core_band = f"{round(min(price, d150)):.0f}-{round(price * 0.99):.0f}"
-        core_base = round(price * 1.24, 0)
-        core_bull = round(price * 1.42, 0)
-        core_upside = 24.0
-        val_model = f"Yahoo Q-Check (P/E {pe_val or '--'} | ROE {roe_val or '--'}%)" if f_qualifies else "Stage-2 + Sector Alpha"
-        kpi_stop = f"Weekly Close < ₹{stops['coreStructSl']:.0f} (150DMA−1×ATR)"
+        upside_mult = 1.22 if st.get("stage2Pass") else 1.15
+        val_verdict = "FAIRLY VALUED" if st.get("stage2Pass") else "WATCHLIST COIL"
+        val_model = "Stage-2 + Sector Alpha"
+
+    core_base = round(price * upside_mult, 0)
+    core_bull = round(price * (upside_mult + 0.16), 0)
+    core_upside = round(((core_base - price) / price) * 100.0, 1)
+    kpi_stop = f"Weekly Close < ₹{stops['coreStructSl']:.0f} (150DMA−1×ATR)"
 
     core_shares = max(0, int(core_slot_inr // price))
     cr_t1_sh = int(round(core_shares * 0.40))
     cr_t2_sh = int(round(core_shares * 0.35))
     cr_t3_sh = max(0, core_shares - cr_t1_sh - cr_t2_sh)
 
-    sector = st.get("sector") or (curated or {}).get("sector") or "Equities"
-    assigned = (curated or {}).get("assigned") or SECTOR_ACCOUNT_ROUTER.get(sector, "Kritika")
+    sector = st.get("sector") or "Equities"
+    assigned = SECTOR_ACCOUNT_ROUTER.get(sector, "Kritika")
 
     return {
         "ticker": st["ticker"],
@@ -642,8 +645,10 @@ def _enrich_candidate_ticket(
             "bullTarget": core_bull,
             "upsidePct": core_upside,
             "valModel": val_model,
+            "verdict": val_verdict,
             "roe": roe_val if roe_val is not None else "--",
             "pe": pe_val if pe_val is not None else "--",
+            "pb": pb_val if pb_val is not None else "--",
             "de": de_val if de_val is not None else "--",
             "shares": core_shares,
             "tranche1Shares": cr_t1_sh,
@@ -651,9 +656,9 @@ def _enrich_candidate_ticket(
             "tranche3Shares": cr_t3_sh,
             "allocInr": round(core_shares * price, 0),
         },
-        "isCurated": bool(curated),
-        "isCore": bool((curated or {}).get("isCore")),
-        "isSwing": bool((curated or {}).get("isSwing")),
+        "isCurated": False,
+        "isCore": f_qualifies,
+        "isSwing": False,
         "isCommonDual": False,
         "watchRemark": "",
     }
@@ -778,10 +783,8 @@ def build_trade_plan_payload(
     sr = sector_rotation or {}
     universe_nodes = sr.get("universe_nodes", [])
     tape = sr.get("tape", {})
-    curated_list = sr.get("curated_stocks", [])
-    all_scored = sr.get("all_stocks_scored", [])
+    all_scored = sr.get("all_stocks_scored", []) or sr.get("curated_stocks", [])
 
-    curated_map = {s["ticker"]: s for s in curated_list if s.get("ticker")}
     sector_map = {n["group"]: n for n in universe_nodes if n.get("kind") == "sector"}
 
     sig_map: Dict[str, dict] = {}
@@ -797,7 +800,7 @@ def build_trade_plan_payload(
     merged_map: Dict[str, dict] = {}
     for st in all_scored:
         tk = st.get("ticker")
-        if not tk:
+        if not tk or tk == "NSE":
             continue
         sec = st.get("sector")
         sec_node = sector_map.get(sec)
@@ -813,34 +816,34 @@ def build_trade_plan_payload(
             enriched_st["signalTag"] = sig_map[tk].get("signalTag")
         merged_map[tk] = enriched_st
 
-    for tk, cur in curated_map.items():
-        if tk not in merged_map and cur.get("ticker") != "NSE":
-            sec_node = sector_map.get(cur.get("sector"))
-            c_copy = dict(cur)
-            if sec_node and sec_node.get("dailyTail"):
-                c_copy["sectorRsRatio"] = round(100.0 + float(sec_node["dailyTail"][-1].get("x", 0.0)), 2)
-            merged_map[tk] = c_copy
+    open_syms_hint = {
+        str(t.get("symbol", "")).replace(".NS", "")
+        for t in (trades or [])
+        if t.get("status") in ("ACTIVE", "T1_HIT", "RUNNER_ACTIVE", "PENDING_TRIGGER")
+    }
 
-    # Fetch live Yahoo fundamentals ONLY for Stage-2 non-extended P1/P2/P3 & Curated candidates (<= 65 stocks, 7D TTL)
+    # Fetch live Yahoo fundamentals ONLY for live non-extended Stage-2 P1/P2/P3, Track A/B & Open Positions (<= 80 stocks, 7D TTL)
     fund_candidates = [
         st for st in merged_map.values()
         if st.get("preExplodeTier") != "EXTENDED"
         and (
-            st.get("ticker") in curated_map
+            st.get("ticker") in open_syms_hint
             or st.get("signalTag") in ("TRACK A", "TRACK B")
             or (st.get("stage2Pass") and st.get("preExplodeTier") in ("PHASE_3", "PHASE_2", "PHASE_1"))
         )
     ]
     fund_candidates.sort(
         key=lambda x: (
-            1 if x.get("ticker") in curated_map else 0,
+            1 if x.get("ticker") in open_syms_hint else 0,
             1 if x.get("signalTag") else 0,
-            x.get("preExplodeScore", 0),
+            1 if x.get("preExplodeTier") == "PHASE_3" else 0,
+            x.get("preExplodeScore", 0) + (x.get("sectorScore", 0) * 0.4),
         ),
         reverse=True,
     )
     fund_cache = fetch_stage2_fundamentals(
         fund_candidates,
+        max_live_fetches=80,
         allow_network=fetch_live_fundamentals,
     )
 
@@ -856,7 +859,7 @@ def build_trade_plan_payload(
     for tk, st in merged_map.items():
         tkt = _enrich_candidate_ticket(
             st=st,
-            curated=curated_map.get(tk),
+            curated=None,
             signal_item=sig_map.get(tk),
             fund_info=fund_cache.get(tk),
             capital=capital,
@@ -867,27 +870,21 @@ def build_trade_plan_payload(
         if tkt:
             tickets.append(tkt)
 
-    # 1. Determine Confirm 8-12M FIRST (Curated Core OR Stage-2 P1/P2/P3 with Yahoo ROE >= 12% & clean D/E & Valuation)
+    # 1. Determine Confirm 8-12M FIRST (Strictly live Stage-2 P1/P2/P3 with Yahoo ROE >= 12% & clean D/E & Valuation)
     core_candidates = [
         t for t in tickets
         if t["sectorTier"] != "EXTENDED"
         and t["stockTier"] != "EXTENDED"
         and (t.get("roePct") is None or float(t["roePct"]) >= MIN_CORE_ROE)
-        and (
-            (t["isCurated"] and t["isCore"])
-            or (
-                t["stage2Pass"]
-                and t["qualifiesCore"]
-                and t["sectorTier"] in ("PHASE_2", "PHASE_1", "PHASE_3")
-                and t["stockTier"] in ("PHASE_2", "PHASE_1", "PHASE_3")
-            )
-        )
+        and t["stage2Pass"]
+        and t["qualifiesCore"]
+        and t["sectorTier"] in ("PHASE_2", "PHASE_1", "PHASE_3")
+        and t["stockTier"] in ("PHASE_2", "PHASE_1", "PHASE_3")
     ]
     core_candidates.sort(
         key=lambda t: (
-            1 if (t["isCurated"] and t["isCore"]) else 0,
-            1 if t["qualifiesCore"] else 0,
             1 if t["sectorTier"] in ("PHASE_2", "PHASE_3") else 0,
+            1 if t["stockTier"] == "PHASE_3" else 0,
             t["core"]["upsidePct"] * 0.4 + t["stockScore"] + t["sectorScore"] * 0.5,
         ),
         reverse=True,
@@ -989,66 +986,25 @@ def build_trade_plan_payload(
             cr_row = core_by_tk[tk]
             common_dual.append({**sw_row, "coreAction": cr_row["coreAction"], "isCommonDual": True})
 
-    # 4. Watchlist (All 24 Curated Focus Stocks w/ live prices/stops + Top 30 Tightest Non-Confirmed P1/P2 Coils)
-    watchlist_candidates = []
-    seen_watch = set()
-    for t in tickets:
-        tk = t["ticker"]
-        if t["isCurated"]:
-            seen_watch.add(tk)
-            watchlist_candidates.append({**t, "watchTag": "FOCUS_LIST"})
-        elif tk not in confirm_swing_tickers and t["stockTier"] in ("PHASE_2", "PHASE_1") and t["sectorTier"] != "EXTENDED":
-            watchlist_candidates.append({**t, "watchTag": "COILING_RADAR"})
-
-    # Keep NSE unlisted focus row visible in Watchlist with live placeholder tag
-    nse_cur = curated_map.get("NSE")
-    if nse_cur and "NSE" not in seen_watch:
-        watchlist_candidates.append({
-            "ticker": "NSE",
-            "name": nse_cur.get("name", "NSE India Ltd"),
-            "sector": "Capital Markets",
-            "bucket": "Unlisted Focus",
-            "price": float(nse_cur.get("price", 2307.0)),
-            "chg": 0.0, "w1": 0.0, "m1": 0.0, "m3": 0.0, "y1": 0.0,
-            "sectorTier": "PHASE_1", "sectorScore": 45, "sectorRsRatio": 100.0,
-            "stockTier": "NEUTRAL", "stockScore": 0, "confluence": "PRE_IPO",
-            "signalTag": "PRE-IPO", "bbwPct": 50.0, "atrDecay": 1.0,
-            "volDryRatio": 1.0, "upDownVol": 1.0, "alphaSec1W": 0.0, "alphaSec1M": 0.0,
-            "stage2Pass": False, "reasons": ["Pre-IPO Focus"], "account": "Kritika",
-            "atr14": 48.0, "dma20": 2145.0, "ema20": 2145.0, "dma150": 1920.0, "swingLow": 1822.0,
-            "qualifiesCore": True, "roePct": nse_cur.get("roe", 46.0), "deRatio": 0.0, "peRatio": nse_cur.get("fwdPe", 52.1),
-            "fundReason": "Unlisted Pre-IPO Curated",
-            "swing": {
-                "entryRef": 2080.0, "entryBand": "1950-2080", "hardGttSl": 1750.0,
-                "softEodSl": 1820.0, "beTrailSl": 2100.0, "riskPerShare": 330.0,
-                "riskPct": 15.8, "t1_2r": 2380.0, "t2_35r": 2540.0,
-                "shares": 0, "tranche1Shares": 0, "tranche2Shares": 0, "tranche3Shares": 0,
-                "allocInr": 0, "maxRiskInr": 0,
-            },
-            "core": {
-                "accumBand": "1950-2080", "structSl": 1750.0, "kpiStop": nse_cur.get("kpiStop", "Pre-IPO"),
-                "baseTarget": 2540.0, "bullTarget": 2750.0, "upsidePct": 10.1,
-                "valModel": nse_cur.get("valMethod", "Forward P/E"),
-                "roe": nse_cur.get("roe", 46.0), "pe": nse_cur.get("fwdPe", 52.1), "de": "--",
-                "shares": 0, "tranche1Shares": 0, "tranche2Shares": 0, "tranche3Shares": 0, "allocInr": 0,
-            },
-            "isCurated": True, "isCore": True, "isSwing": False, "isCommonDual": False,
-            "watchRemark": "Pre-IPO Unlisted Equity", "watchTag": "PRE_IPO_FOCUS",
-        })
-
-    # Prioritize all 24 Curated + Top 30 tightest Phase 2/1 coils
-    curated_watch = [w for w in watchlist_candidates if w.get("isCurated")]
-    radar_coils = [w for w in watchlist_candidates if not w.get("isCurated")]
+    # 4. Watchlist (Top 35 Live Tightest Non-Confirmed P2/P1 Coils across the 750 NSE Universe)
+    radar_coils = [
+        {**t, "watchTag": "COILING_RADAR"}
+        for t in tickets
+        if t["ticker"] not in confirm_swing_tickers
+        and t["stockTier"] in ("PHASE_2", "PHASE_1")
+        and t["sectorTier"] != "EXTENDED"
+    ]
     radar_coils.sort(
         key=lambda x: (
             1 if x["stockTier"] == "PHASE_2" else 0,
             1 if x["sectorTier"] in ("PHASE_3", "PHASE_2") else 0,
+            1 if x.get("stage2Pass") else 0,
             x["stockScore"],
             -x["bbwPct"],
         ),
         reverse=True,
     )
-    watchlist = curated_watch + radar_coils[:30]
+    watchlist = radar_coils[:35]
 
     # Single-ticker universal lookup (preserve isCommonDual & sizeMult on confirm rows)
     compact_pool = {t["ticker"]: t for t in tickets}
@@ -1253,9 +1209,9 @@ def build_daily_trade_plan_telegram(
             )
         lines.append("")
 
-        p2_watch = [w for w in watch if not w.get("isCurated")][:5]
+        p2_watch = watch[:5]
         if p2_watch:
-            lines.append(f"📋 *WATCHLIST TOP COILS ({len(watch)} Total — Focus + Early Coils):*")
+            lines.append(f"📋 *WATCHLIST TOP COILS ({len(watch)} Live Early Coils):*")
             lines.append("• " + ", ".join(f"`{w['ticker']}` ({_md_label(w['stockTier'])} {w['stockScore']})" for w in p2_watch))
             lines.append("")
     else:
