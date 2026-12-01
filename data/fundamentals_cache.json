@@ -1428,5 +1428,93 @@
     "qualifiesCore": false,
     "fundReason": "ROE 9.7% < 12.0%",
     "fetched_at": "2026-11-30"
+  },
+  "AEGISLOG": {
+    "ticker": "AEGISLOG",
+    "roePct": 17.3,
+    "deRatio": 0.51,
+    "peRatio": 31.8,
+    "pbRatio": 6.79,
+    "mcapCr": 48877.4,
+    "qualifiesCore": true,
+    "fundReason": "ROE 17.3% | D/E 0.51 | P/E 31.8",
+    "fetched_at": "2026-12-01"
+  },
+  "AKUMS": {
+    "ticker": "AKUMS",
+    "roePct": 10.9,
+    "deRatio": 0.03,
+    "peRatio": 21.18,
+    "pbRatio": 3.3,
+    "mcapCr": 11554.6,
+    "qualifiesCore": false,
+    "fundReason": "ROE 10.9% < 12.0%",
+    "fetched_at": "2026-12-01"
+  },
+  "APOLLOHOSP": {
+    "ticker": "APOLLOHOSP",
+    "roePct": 22.5,
+    "deRatio": 0.73,
+    "peRatio": 41.65,
+    "pbRatio": 12.33,
+    "mcapCr": 130757.8,
+    "qualifiesCore": false,
+    "fundReason": "D/E 0.73 > 0.6 (Healthcare)",
+    "fetched_at": "2026-12-01"
+  },
+  "MBAPL": {
+    "ticker": "MBAPL",
+    "roePct": 28.6,
+    "deRatio": 1.33,
+    "peRatio": 42.39,
+    "pbRatio": 8.9,
+    "mcapCr": 8432.3,
+    "qualifiesCore": false,
+    "fundReason": "D/E 1.33 > 0.9 (Industrial / General)",
+    "fetched_at": "2026-12-01"
+  },
+  "WOCKPHARMA": {
+    "ticker": "WOCKPHARMA",
+    "roePct": 7.8,
+    "deRatio": 0.41,
+    "peRatio": 91.36,
+    "pbRatio": 7.28,
+    "mcapCr": 37444.4,
+    "qualifiesCore": false,
+    "fundReason": "ROE 7.8% < 12.0%; Val P/E 91.36 P/B 7.28 out of bounds",
+    "fetched_at": "2026-12-01"
+  },
+  "CEMPRO": {
+    "ticker": "CEMPRO",
+    "roePct": 26.7,
+    "deRatio": 0.35,
+    "peRatio": 23.82,
+    "pbRatio": 8.67,
+    "mcapCr": 24367.8,
+    "qualifiesCore": true,
+    "fundReason": "ROE 26.7% | D/E 0.35 | P/E 23.82",
+    "fetched_at": "2026-12-01"
+  },
+  "LTFOODS": {
+    "ticker": "LTFOODS",
+    "roePct": 14.4,
+    "deRatio": 0.37,
+    "peRatio": 13.44,
+    "pbRatio": 2.89,
+    "mcapCr": 14143.6,
+    "qualifiesCore": true,
+    "fundReason": "ROE 14.4% | D/E 0.37 | P/E 13.44",
+    "fetched_at": "2026-12-01"
+  },
+  "GAIL": {
+    "ticker": "GAIL",
+    "roePct": 13.6,
+    "deRatio": 0.25,
+    "peRatio": 10.72,
+    "pbRatio": 1.3,
+    "mcapCr": 125340.7,
+    "qualifiesCore": true,
+    "fundReason": "ROE 13.6% | D/E 0.25 | P/E 10.72",
+    "fetched_at": "2026-12-01"
   }
 }
