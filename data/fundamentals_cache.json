@@ -1527,5 +1527,104 @@
     "qualifiesCore": false,
     "fundReason": "ROE 11.6% < 12.0%",
     "fetched_at": "2026-12-01"
+  },
+  "ENGINERSIN": {
+    "ticker": "ENGINERSIN",
+    "roePct": 29.7,
+    "deRatio": 0.0,
+    "peRatio": 21.13,
+    "pbRatio": 5.19,
+    "mcapCr": 17339.0,
+    "qualifiesCore": true,
+    "fundReason": "ROE 29.7% | D/E 0.0 | P/E 21.13",
+    "fetched_at": "2026-12-01"
+  },
+  "LUMAXIND": {
+    "ticker": "LUMAXIND",
+    "roePct": 22.8,
+    "deRatio": 1.1,
+    "peRatio": 16.77,
+    "pbRatio": 5.4,
+    "mcapCr": 5238.9,
+    "qualifiesCore": false,
+    "fundReason": "D/E 1.1 > 0.6 (Consumer)",
+    "fetched_at": "2026-12-01"
+  },
+  "WELENT": {
+    "ticker": "WELENT",
+    "roePct": 18.2,
+    "deRatio": 0.59,
+    "peRatio": 19.38,
+    "pbRatio": 2.89,
+    "mcapCr": 9672.0,
+    "qualifiesCore": true,
+    "fundReason": "ROE 18.2% | D/E 0.59 | P/E 19.38",
+    "fetched_at": "2026-12-01"
+  },
+  "PINELABS": {
+    "ticker": "PINELABS",
+    "roePct": 3.3,
+    "deRatio": 0.06,
+    "peRatio": 37.28,
+    "pbRatio": 3.33,
+    "mcapCr": 19791.2,
+    "qualifiesCore": false,
+    "fundReason": "ROE 3.3% < 12.0%",
+    "fetched_at": "2026-12-01"
+  },
+  "MSTCLTD": {
+    "ticker": "MSTCLTD",
+    "roePct": 28.9,
+    "deRatio": 0.15,
+    "peRatio": 17.25,
+    "pbRatio": 4.83,
+    "mcapCr": 4732.3,
+    "qualifiesCore": true,
+    "fundReason": "ROE 28.9% | D/E 0.15 | P/E 17.25",
+    "fetched_at": "2026-12-01"
+  },
+  "PPLPHARMA": {
+    "ticker": "PPLPHARMA",
+    "roePct": -2.6,
+    "deRatio": 0.72,
+    "peRatio": 60.7,
+    "pbRatio": 4.27,
+    "mcapCr": 33075.2,
+    "qualifiesCore": false,
+    "fundReason": "ROE -2.6% < 12.0%; D/E 0.72 > 0.6 (Healthcare)",
+    "fetched_at": "2026-12-01"
+  },
+  "PVRINOX": {
+    "ticker": "PVRINOX",
+    "roePct": 6.0,
+    "deRatio": 0.85,
+    "peRatio": 23.91,
+    "pbRatio": 2.19,
+    "mcapCr": 15881.4,
+    "qualifiesCore": false,
+    "fundReason": "ROE 6.0% < 12.0%; D/E 0.85 > 0.6 (Consumer)",
+    "fetched_at": "2026-12-01"
+  },
+  "WIPRO": {
+    "ticker": "WIPRO",
+    "roePct": 15.9,
+    "deRatio": 0.28,
+    "peRatio": 14.16,
+    "pbRatio": 2.44,
+    "mcapCr": 193608.8,
+    "qualifiesCore": true,
+    "fundReason": "ROE 15.9% | D/E 0.28 | P/E 14.16",
+    "fetched_at": "2026-12-01"
+  },
+  "BECTORFOOD": {
+    "ticker": "BECTORFOOD",
+    "roePct": 12.4,
+    "deRatio": 0.15,
+    "peRatio": 30.77,
+    "pbRatio": 5.02,
+    "mcapCr": 6688.7,
+    "qualifiesCore": true,
+    "fundReason": "ROE 12.4% | D/E 0.15 | P/E 30.77",
+    "fetched_at": "2026-12-01"
   }
 }
