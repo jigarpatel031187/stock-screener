@@ -1017,15 +1017,21 @@ def build_trade_plan_payload(
     raw_mkt_wd = (sector_rotation or {}).get("market_weekday")
     market_weekday = int(raw_mkt_wd) if raw_mkt_wd is not None else int(now_ist.weekday())
 
-    # Resolve yesterday's baseline for daily delta computation (market_date handles delayed runs past midnight IST)
+    # Resolve yesterday's baseline strictly forward (never overwrite prev_trade_plan backwards on stale YF bars)
     baseline_prev = prev_trade_plan
+    cached_curr = None
     if baseline_prev is None:
         cached_curr = load_trade_plan_cache(TRADE_PLAN_CACHE_PATH)
         prev_mkt_date = str(cached_curr.get("market_date") or "") if cached_curr else ""
+        if prev_mkt_date and prev_mkt_date > market_date:
+            # Guard against transient Yahoo Finance CDN lag returning an older benchmark date
+            market_date = prev_mkt_date
+            if cached_curr.get("market_weekday") is not None:
+                market_weekday = int(cached_curr["market_weekday"])
         is_new_session = (
             bool(cached_curr)
             and (
-                (bool(prev_mkt_date) and prev_mkt_date != market_date)
+                (bool(prev_mkt_date) and market_date > prev_mkt_date)
                 or (not prev_mkt_date and not str(cached_curr.get("generated_at", "")).startswith(today_prefix))
             )
         )
@@ -1044,7 +1050,7 @@ def build_trade_plan_payload(
         "market_weekday": market_weekday,
         "telegram_dispatched_market_date": (
             cached_curr.get("telegram_dispatched_market_date")
-            if ("cached_curr" in locals() and cached_curr and not prev_trade_plan)
+            if (cached_curr and not prev_trade_plan)
             else None
         ),
         "capital": capital,

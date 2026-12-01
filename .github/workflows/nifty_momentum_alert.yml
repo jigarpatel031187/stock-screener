@@ -2,12 +2,10 @@ name: AntiGravity Smart Money Dual Track Radar (Daily 5 PM)
 
 on:
   schedule:
-    # Primary trigger: 05:03 PM IST (11:33 AM UTC - off-peak minute)
+    # Single fallback trigger if both 5 PM Cloud webhook & Windows 5:01 PM trigger missed (auto-deduped when already delivered)
     - cron: '33 11 * * 1-5'
-    # Automatic backup trigger: 05:37 PM IST (12:07 PM UTC - distinct queue window; auto-deduped if primary delivered)
-    - cron: '07 12 * * 1-5'
-  workflow_dispatch: # Allows manual trigger from GitHub UI anytime
-  repository_dispatch: # Allows external automated webhook pings (e.g. from cron-job.org)
+  workflow_dispatch: # Triggered on-demand or via Windows 5:01 PM Task Scheduler
+  repository_dispatch: # Triggered via Cloud Scheduler webhook at 5:02 PM IST (works even when laptop is off)
     types: [daily-alert]
 
 concurrency:

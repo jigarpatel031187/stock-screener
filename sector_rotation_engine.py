@@ -1044,15 +1044,21 @@ def compute_sector_rotation_payload(
             bench_df = get_hist("^NSEI")
     bench_close = bench_df["Close"] if (bench_df is not None and not bench_df.empty) else pd.Series(dtype=float)
     bench_norm = _normalize_series_index(bench_close) if not bench_close.empty else pd.Series(dtype=float)
+    nifty50_df = get_hist("^NSEI")
+    _n50_norm = _normalize_series_index(nifty50_df["Close"]) if (nifty50_df is not None and not nifty50_df.empty) else pd.Series(dtype=float)
+    _date_cands = []
     if not bench_norm.empty:
-        _mkt_last_ts = pd.Timestamp(bench_norm.index[-1])
+        _date_cands.append(pd.Timestamp(bench_norm.index[-1]))
+    if not _n50_norm.empty:
+        _date_cands.append(pd.Timestamp(_n50_norm.index[-1]))
+    if _date_cands:
+        _mkt_last_ts = max(_date_cands)
         market_date_str = _mkt_last_ts.strftime("%Y-%m-%d")
         market_weekday = int(_mkt_last_ts.weekday())
     else:
         market_date_str = now_ist.strftime("%Y-%m-%d")
         market_weekday = int(now_ist.weekday())
 
-    nifty50_df = get_hist("^NSEI")
     nifty50_rets = _compute_period_returns(nifty50_df["Close"]) if nifty50_df is not None else {"d1": 0.0, "w1": 0.0, "m1": 0.0, "m3": 0.0, "y1": 0.0, "last": 0.0}
     bench_rets = _compute_period_returns(bench_norm, pre_normalized=True) if not bench_norm.empty else nifty50_rets
 

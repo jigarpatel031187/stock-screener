@@ -16,9 +16,29 @@ if (-not $GhPath) {
     $GhPath = "C:\Program Files\GitHub CLI\gh.exe"
 }
 
+# Pre-check: skip duplicate dispatch if today's evening run already ran (or yesterday's catch-up already covered overnight)
 $dispatched = $false
 for ($attempt = 1; $attempt -le 3; $attempt++) {
     try {
+        $recentRaw = (& $GhPath run list --workflow nifty_momentum_alert.yml -R jigarpatel031187/stock-screener --limit 3 --json createdAt,event,status,conclusion 2>&1) | Out-String
+        if ($LASTEXITCODE -eq 0 -and $recentRaw.Trim().StartsWith("[")) {
+            $runs = $recentRaw | ConvertFrom-Json
+            $nowLocal = Get-Date
+            if ($nowLocal.Hour -ge 15) {
+                $cutoffUtc = [DateTime]::Today.AddHours(15).AddMinutes(30).ToUniversalTime()
+            } else {
+                $cutoffUtc = $nowLocal.ToUniversalTime().AddHours(-10)
+            }
+            $alreadyRan = $runs | Where-Object {
+                ([DateTime]::Parse($_.createdAt).ToUniversalTime() -ge $cutoffUtc) -and ($_.conclusion -ne "failure")
+            } | Select-Object -First 1
+            if ($alreadyRan) {
+                $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+                Add-Content -Path $LogFile -Value "[$ts] SKIPPED: Prior workflow run already active/succeeded for this session ($($alreadyRan.event) at $($alreadyRan.createdAt))."
+                exit 0
+            }
+        }
+
         $output = (& $GhPath workflow run nifty_momentum_alert.yml -R jigarpatel031187/stock-screener 2>&1) | Out-String
         $code = $LASTEXITCODE
         $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")

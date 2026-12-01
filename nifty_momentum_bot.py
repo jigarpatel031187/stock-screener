@@ -1392,17 +1392,18 @@ def main():
         active_breakouts, pre_breakout_squeezes, total_scanned=total_scanned, strategy_metrics=strategy_metrics
     )
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    curr_mkt_date = (trade_plan_payload or {}).get("market_date")
-    prev_sent_mkt_date = (trade_plan_payload or {}).get("telegram_dispatched_market_date")
-    skip_duplicate_schedule = (
-        event_name == "schedule"
+    curr_mkt_date = str((trade_plan_payload or {}).get("market_date") or "")
+    prev_sent_mkt_date = str((trade_plan_payload or {}).get("telegram_dispatched_market_date") or "")
+    skip_duplicate_auto = (
+        event_name in ("schedule", "repository_dispatch")
         and bool(curr_mkt_date)
-        and prev_sent_mkt_date == curr_mkt_date
+        and bool(prev_sent_mkt_date)
+        and prev_sent_mkt_date >= curr_mkt_date
     )
 
-    if skip_duplicate_schedule:
+    if skip_duplicate_auto:
         logger.info(
-            f"Skipping duplicate Telegram broadcast for market session {curr_mkt_date} on 'schedule' trigger (already delivered)."
+            f"Skipping duplicate Telegram broadcast for market session {curr_mkt_date} on '{event_name}' trigger (already delivered {prev_sent_mkt_date})."
         )
     elif TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
         report_ok = send_telegram_alert(report)
@@ -1425,7 +1426,7 @@ def main():
                 logger.warning(f"Failed sending Telegram Trade Plan brief: {e}")
 
         if report_ok and plan_ok and trade_plan_payload and curr_mkt_date:
-            trade_plan_payload["telegram_dispatched_market_date"] = curr_mkt_date
+            trade_plan_payload["telegram_dispatched_market_date"] = max(curr_mkt_date, prev_sent_mkt_date)
             try:
                 save_trade_plan_cache(trade_plan_payload)
             except Exception as e:
