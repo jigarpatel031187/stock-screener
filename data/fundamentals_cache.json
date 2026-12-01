@@ -1516,5 +1516,16 @@
     "qualifiesCore": true,
     "fundReason": "ROE 13.6% | D/E 0.25 | P/E 10.72",
     "fetched_at": "2026-12-01"
+  },
+  "BAJAJHLDNG": {
+    "ticker": "BAJAJHLDNG",
+    "roePct": 11.6,
+    "deRatio": null,
+    "peRatio": 15.04,
+    "pbRatio": 1.89,
+    "mcapCr": 139762.4,
+    "qualifiesCore": false,
+    "fundReason": "ROE 11.6% < 12.0%",
+    "fetched_at": "2026-12-01"
   }
 }
