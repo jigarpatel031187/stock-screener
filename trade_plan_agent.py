@@ -748,7 +748,7 @@ def compute_trade_plan_diff(curr_tp: dict, prev_tp: Optional[dict]) -> dict:
         if cs.get("status") != ps.get("status") or cs.get("action") != ps.get("action"):
             o_changed.append({
                 "ticker": s,
-                "reason": f"{ps.get('status')}/{ps.get('action')} -> {cs.get('status')}/{cs.get('action')} ({cs.get('note', '')[:70]})",
+                "reason": f"{ps.get('status')}/{ps.get('action')} -> {cs.get('status')}/{cs.get('action')} ({cs.get('note', '')[:150]})",
             })
 
     total_changes = sum(
@@ -1094,18 +1094,53 @@ def _md_label(val: Any) -> str:
     return _md_safe(val).strip()
 
 
+def _short_sec(sector: str) -> str:
+    """Compact readable sector tag for mobile-friendly Telegram lines."""
+    m = {
+        "Capital Goods": "CapGoods",
+        "Pharmaceuticals": "Pharma",
+        "Energy & Power": "Power",
+        "Services & Logistics": "Logistics",
+        "FMCG & Consumer": "FMCG",
+        "Consumer Durables": "Durables",
+        "Media & Entertainment": "Media",
+        "Metals & Mining": "Metals",
+        "Capital Markets": "CapMkts",
+        "Infrastructure": "Infra",
+    }
+    return m.get(sector, sector or "NSE")
+
+
+def _compact_exit_tag(reason: str, promoted_set: Optional[set] = None, ticker: str = "") -> str:
+    """Shortens diff exit rationale into crisp mobile bracket tag."""
+    if promoted_set and ticker in promoted_set:
+        return "Upgraded"
+    r = reason or ""
+    if "EXTENDED" in r:
+        return "Extended"
+    if "cooled to" in r:
+        part = r.split("cooled to")[-1].strip().replace("PHASE_", "P")
+        return part
+    if "Failed fundamental" in r:
+        return "Fund Fail"
+    if "PHASE_1" in r:
+        return "P1"
+    if "PHASE_2" in r:
+        return "P2"
+    return ""
+
+
 def build_daily_trade_plan_telegram(
     trade_plan: dict,
     prev_trade_plan: Optional[dict] = None,
     force_friday_mode: Optional[bool] = None,
 ) -> str:
     """
-    Smart Telegram Cadence:
-      - Mon-Thu (5 PM): Sends ONLY daily changes + rationale across Confirm 1-2M,
-        Confirm 8-12M, Common in Both, Open Positions, and Watchlist.
-      - Every Friday Evening (including delayed post-midnight CI catch-ups for Friday's close):
-        Sends Daily Changes + Full Complete Existing Roster of Common in Both,
-        Confirm 1-2M, Confirm 8-12M, and Open Ledger / 25% Runners.
+    Smart Telegram Cadence (Mobile-First Clean Layout):
+      - Mon-Thu (5 PM): Action alerts first, then compact grouped changes with actionable
+        Buy / SL / T1 levels for new Dual-Confirm promotions.
+      - Every Friday Evening: Daily changes + complete Weekly Roster across Common in Both,
+        Confirm 1-2M, Confirm 8-12M, and Top Watchlist Coils.
     """
     now_ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
     mkt_wd = trade_plan.get("market_weekday")
@@ -1122,107 +1157,210 @@ def build_daily_trade_plan_telegram(
     cores = trade_plan.get("confirm_core", trade_plan.get("core_queue", []))
     commons = trade_plan.get("common_dual", [])
     watch = trade_plan.get("watchlist", [])
+    lookup = trade_plan.get("stock_lookup", {})
     diff = compute_trade_plan_diff(trade_plan, prev_trade_plan) if prev_trade_plan is not None else trade_plan.get("diff_summary", {})
     gen_at = trade_plan.get("generated_at", "Live")
     mkt_date = trade_plan.get("market_date")
-    mkt_suffix = f" [Close {mkt_date}]" if mkt_date else ""
+    mkt_suffix = f" | Close {mkt_date}" if mkt_date else ""
     cap = trade_plan.get("capital", DEFAULT_CAPITAL_INR)
+    sep = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
     header_title = (
-        f"📅 *FRIDAY FULL WEEKLY TRADE PLAN SUMMARY* | _{_md_safe(gen_at)}{_md_safe(mkt_suffix)}_"
+        f"📅 *FRIDAY WEEKLY TRADE PLAN*\n_{_md_safe(gen_at)}{_md_safe(mkt_suffix)}_"
         if is_friday
-        else f"⚡ *DAILY TRADE PLAN CHANGE BRIEF (5 PM)* | _{_md_safe(gen_at)}{_md_safe(mkt_suffix)}_"
+        else f"⚡ *5 PM TRADE PLAN BRIEF*\n_{_md_safe(gen_at)}{_md_safe(mkt_suffix)}_"
     )
     lines = [
         header_title,
-        f"⚖️ *Regime:* `{reg.get('label', 'SELECTIVE')}` (`{reg.get('breadth_pct', 0)}% Adv` | VIX `{reg.get('vix', 0)}`) | Capital `₹{cap/100000:.1f}L`",
-        f"🔥 *Open Heat:* `{aud.get('open_heat_pct', 0)}%` / `{MAX_PORTFOLIO_HEAT_PCT}%` Cap | Active Non-FreeRoll Swings: `{aud.get('active_swing_count', 0)}/{MAX_ACTIVE_SWINGS}`",
+        sep,
+        f"🧭 *Regime:* `{reg.get('label', 'SELECTIVE')}` (`{reg.get('breadth_pct', 0)}% Adv` · VIX `{reg.get('vix', 0)}`)",
+        f"💼 *Portfolio:* `{aud.get('active_swing_count', 0)}/{MAX_ACTIVE_SWINGS}` Slots · Heat `{aud.get('open_heat_pct', 0)}% / {MAX_PORTFOLIO_HEAT_PCT}%` · Cap `₹{cap/100000:.1f}L`",
         "",
     ]
 
-    # Section A: Daily Changes & Rationale (Sent EVERY Day Mon-Fri)
-    lines.append("🔔 *DAILY CHANGES & RATIONALE (vs Prior Run):*")
-    if not diff.get("has_prev"):
-        lines.append("• _Baseline snapshot initialized today; daily change alerts active from next 5 PM run._")
-    elif diff.get("total_changes", 0) == 0:
-        lines.append("• _No additions, removals, or status triggers today — stay anchored to current levels._")
-    else:
-        bucket_titles = [
-            ("common_dual", "🔥 Common in Both"),
-            ("confirm_swing", "⚡ Confirm 1–2M"),
-            ("confirm_core", "🏛 Confirm 8–12M"),
-            ("watchlist", "📋 Watchlist"),
-        ]
-        for key, label in bucket_titles:
-            b = diff.get(key, {})
-            for item in b.get("added", [])[:5]:
-                lines.append(f"• *+ ADDED [{label}]* `{item['ticker']}`: {_md_safe(item['reason'])}")
-            for item in b.get("removed", [])[:5]:
-                lines.append(f"• *- REMOVED [{label}]* `{item['ticker']}`: {_md_safe(item['reason'])}")
-        op = diff.get("open_positions", {})
-        for item in op.get("added", [])[:5]:
-            lines.append(f"• *+ NEW POSITION* `{item['ticker']}`: {_md_safe(item['reason'])}")
-        for item in op.get("status_changed", [])[:5]:
-            lines.append(f"• *↻ STATUS SHIFT* `{item['ticker']}`: {_md_safe(item['reason'])}")
-        for item in op.get("removed", [])[:5]:
-            lines.append(f"• *✓ EXITED* `{item['ticker']}`: {_md_safe(item['reason'])}")
-    lines.append("")
-
-    # Always flag urgent Open Action triggers (18D Time-Stops, T1 Free-Roll, 25% Runners, Spring Reclaim)
+    # Block 1: Immediate Execution & Position Triggers at VERY TOP
     urgent_actions = [
         a for a in aud.get("open_actions", [])
-        if a.get("timeStop") or a.get("status") in ("T1_HIT", "RUNNER_ACTIVE", "SPRING_RECLAIM") or "BOOK_T1" in str(a.get("action")) or "PYRAMID" in str(a.get("action"))
+        if a.get("timeStop") or a.get("status") in ("T1_HIT", "RUNNER_ACTIVE", "SPRING_RECLAIM")
+        or "BOOK_T1" in str(a.get("action")) or "PYRAMID" in str(a.get("action"))
     ]
-    if urgent_actions:
-        lines.append(f"🛡️ *IMMEDIATE POSITION ACTIONS ({len(urgent_actions)}):*")
+    urgent_syms = {a.get("symbol") for a in urgent_actions}
+    op = diff.get("open_positions", {})
+    op_added = [x for x in op.get("added", []) if x.get("ticker") not in urgent_syms]
+    op_removed = op.get("removed", [])
+
+    if urgent_actions or op_added or op_removed:
+        tot_act = len(urgent_actions) + len(op_added) + len(op_removed)
+        lines.append(f"🛡️ *TODAY'S EXECUTION ALERTS ({tot_act})*")
         for a in urgent_actions[:6]:
-            fr = " [0% Heat]" if a.get("freeRoll") else ""
+            fr = " · 0% Heat" if a.get("freeRoll") else ""
             lines.append(
-                f"• `{a['symbol']}` (`{a['status']}`{fr}): *{_md_label(a['action'])}* @ ₹{a['cmp']} — {_md_safe(a['note'])}"
+                f"▸ `{a['symbol']}` · *{_md_label(a['action'])}* @ `₹{a['cmp']}` (`{_md_label(a['status'])}`{fr})"
             )
+            lines.append(f"   _{_md_safe(a['note'])}_")
+        for x in op_added[:3]:
+            lines.append(f"▸ *NEW:* `{x['ticker']}` · _{_md_safe(x['reason'])}_")
+        for x in op_removed[:3]:
+            lines.append(f"▸ *EXIT:* `{x['ticker']}` · _{_md_safe(x['reason'])}_")
         lines.append("")
+
+    # Block 2: Clean Grouped Daily Changes (vs Prior Run)
+    lines.append(sep)
+    if not diff.get("has_prev"):
+        lines.append("🔔 *DAILY CHANGES:* _Baseline snapshot initialized today; daily change briefs start next run._")
+        lines.append("")
+    elif diff.get("total_changes", 0) == 0:
+        lines.append("🔔 *DAILY CHANGES:* _No additions or exits across any bucket today — stay anchored to current levels._")
+        lines.append("")
+    else:
+        promoted_all = {
+            item["ticker"]
+            for bk in ("common_dual", "confirm_swing", "confirm_core")
+            for item in (diff.get(bk, {}).get("added") or [])
+        }
+
+        # 2A. Common in Both Changes (Top 3 promoted with actionable Buy/SL/T1)
+        dc = diff.get("common_dual", {})
+        c_add = dc.get("added", [])
+        c_rem = dc.get("removed", [])
+        if c_add or c_rem:
+            lines.append(f"🔥 *COMMON IN BOTH* (`{len(commons)}` Live · `+{len(c_add)} / -{len(c_rem)}`)")
+            if c_add:
+                scored_add = sorted(
+                    c_add,
+                    key=lambda x: ((lookup.get(x["ticker"]) or {}).get("stockScore", 0), (lookup.get(x["ticker"]) or {}).get("roePct") or 0),
+                    reverse=True,
+                )
+                for item in scored_add[:3]:
+                    tk = item["ticker"]
+                    st = lookup.get(tk) or {}
+                    sw = st.get("swing") or {}
+                    sec_s = _short_sec(st.get("sector", ""))
+                    s_tier = _md_label(st.get("stockTier", "")).replace("PHASE ", "P")
+                    sec_tier = _md_label(st.get("sectorTier", "")).replace("PHASE ", "P")
+                    roe_s = f" · ROE `{st.get('roePct')}%`" if st.get("roePct") is not None else ""
+                    if sw.get("entryRef"):
+                        lines.append(f"  ➕ `{tk}` ({sec_s} {sec_tier}→{s_tier} · SM {st.get('stockScore', '')}{roe_s})")
+                        lines.append(f"      Buy `₹{sw['entryRef']}` · GTT SL `₹{sw['hardGttSl']}` · T1 `₹{sw['t1_2r']}`")
+                    else:
+                        lines.append(f"  ➕ `{tk}` · _{_md_safe(item['reason'])}_")
+                if len(scored_add) > 3:
+                    rest = ", ".join(f"`{x['ticker']}`" for x in scored_add[3:8])
+                    extra = f" (+{len(scored_add) - 8} more)" if len(scored_add) > 8 else ""
+                    lines.append(f"  _+{len(scored_add) - 3} more In:_ {rest}{extra}")
+            if c_rem:
+                rem_str = ", ".join(
+                    f"`{x['ticker']}`" + (f" ({_compact_exit_tag(x['reason'])})" if _compact_exit_tag(x["reason"]) else "")
+                    for x in c_rem[:5]
+                )
+                extra = f" _(+{len(c_rem) - 5} more)_" if len(c_rem) > 5 else ""
+                lines.append(f"  ➖ *Out:* {rem_str}{extra}")
+            lines.append("")
+
+        # 2B. Confirm 1-2M Changes (Compact scannable in/out)
+        ds = diff.get("confirm_swing", {})
+        s_add = ds.get("added", [])
+        s_rem = ds.get("removed", [])
+        if s_add or s_rem:
+            lines.append(f"⚡ *CONFIRM 1–2M* (`{len(swings)}` Live · `+{len(s_add)} / -{len(s_rem)}`)")
+            if s_add:
+                # Highlight new setups not already printed in Common top 3
+                s_sorted = sorted(s_add, key=lambda x: (lookup.get(x["ticker"]) or {}).get("stockScore", 0), reverse=True)
+                in_str = ", ".join(
+                    f"`{x['ticker']}` ({_short_sec((lookup.get(x['ticker']) or {}).get('sector', ''))} {(lookup.get(x['ticker']) or {}).get('stockScore', '')})"
+                    for x in s_sorted[:5]
+                )
+                extra = f" _(+{len(s_sorted) - 5} more)_" if len(s_sorted) > 5 else ""
+                lines.append(f"  ➕ *In:* {in_str}{extra}")
+            if s_rem:
+                out_str = ", ".join(
+                    f"`{x['ticker']}`" + (f" ({_compact_exit_tag(x['reason'])})" if _compact_exit_tag(x["reason"]) else "")
+                    for x in s_rem[:5]
+                )
+                extra = f" _(+{len(s_rem) - 5} more)_" if len(s_rem) > 5 else ""
+                lines.append(f"  ➖ *Out:* {out_str}{extra}")
+            lines.append("")
+
+        # 2C. Confirm 8-12M Changes
+        dk = diff.get("confirm_core", {})
+        k_add = dk.get("added", [])
+        k_rem = dk.get("removed", [])
+        if k_add or k_rem:
+            lines.append(f"🏛 *CONFIRM 8–12M* (`{len(cores)}` Live · `+{len(k_add)} / -{len(k_rem)}`)")
+            if k_add:
+                k_str = ", ".join(
+                    f"`{x['ticker']}`" + (f" (ROE {(lookup.get(x['ticker']) or {}).get('roePct')}%)" if (lookup.get(x["ticker"]) or {}).get("roePct") is not None else "")
+                    for x in k_add[:5]
+                )
+                extra = f" _(+{len(k_add) - 5} more)_" if len(k_add) > 5 else ""
+                lines.append(f"  ➕ *In:* {k_str}{extra}")
+            if k_rem:
+                k_out = ", ".join(
+                    f"`{x['ticker']}`" + (f" ({_compact_exit_tag(x['reason'])})" if _compact_exit_tag(x["reason"]) else "")
+                    for x in k_rem[:5]
+                )
+                extra = f" _(+{len(k_rem) - 5} more)_" if len(k_rem) > 5 else ""
+                lines.append(f"  ➖ *Out:* {k_out}{extra}")
+            lines.append("")
+
+        # 2D. Watchlist Coils (Ultra-compact 2-line digest)
+        dw = diff.get("watchlist", {})
+        w_add = dw.get("added", [])
+        w_rem = dw.get("removed", [])
+        if w_add or w_rem:
+            lines.append(f"📋 *WATCHLIST COILS* (`{len(watch)}` Live · `+{len(w_add)} / -{len(w_rem)}`)")
+            if w_add:
+                w_str = ", ".join(f"`{x['ticker']}` ({(lookup.get(x['ticker']) or {}).get('stockScore', '')})" for x in w_add[:5])
+                extra = f" _(+{len(w_add) - 5} more)_" if len(w_add) > 5 else ""
+                lines.append(f"  ➕ {w_str}{extra}")
+            if w_rem:
+                w_out = ", ".join(
+                    f"`{x['ticker']}`" + (f" ({_compact_exit_tag(x['reason'], promoted_all, x['ticker'])})" if _compact_exit_tag(x["reason"], promoted_all, x["ticker"]) else "")
+                    for x in w_rem[:5]
+                )
+                extra = f" _(+{len(w_rem) - 5} more)_" if len(w_rem) > 5 else ""
+                lines.append(f"  ➖ {w_out}{extra}")
+            lines.append("")
 
     # Section B: Friday Full Review of All Existing Rosters
     if is_friday or not diff.get("has_prev"):
-        lines.append(f"🔥 *COMMON IN BOTH (Dual Confirm — {len(commons)}):*")
+        lines.append(sep)
+        lines.append(f"🔥 *WEEKLY COMMON IN BOTH ({len(commons)} Dual Confirmed)*")
         if not commons:
             lines.append("• _None currently passing both gates simultaneously._")
         else:
             for s in commons[:8]:
                 sw = s["swing"]
                 lines.append(
-                    f"• `{s['ticker']}` (`{s['sizeMult']}R` | SM `{s['stockScore']}` | ROE `{s.get('roePct', '--')}%`): "
-                    f"Buy `₹{sw['entryRef']}` ({sw['shares']} sh = `40%/45%/15%`) | Hard SL `₹{sw['hardGttSl']}` | EOD SL `₹{sw['softEodSl']}` | T1 `₹{sw['t1_2r']}`"
+                    f"• `{s['ticker']}` (`{s['sizeMult']}R` · SM `{s['stockScore']}` · ROE `{s.get('roePct', '--')}%`)\n"
+                    f"  Buy `₹{sw['entryRef']}` ({sw['shares']}sh `40/45/15`) · GTT `₹{sw['hardGttSl']}` · EOD `₹{sw['softEodSl']}` · T1 `₹{sw['t1_2r']}`"
                 )
         lines.append("")
 
-        lines.append(f"⚡ *CONFIRM 1–2M ROSTER ({len(swings)} | Top Sector P2/P3 + Stock P3):*")
+        lines.append(f"⚡ *WEEKLY CONFIRM 1–2M ROSTER ({len(swings)} | Sector P2/P3 + Stock P3)*")
         for s in swings[:10]:
             sw = s["swing"]
-            w_tag = " `[0.5R WATCH: P1 Sector]`" if s.get("isP1Watch") else f" `[{s['guard']}]`"
+            w_tag = " `[0.5R WATCH]`" if s.get("isP1Watch") else f" `[{s['guard']}]`"
             lines.append(
-                f"• `{s['ticker']}` ({_md_label(s['sectorTier'])}->{_md_label(s['stockTier'])} {s['stockScore']}){w_tag}: "
-                f"₹{sw['entryRef']} ({sw['shares']}sh) | GTT SL ₹{sw['hardGttSl']} | EOD SL ₹{sw['softEodSl']}"
+                f"• `{s['ticker']}` ({_short_sec(s['sector'])} {s['stockScore']}){w_tag}: Buy `₹{sw['entryRef']}` ({sw['shares']}sh) · GTT `₹{sw['hardGttSl']}` · EOD `₹{sw['softEodSl']}`"
             )
         lines.append("")
 
-        lines.append(f"🏛 *CONFIRM 8–12M CORE ROSTER ({len(cores)} | ROE >=12% Verified):*")
+        lines.append(f"🏛 *WEEKLY CONFIRM 8–12M CORE ({len(cores)} | ROE ≥12%)*")
         for c in cores[:10]:
             cr = c["core"]
             lines.append(
-                f"• `{c['ticker']}` (ROE `{cr.get('roe', '--')}%` | P/E `{cr.get('pe', '--')}`): *{_md_label(c['coreAction'])}* "
-                f"@ `₹{cr['accumBand']}` ({cr['shares']}sh) | 150DMA SL `₹{cr['structSl']}` | Base `₹{cr['baseTarget']:.0f}`"
+                f"• `{c['ticker']}` (ROE `{cr.get('roe', '--')}%` · P/E `{cr.get('pe', '--')}`): *{_md_label(c['coreAction'])}* @ `₹{cr['accumBand']}` · 150D `₹{cr['structSl']}` · Base `₹{cr['baseTarget']:.0f}`"
             )
         lines.append("")
 
         p2_watch = watch[:5]
         if p2_watch:
-            lines.append(f"📋 *WATCHLIST TOP COILS ({len(watch)} Live Early Coils):*")
-            lines.append("• " + ", ".join(f"`{w['ticker']}` ({_md_label(w['stockTier'])} {w['stockScore']})" for w in p2_watch))
+            lines.append(f"📋 *TOP COILS ({len(watch)}):* " + ", ".join(f"`{w['ticker']}` ({w['stockScore']})" for w in p2_watch))
             lines.append("")
-    else:
-        lines.append(f"📊 *Roster Snapshot:* Common Dual `{len(commons)}` · Confirm 1–2M `{len(swings)}` · Confirm 8–12M `{len(cores)}` · Watchlist `{len(watch)}` _(Full roster sent every Friday 5 PM)_")
 
+    lines.append(sep)
+    lines.append(f"📊 *Summary:* `{len(commons)}` Common · `{len(swings)}` Swing · `{len(cores)}` Core · `{len(watch)}` Watch")
     lines.append("🌐 [Open Interactive F5 Execution Desk](https://jigarpatel031187.github.io/stock-screener/)")
     return "\n".join(lines)
 
