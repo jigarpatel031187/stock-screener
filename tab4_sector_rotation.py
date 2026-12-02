@@ -711,6 +711,8 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
             </div>
           </div>
 
+          <div id="sr-exec-ledger-audit" style="display:none; margin-bottom:12px;"></div>
+
           <div class="sr-panel">
             <div class="sr-table-wrap">
               <table class="sr-table">
@@ -1085,7 +1087,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
 
       const ui = {
         timer: null,
-        escAttr: (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'),
+        escAttr: (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'),
         copyFallback: (text) => {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -1111,6 +1113,13 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
         fmtInr: (v) => {
           if (Math.abs(v) >= 100000) return `₹${(v / 100000).toFixed(2)}L`;
           return `₹${Math.round(v).toLocaleString('en-IN')}`;
+        },
+        fmtSignedInr: (v, exact = false) => {
+          const n = Number(v) || 0;
+          const sign = n > 0 ? '+' : (n < 0 ? '-' : '');
+          const abs = Math.abs(n);
+          if (!exact && abs >= 100000) return `${sign}₹${(abs / 100000).toFixed(2)}L`;
+          return `${sign}₹${Math.round(abs).toLocaleString('en-IN')}`;
         }
       };
 
@@ -2311,6 +2320,18 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
         gttPct: (TRADE_PLAN_DB.regime && TRADE_PLAN_DB.regime.gtt_cash_reserve_pct ? TRADE_PLAN_DB.regime.gtt_cash_reserve_pct : 25) / 100,
         showFormulas: true,
         customTicker: null,
+        ledgerFilter: 'open',
+        excludeSplitAnomaly: false,
+
+        setLedgerFilter: (f) => {
+          execEngine.ledgerFilter = f;
+          execEngine.render();
+        },
+
+        toggleSplitAnomaly: () => {
+          execEngine.excludeSplitAnomaly = !execEngine.excludeSplitAnomaly;
+          execEngine.render();
+        },
 
         toggleFormulaDrawer: () => {
           execEngine.showFormulas = !execEngine.showFormulas;
@@ -2472,9 +2493,154 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
           return TRADE_PLAN_DB.confirm_swing || [];
         },
 
+        renderOpenLedgerAudit: () => {
+          const host = document.getElementById('sr-exec-ledger-audit');
+          if (!host) return;
+          host.style.display = 'block';
+          const aud = TRADE_PLAN_DB.portfolio_audit || {};
+          const openList = aud.open_actions || [];
+          const closedList = aud.closed_actions || [];
+          const ls = aud.ledger_stats || {};
+          const anomalyCnt = ls.anomaly_count || 0;
+          const anomalySyms = (ls.anomaly_symbols || []).join(', ');
+          const rawBlk = ls.raw || {};
+          const cleanBlk = ls.clean || rawBlk;
+          const blk = (execEngine.excludeSplitAnomaly && anomalyCnt > 0) ? cleanBlk : rawBlk;
+
+          const oneR = execEngine.capital * (execEngine.riskPct / 100);
+          const gGainR = Number(blk.gross_gains_r || 0);
+          const gLossR = Number(blk.gross_losses_r || 0);
+          const realNetR = Number(blk.realized_net_r || 0);
+          const openMtmR = Number(blk.open_mtm_r ?? openList.filter(a => a.status === 'ACTIVE').reduce((s, a) => s + Number(a.pnlR || 0), 0));
+          const combNetR = Number((realNetR + openMtmR).toFixed(2));
+
+          const realGainInr = gGainR * oneR;
+          const realLossInr = gLossR * oneR;
+          const realInr = realNetR * oneR;
+          const openInr = openMtmR * oneR;
+          const combInr = combNetR * oneR;
+          const realRetPct = (realInr / Math.max(1, execEngine.capital)) * 100;
+          const combRetPct = (combInr / Math.max(1, execEngine.capital)) * 100;
+
+          const cleanCombInr = (Number(cleanBlk.realized_net_r || 0) + Number(cleanBlk.open_mtm_r || 0)) * oneR;
+          const cleanWr = Number(cleanBlk.win_rate_pct || 0);
+          const cleanPf = Number(cleanBlk.profit_factor || 0);
+          const cleanEdgePct = Number(cleanBlk.edge_ratio_pct || 1.0);
+
+          const lc = blk.lifecycle || {};
+          const activeCnt = lc.active ?? openList.filter(a => a.status === 'ACTIVE').length;
+          const t1Cnt = lc.t1_hit ?? openList.filter(a => a.status === 'T1_HIT').length;
+          const runCnt = lc.runner_active ?? openList.filter(a => a.status === 'RUNNER_ACTIVE').length;
+          const pendCnt = lc.pending_trigger ?? openList.filter(a => a.status === 'PENDING_TRIGGER').length;
+          const sprCnt = lc.spring_reclaim ?? openList.filter(a => a.status === 'SPRING_RECLAIM').length;
+          const winExitCnt = (lc.t2_hit || 0) + (lc.runner_exited || 0) + (lc.stopped_be || 0);
+          const timeExitCnt = lc.time_stop_exited || 0;
+          const slExitCnt = lc.stopped_out || 0;
+          const expCnt = lc.expired || 0;
+          const totalTracked = Number(blk.total_signals || (openList.length + closedList.length));
+          const resolvedCnt = Number(blk.resolved_count || 0);
+
+          const barTot = Math.max(1, activeCnt + t1Cnt + runCnt + pendCnt + winExitCnt + timeExitCnt + slExitCnt + expCnt);
+          const segPct = (n) => ((n / barTot) * 100).toFixed(1);
+
+          const resolvedList = closedList.filter(x => !['EXPIRED'].includes(x.status));
+          const winsList = resolvedList.filter(x => Number(x.pnlR || 0) > 0);
+          const lossExpList = closedList.filter(x => Number(x.pnlR || 0) <= 0 || x.status === 'EXPIRED');
+          const allCount = openList.length + closedList.length;
+
+          const f = execEngine.ledgerFilter || 'open';
+          const anomalyBanner = anomalyCnt > 0 ? `
+            <button class="sr-btn ${execEngine.excludeSplitAnomaly ? 'active' : 'amber'}" style="font-size:10px; padding:3px 9px;" onclick="SR.execEngine.toggleSplitAnomaly()">
+              ${execEngine.excludeSplitAnomaly ? '✓ Ex-Split Clean Active' : `⚠ Exclude Split Data Mismatch (${anomalySyms})`}
+            </button>
+          ` : '';
+
+          host.innerHTML = `
+            <div class="sr-panel" style="border-color: rgba(0, 230, 118, 0.35); margin-bottom:0;">
+              <div class="sr-panel-hdr" style="background: linear-gradient(90deg, rgba(0,230,118,0.09), rgba(0,212,255,0.08), #131a26);">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="sr-panel-title sr-pos">🛡️ OPEN LEDGER, RUNNER MONITOR &amp; STRATEGY AUDIT</span>
+                  <span class="sr-pill pill-cyan">1R = ${ui.fmtSignedInr(oneR, true).replace('+','')} (${execEngine.riskPct}% of ${ui.fmtInr(execEngine.capital)})</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  ${anomalyBanner}
+                </div>
+              </div>
+              <div class="sr-panel-body" style="display:flex; flex-direction:column; gap:10px;">
+                <div class="sr-kpi-strip" style="margin-bottom:0; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+                  <div class="sr-kpi-card" style="border-left: 3px solid #00e676;">
+                    <span class="sr-kpi-lbl">Strategy Win Rate</span>
+                    <span class="sr-kpi-val sr-pos">${blk.win_rate_pct ?? 0}%</span>
+                    <span class="sr-kpi-sub">${blk.win_count ?? 0} Wins · ${blk.loss_count ?? 0} Losses (${resolvedCnt} Resolved)</span>
+                    <span class="sr-kpi-sub">Open MTM: ${blk.open_green_count ?? 0}/${blk.open_active_count ?? 0} green${(!execEngine.excludeSplitAnomaly && anomalyCnt > 0) ? ` · Ex-Split: ${cleanWr}%` : ''}</span>
+                  </div>
+                  <div class="sr-kpi-card" style="border-left: 3px solid #38bdf8;">
+                    <span class="sr-kpi-lbl">Net Strategy Return</span>
+                    <span class="sr-kpi-val ${combNetR >= 0 ? 'sr-pos' : 'sr-neg'}">${combNetR >= 0 ? '+' : ''}${combNetR}R (${combRetPct >= 0 ? '+' : ''}${combRetPct.toFixed(2)}%)</span>
+                    <span class="sr-kpi-sub">Realized: ${realNetR >= 0 ? '+' : ''}${realNetR}R (${realRetPct >= 0 ? '+' : ''}${realRetPct.toFixed(2)}%)</span>
+                    <span class="sr-kpi-sub">Open MTM: ${openMtmR >= 0 ? '+' : ''}${openMtmR}R on Capital ${ui.fmtInr(execEngine.capital)}</span>
+                  </div>
+                  <div class="sr-kpi-card" style="border-left: 3px solid #c084fc;">
+                    <span class="sr-kpi-lbl">Profit Factor</span>
+                    <span class="sr-kpi-val" style="color:#d8b4fe;">${blk.profit_factor ?? 0}x</span>
+                    <span class="sr-kpi-sub">Gross Won: +${gGainR}R (${ui.fmtSignedInr(realGainInr, true)})</span>
+                    <span class="sr-kpi-sub">Gross Lost: -${gLossR}R (-${ui.fmtInr(realLossInr)})${(!execEngine.excludeSplitAnomaly && anomalyCnt > 0) ? ` · Clean: ${cleanPf}x` : ''}</span>
+                  </div>
+                  <div class="sr-kpi-card" style="border-left: 3px solid #ffb300;">
+                    <span class="sr-kpi-lbl">Asymmetric Payoff Edge</span>
+                    <span class="sr-kpi-val sr-warn">+${blk.avg_win_pct ?? 0}% / -${blk.avg_loss_pct ?? 0}% (${blk.edge_ratio_pct ?? 1}x)</span>
+                    <span class="sr-kpi-sub">R-Payoff: +${blk.avg_win_r ?? 0}R / -${blk.avg_loss_r ?? 0}R (${blk.edge_ratio_r ?? 1}x) · Exp: ${(blk.expectancy_r ?? 0) >= 0 ? '+' : ''}${blk.expectancy_r ?? 0}R/trade</span>
+                    <span class="sr-kpi-sub">${(!execEngine.excludeSplitAnomaly && anomalyCnt > 0) ? `Clean Ex-Split Edge: ${cleanEdgePct}x (+${cleanBlk.avg_win_pct}% / -${cleanBlk.avg_loss_pct}%)` : '40% T1 · 35% T2 · 25% Uncapped 20-EMA Runner'}</span>
+                  </div>
+                  <div class="sr-kpi-card" style="border-left: 3px solid ${combInr >= 0 ? '#00e676' : '#ff3b5c'}; background: ${combInr >= 0 ? 'rgba(0,230,118,0.05)' : 'rgba(255,59,92,0.05)'};">
+                    <span class="sr-kpi-lbl">Total Profit / Loss (Amount ₹)</span>
+                    <span class="sr-kpi-val ${combInr >= 0 ? 'sr-pos' : 'sr-neg'}">${ui.fmtSignedInr(combInr, true)}</span>
+                    <span class="sr-kpi-sub">Realized: <strong>${ui.fmtSignedInr(realInr, true)}</strong> · Open MTM: <strong>${ui.fmtSignedInr(openInr, true)}</strong></span>
+                    <span class="sr-kpi-sub">${(!execEngine.excludeSplitAnomaly && anomalyCnt > 0) ? `Ex-Split Clean Total: <strong>${ui.fmtSignedInr(cleanCombInr, true)}</strong>` : `Live Rupee Scaling @ ${ui.fmtSignedInr(oneR, true).replace('+','')}/1R`}</span>
+                  </div>
+                  <div class="sr-kpi-card" style="border-left: 3px solid #00d4ff;">
+                    <span class="sr-kpi-lbl">Lifecycle Distribution (${totalTracked} Signals)</span>
+                    <div style="display:flex; height:7px; border-radius:4px; overflow:hidden; background:#121822; margin:3px 0 4px 0;">
+                      <div style="width:${segPct(activeCnt + t1Cnt + runCnt)}%; background:#38bdf8;" title="Active / Runners"></div>
+                      <div style="width:${segPct(pendCnt)}%; background:#ffb300;" title="Pending GTT"></div>
+                      <div style="width:${segPct(winExitCnt)}%; background:#00e676;" title="Closed Wins (T2/BE)"></div>
+                      <div style="width:${segPct(timeExitCnt)}%; background:#a855f7;" title="18D Time-Stop"></div>
+                      <div style="width:${segPct(slExitCnt)}%; background:#ff3b5c;" title="Stopped Out"></div>
+                      <div style="width:${segPct(expCnt)}%; background:#64748b;" title="Expired"></div>
+                    </div>
+                    <div style="display:flex; gap:4px; flex-wrap:wrap; font-size:9.5px;" class="sr-mono">
+                      <span class="sr-pill pill-cyan">Act ${activeCnt + t1Cnt + runCnt}</span>
+                      <span class="sr-pill pill-amber">Pend ${pendCnt}</span>
+                      <span class="sr-pill pill-p3">Spr ${sprCnt}</span>
+                      <span class="sr-pill pill-emerald">Win ${winExitCnt}</span>
+                      <span class="sr-pill pill-violet">18D ${timeExitCnt}</span>
+                      <span class="sr-pill pill-crimson">SL ${slExitCnt}</span>
+                      <span class="sr-pill pill-neutral">Exp ${expCnt}</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding-top:6px; border-top:1px solid #182130;">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span class="sr-kpi-lbl" style="margin-right:4px;">Ledger View:</span>
+                    <button class="sr-btn ${f === 'open' ? 'active' : ''}" onclick="SR.execEngine.setLedgerFilter('open')">🛡️ Open, Pending &amp; Spring (${openList.length})</button>
+                    <button class="sr-btn ${f === 'all' ? 'active' : ''}" onclick="SR.execEngine.setLedgerFilter('all')">📊 All History (${allCount})</button>
+                    <button class="sr-btn ${f === 'wins' ? 'active' : ''}" onclick="SR.execEngine.setLedgerFilter('wins')">🟢 Closed Wins (${winsList.length})</button>
+                    <button class="sr-btn ${f === 'closed_losses' ? 'active' : ''}" onclick="SR.execEngine.setLedgerFilter('closed_losses')">🔴 Closed Losses &amp; Exits (${lossExpList.length})</button>
+                  </div>
+                  <div class="sr-muted" style="font-size:10px;">
+                    Click any row for 3-Card Equity &amp; Stop Audit • Total Rupee P&amp;L updates live with Capital &amp; 1R Risk above.
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+
         render: () => {
           execEngine.renderRegimeStrip();
           const bkt = execEngine.bucket;
+          const auditHost = document.getElementById('sr-exec-ledger-audit');
+          if (auditHost && bkt !== 'open_ledger') auditHost.style.display = 'none';
           const thead = document.getElementById('sr-exec-thead');
           const tbody = document.getElementById('sr-exec-tbody');
 
@@ -2603,28 +2769,93 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
           }
 
           if (bkt === 'open_ledger') {
-            const list = execEngine.getStocks();
-            thead.innerHTML = `<tr>
-              <th>Symbol / Track</th><th class="sr-num">CMP (₹)</th><th>Status &amp; Heat</th><th>Daily Execution Rule (18D Time-Stop / Runner)</th>
-              <th>Sector &rarr; Stock SM</th><th class="sr-num">Days Held</th><th class="sr-num">Entry / SL</th><th class="sr-num">T1 / T2</th><th class="sr-num">PnL (R / %)</th>
-            </tr>`;
-            tbody.innerHTML = list.length ? list.map(a => {
-              const safeTk = ui.escAttr(a.symbol);
-              const actCls = a.timeStop ? 'pill-amber' : (a.freeRoll ? 'pill-emerald' : (a.action === 'REENTRY_WATCH' ? 'pill-p3' : 'pill-cyan'));
-              const heatBadge = a.freeRoll ? '<span class="sr-pill pill-emerald" style="font-size:9px;">FREE-ROLL 0% HEAT</span>' : (a.timeStop ? '<span class="sr-pill pill-amber" style="font-size:9px;">18D TIME-STOP</span>' : '');
-              return `<tr class="sr-row-click" onclick="SR.inspectorModal.open('${safeTk}')">
-                <td><span class="sr-ticker-btn">${a.symbol}</span><div class="sr-muted" style="font-size:10px;">${a.track} • ${a.sector}</div></td>
-                <td class="sr-num sr-bold">₹${Number(a.cmp || 0).toFixed(2)}</td>
-                <td><span class="sr-pill ${a.status === 'SPRING_RECLAIM' ? 'pill-p3' : 'pill-neutral'}">${a.status}</span> ${heatBadge}</td>
-                <td><span class="sr-pill ${actCls}">${a.action}</span><div class="sr-muted" style="font-size:10px; margin-top:2px; white-space:normal; max-width:240px;">${a.note}</div></td>
-                <td>${execEngine.phaseBadgeHtml(a.sectorTier, '')} &rarr; ${execEngine.phaseBadgeHtml(a.stockTier, '')}</td>
-                <td class="sr-num sr-mono">${a.daysHeld || 0}d</td>
-                <td class="sr-num">₹${a.entry} / <span class="sr-neg sr-bold">₹${a.sl}</span></td>
-                <td class="sr-num sr-pos">₹${a.t1} / ₹${a.t2}</td>
-                <td class="sr-num ${a.pnlR >= 0 ? 'sr-pos' : 'sr-neg'} sr-bold">${a.pnlR > 0 ? '+' : ''}${a.pnlR}R (${a.pnlPct > 0 ? '+' : ''}${a.pnlPct}%)</td>
+            execEngine.renderOpenLedgerAudit();
+            const aud = TRADE_PLAN_DB.portfolio_audit || {};
+            const openList = aud.open_actions || [];
+            const closedList = aud.closed_actions || [];
+            const f = execEngine.ledgerFilter || 'open';
+            const oneR = execEngine.capital * (execEngine.riskPct / 100);
+
+            if (f === 'open') {
+              thead.innerHTML = `<tr>
+                <th>Symbol / Track</th><th class="sr-num">CMP (₹)</th><th>Status &amp; Heat</th><th>Daily Execution Rule (18D Time-Stop / Runner)</th>
+                <th>Sector &rarr; Stock SM</th><th class="sr-num">Days Held</th><th class="sr-num">Entry / SL</th><th class="sr-num">T1 / T2</th><th class="sr-num">PnL (₹ / R / %)</th>
               </tr>`;
-            }).join('') : '<tr><td colspan="9" class="sr-muted">No open positions, runners, or Spring re-entry watches in ledger.</td></tr>';
-            execEngine.updateSummary(list);
+              tbody.innerHTML = openList.length ? openList.map(a => {
+                const safeTk = ui.escAttr(a.symbol);
+                const actCls = a.timeStop ? 'pill-amber' : (a.freeRoll ? 'pill-emerald' : (a.action === 'REENTRY_WATCH' ? 'pill-p3' : 'pill-cyan'));
+                const heatBadge = a.freeRoll ? '<span class="sr-pill pill-emerald" style="font-size:9px;">FREE-ROLL 0% HEAT</span>' : (a.timeStop ? '<span class="sr-pill pill-amber" style="font-size:9px;">18D TIME-STOP</span>' : '');
+                const rowR = Number(a.pnlR || 0);
+                const rowPct = Number(a.pnlPct || 0);
+                const rowInr = (a.status === 'PENDING_TRIGGER' || a.status === 'SPRING_RECLAIM') ? 0 : rowR * oneR;
+                return `<tr class="sr-row-click" onclick="SR.inspectorModal.open('${safeTk}')">
+                  <td><span class="sr-ticker-btn">${a.symbol}</span><div class="sr-muted" style="font-size:10px;">${a.track} • ${a.sector}</div></td>
+                  <td class="sr-num sr-bold">₹${Number(a.cmp || 0).toFixed(2)}</td>
+                  <td><span class="sr-pill ${a.status === 'SPRING_RECLAIM' ? 'pill-p3' : 'pill-neutral'}">${a.status}</span> ${heatBadge}</td>
+                  <td><span class="sr-pill ${actCls}">${a.action}</span><div class="sr-muted" style="font-size:10px; margin-top:2px; white-space:normal; max-width:240px;">${ui.escAttr(a.note || '')}</div></td>
+                  <td>${execEngine.phaseBadgeHtml(a.sectorTier, '')} &rarr; ${execEngine.phaseBadgeHtml(a.stockTier, '')}</td>
+                  <td class="sr-num sr-mono">${a.daysHeld || 0}d</td>
+                  <td class="sr-num">₹${a.entry} / <span class="sr-neg sr-bold">₹${a.sl}</span></td>
+                  <td class="sr-num sr-pos">₹${a.t1} / ₹${a.t2}</td>
+                  <td class="sr-num ${rowR > 0 ? 'sr-pos' : (rowR < 0 ? 'sr-neg' : 'sr-muted')} sr-bold">${ui.fmtSignedInr(rowInr, true)}<div class="sr-muted" style="font-size:9.5px;">${rowR > 0 ? '+' : ''}${rowR}R (${rowPct > 0 ? '+' : ''}${rowPct}%)</div></td>
+                </tr>`;
+              }).join('') : '<tr><td colspan="9" class="sr-muted">No open positions, runners, or Spring re-entry watches in ledger.</td></tr>';
+              execEngine.updateSummary(openList);
+              return;
+            }
+
+            let rows = [];
+            if (f === 'all') {
+              rows = [
+                ...openList.map(x => ({ ...x, _kind: 'OPEN' })),
+                ...closedList.map(x => ({ ...x, _kind: 'CLOSED' })),
+              ];
+            } else if (f === 'wins') {
+              rows = closedList.filter(x => x.status !== 'EXPIRED' && Number(x.pnlR || 0) > 0).map(x => ({ ...x, _kind: 'CLOSED' }));
+            } else {
+              rows = closedList.filter(x => x.status === 'EXPIRED' || Number(x.pnlR || 0) <= 0).map(x => ({ ...x, _kind: 'CLOSED' }));
+            }
+            if (execEngine.excludeSplitAnomaly) {
+              rows = rows.filter(x => !x.isSplitAnomaly);
+            }
+
+            thead.innerHTML = `<tr>
+              <th>Symbol / Track</th><th>Lifecycle Status</th><th>Rule / Exit Context</th><th class="sr-num">Entry Date / Exit Date</th>
+              <th class="sr-num">Days Held</th><th class="sr-num">Entry / SL</th><th class="sr-num">CMP or Exit (₹)</th><th class="sr-num">P&amp;L (R / %)</th><th class="sr-num">P&amp;L Amount (₹)</th>
+            </tr>`;
+            const statusPillCls = (st) => {
+              if (st === 'T2_HIT' || st === 'RUNNER_EXITED') return 'pill-emerald';
+              if (st === 'STOPPED_OUT_BE' || st === 'T1_HIT' || st === 'RUNNER_ACTIVE') return 'pill-cyan';
+              if (st === 'TIME_STOP_EXITED') return 'pill-violet';
+              if (st === 'STOPPED_OUT') return 'pill-crimson';
+              if (st === 'SPRING_RECLAIM') return 'pill-p3';
+              if (st === 'PENDING_TRIGGER') return 'pill-amber';
+              if (st === 'ACTIVE') return 'pill-blue';
+              return 'pill-neutral';
+            };
+            tbody.innerHTML = rows.length ? rows.map(r => {
+              const safeTk = ui.escAttr(r.symbol);
+              const rowR = Number(r.pnlR || 0);
+              const rowPct = Number(r.pnlPct || 0);
+              const noFill = (r.status === 'PENDING_TRIGGER' || r.status === 'SPRING_RECLAIM' || r.status === 'EXPIRED');
+              const rowInr = noFill ? 0 : rowR * oneR;
+              const pxOut = r._kind === 'CLOSED' ? (r.exitPrice || r.cmp || r.entry) : (r.cmp || r.entry);
+              const splitTag = r.isSplitAnomaly ? ' <span class="sr-pill pill-amber" style="font-size:8.5px;">SPLIT MISMATCH</span>' : '';
+              const ctxText = r._kind === 'CLOSED' ? (r.notes || 'Resolved Ledger Exit') : (`${r.action || ''} — ${r.note || ''}`);
+              const dtStr = r._kind === 'CLOSED' ? `${r.detectedDate || '--'} &rarr; ${r.exitDate || '--'}` : `Open (${r.daysHeld || 0}d)`;
+              return `<tr class="sr-row-click" onclick="SR.inspectorModal.open('${safeTk}')">
+                <td><span class="sr-ticker-btn">${r.symbol}</span>${splitTag}<div class="sr-muted" style="font-size:10px;">${r.track} • ${r.sector}</div></td>
+                <td><span class="sr-pill ${statusPillCls(r.status)}">${r.status}</span></td>
+                <td style="font-size:10px; white-space:normal; max-width:280px;" class="sr-muted">${ui.escAttr(ctxText)}</td>
+                <td class="sr-num sr-mono" style="font-size:10px;">${dtStr}</td>
+                <td class="sr-num sr-mono">${r.daysHeld || 0}d</td>
+                <td class="sr-num">₹${r.entry} / <span class="sr-neg">₹${r.sl}</span></td>
+                <td class="sr-num sr-bold">₹${Number(pxOut || 0).toFixed(2)}</td>
+                <td class="sr-num ${rowR > 0 ? 'sr-pos' : (rowR < 0 ? 'sr-neg' : 'sr-muted')} sr-bold">${rowR > 0 ? '+' : ''}${rowR}R (${rowPct > 0 ? '+' : ''}${rowPct}%)</td>
+                <td class="sr-num ${rowInr > 0 ? 'sr-pos' : (rowInr < 0 ? 'sr-neg' : 'sr-muted')} sr-bold">${ui.fmtSignedInr(rowInr, true)}</td>
+              </tr>`;
+            }).join('') : '<tr><td colspan="9" class="sr-muted">No matching trades in this ledger view.</td></tr>';
+            execEngine.updateSummary(rows);
             return;
           }
         },

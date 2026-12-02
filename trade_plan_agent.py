@@ -345,6 +345,112 @@ def compute_sweep_proof_stops(
     }
 
 
+_RESOLVED_LEDGER_STATUSES = frozenset({
+    "T2_HIT", "RUNNER_EXITED", "T1_HIT", "RUNNER_ACTIVE",
+    "STOPPED_OUT", "STOPPED_OUT_BE", "TIME_STOP_EXITED",
+})
+_ACTIVE_MTM_STATUSES = frozenset({"ACTIVE", "T1_HIT", "RUNNER_ACTIVE"})
+
+
+def _calc_ledger_stats_block(
+    closed_rows: list,
+    open_rows: list,
+    pending_count: int,
+    expired_count: int,
+    spring_count: int,
+    total_count: int,
+    capital: float,
+    one_r_inr: float,
+) -> dict:
+    """Computes uniform Win Rate, Net Return, Profit Factor, Payoff Edge, Lifecycle & INR P&L."""
+    wins = [r for r in closed_rows if float(r.get("pnlR") or 0.0) > 0]
+    losses = [r for r in closed_rows if float(r.get("pnlR") or 0.0) <= 0]
+    win_count = len(wins)
+    loss_count = len(losses)
+    resolved_count = len(closed_rows)
+    win_rate_pct = round((win_count / resolved_count) * 100.0, 1) if resolved_count else 0.0
+
+    gross_gains_r = round(sum(float(r.get("pnlR") or 0.0) for r in wins), 2)
+    gross_losses_r = round(abs(sum(float(r.get("pnlR") or 0.0) for r in losses)), 2)
+    realized_net_r = round(gross_gains_r - gross_losses_r, 2)
+    profit_factor = (
+        round(gross_gains_r / gross_losses_r, 2)
+        if gross_losses_r > 0
+        else (round(gross_gains_r, 2) if gross_gains_r > 0 else 0.0)
+    )
+
+    avg_win_pct = round(sum(float(r.get("pnlPct") or 0.0) for r in wins) / win_count, 2) if win_count else 0.0
+    avg_loss_pct = round(abs(sum(float(r.get("pnlPct") or 0.0) for r in losses)) / loss_count, 2) if loss_count else 0.0
+    edge_ratio_pct = round(avg_win_pct / avg_loss_pct, 2) if avg_loss_pct > 0 else (round(avg_win_pct, 2) if avg_win_pct > 0 else 1.0)
+
+    avg_win_r = round(gross_gains_r / win_count, 2) if win_count else 0.0
+    avg_loss_r = round(gross_losses_r / loss_count, 2) if loss_count else 0.0
+    edge_ratio_r = round(avg_win_r / avg_loss_r, 2) if avg_loss_r > 0 else (round(avg_win_r, 2) if avg_win_r > 0 else 1.0)
+    expectancy_r = round(realized_net_r / resolved_count, 2) if resolved_count else 0.0
+
+    # Purely unrealized MTM from ACTIVE trades (avoid double-counting T1_HIT/RUNNER_ACTIVE already in closed_rows)
+    open_pure = [r for r in open_rows if r.get("status") == "ACTIVE"]
+    open_active_count = len(open_rows)
+    open_green_count = sum(1 for r in open_rows if float(r.get("pnlR") or 0.0) > 0)
+    open_mtm_r = round(sum(float(r.get("pnlR") or 0.0) for r in open_pure), 2)
+    combined_net_r = round(realized_net_r + open_mtm_r, 2)
+
+    cap_safe = max(1.0, float(capital or DEFAULT_CAPITAL_INR))
+    realized_gross_win_inr = round(gross_gains_r * one_r_inr, 0)
+    realized_gross_loss_inr = round(gross_losses_r * one_r_inr, 0)
+    realized_pnl_inr = round(realized_net_r * one_r_inr, 0)
+    open_mtm_pnl_inr = round(open_mtm_r * one_r_inr, 0)
+    combined_pnl_inr = round(combined_net_r * one_r_inr, 0)
+
+    realized_return_pct = round((realized_pnl_inr / cap_safe) * 100.0, 2)
+    combined_return_pct = round((combined_pnl_inr / cap_safe) * 100.0, 2)
+
+    lifecycle = {
+        "active": sum(1 for r in open_rows if r.get("status") == "ACTIVE"),
+        "t1_hit": sum(1 for r in open_rows if r.get("status") == "T1_HIT"),
+        "runner_active": sum(1 for r in open_rows if r.get("status") == "RUNNER_ACTIVE"),
+        "pending_trigger": pending_count,
+        "spring_reclaim": spring_count,
+        "t2_hit": sum(1 for r in closed_rows if r.get("status") == "T2_HIT"),
+        "runner_exited": sum(1 for r in closed_rows if r.get("status") == "RUNNER_EXITED"),
+        "stopped_be": sum(1 for r in closed_rows if r.get("status") == "STOPPED_OUT_BE"),
+        "time_stop_exited": sum(1 for r in closed_rows if r.get("status") == "TIME_STOP_EXITED"),
+        "stopped_out": sum(1 for r in closed_rows if r.get("status") == "STOPPED_OUT"),
+        "expired": expired_count,
+    }
+
+    return {
+        "total_signals": total_count,
+        "resolved_count": resolved_count,
+        "win_count": win_count,
+        "loss_count": loss_count,
+        "win_rate_pct": win_rate_pct,
+        "gross_gains_r": gross_gains_r,
+        "gross_losses_r": gross_losses_r,
+        "realized_net_r": realized_net_r,
+        "profit_factor": profit_factor,
+        "avg_win_pct": avg_win_pct,
+        "avg_loss_pct": avg_loss_pct,
+        "edge_ratio_pct": edge_ratio_pct,
+        "avg_win_r": avg_win_r,
+        "avg_loss_r": avg_loss_r,
+        "edge_ratio_r": edge_ratio_r,
+        "expectancy_r": expectancy_r,
+        "open_active_count": open_active_count,
+        "open_green_count": open_green_count,
+        "open_mtm_r": open_mtm_r,
+        "combined_net_r": combined_net_r,
+        "realized_return_pct": realized_return_pct,
+        "combined_return_pct": combined_return_pct,
+        "realized_gross_win_inr": realized_gross_win_inr,
+        "realized_gross_loss_inr": realized_gross_loss_inr,
+        "realized_pnl_inr": realized_pnl_inr,
+        "open_mtm_pnl_inr": open_mtm_pnl_inr,
+        "combined_pnl_inr": combined_pnl_inr,
+        "lifecycle": lifecycle,
+    }
+
+
 def evaluate_open_trades(
     trades: list,
     stock_lookup: dict,
@@ -353,17 +459,20 @@ def evaluate_open_trades(
     risk_pct: float = DEFAULT_SWING_RISK_PCT,
 ) -> dict:
     """
-    Audits live ledger positions:
+    Audits live & historical ledger positions:
       - T1_HIT / RUNNER_ACTIVE with SL >= Entry count as Free-Roll (0% heat & frees sector/swing slot!)
       - ACTIVE held >= 18 sessions & < +0.5R while Home Sector rose -> TIME_STOP_ROTATE
       - RUNNER_ACTIVE -> trails remaining 25% uncapped on Daily/Weekly Close < 20-EMA / 50-DMA
       - Recent <= 7D stops -> Spring & Reclaim watch
+      - Computes full Strategy Win Rate, Net Return, Profit Factor, Payoff Edge, Lifecycle & INR P&L
     """
     open_actions = []
+    closed_actions = []
     open_symbols = set()
     active_non_freeroll_count = 0
     sector_counts: Dict[str, int] = {}
     total_open_risk_inr = 0.0
+    expired_count = 0
 
     now_ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
     risk_inr_per_slot = capital * (risk_pct / 100.0)
@@ -454,53 +563,119 @@ def evaluate_open_trades(
                 "t2": round(t2, 1),
                 "pnlPct": tr.get("pnl_pct", 0.0),
                 "pnlR": r_mult,
+                "oneRInr": round(risk_inr_per_slot, 2),
+                "pnlInr": round(r_mult * risk_inr_per_slot, 0) if status != "PENDING_TRIGGER" else 0.0,
                 "sectorTier": st_live.get("sectorTier", "NEUTRAL"),
                 "stockTier": st_live.get("preExplodeTier", "NEUTRAL"),
                 "note": note,
             })
 
-        elif status in ("STOPPED_OUT", "STOPPED_OUT_BE"):
-            exit_dt_str = tr.get("exit_date") or ""
-            days_since_exit = 99
-            if exit_dt_str:
-                try:
-                    dt_ex = datetime.datetime.strptime(exit_dt_str, "%Y-%m-%d")
-                    days_since_exit = (now_ist.replace(tzinfo=None) - dt_ex).days
-                except Exception:
-                    pass
-            init_sl = float(tr.get("initial_sl") or curr_sl or 0.0)
-            dma20 = float(st_live.get("dma20") or cmp_val)
-            if days_since_exit <= 7 and cmp_val > init_sl and cmp_val >= dma20 and init_sl > 0:
-                open_actions.append({
-                    "symbol": sym,
-                    "name": tr.get("name", sym),
-                    "track": tr.get("track", "Track B"),
-                    "sector": sec_key,
-                    "status": "SPRING_RECLAIM",
-                    "action": "REENTRY_WATCH",
-                    "freeRoll": False,
-                    "timeStop": False,
-                    "daysHeld": days_held,
-                    "cmp": round(cmp_val, 2),
-                    "entry": round(cmp_val, 2),
-                    "sl": round(init_sl * 0.985, 1),
-                    "t1": round(t1, 1),
-                    "t2": round(t2, 1),
-                    "pnlPct": 0.0,
-                    "pnlR": 0.0,
-                    "sectorTier": st_live.get("sectorTier", "NEUTRAL"),
-                    "stockTier": st_live.get("preExplodeTier", "NEUTRAL"),
-                    "note": f"Spring & Reclaim above SL ₹{init_sl:.0f} + 20DMA — 1-shot re-entry watch",
-                })
+        elif status in _RESOLVED_LEDGER_STATUSES or status == "EXPIRED":
+            if status == "EXPIRED":
+                expired_count += 1
+            exit_p = float(tr.get("exit_price") or cmp_val or entry_p or 0.0)
+            pct_v = float(tr.get("pnl_pct") or 0.0)
+            is_split_anomaly = (status in ("STOPPED_OUT", "STOPPED_OUT_BE", "TIME_STOP_EXITED") and r_mult <= -4.0)
+            closed_actions.append({
+                "symbol": sym,
+                "name": tr.get("name", sym),
+                "track": tr.get("track", "Track B"),
+                "sector": sec_key,
+                "status": status,
+                "detectedDate": tr.get("detected_date") or tr.get("entry_date") or "",
+                "exitDate": tr.get("exit_date") or "",
+                "daysHeld": days_held,
+                "cmp": round(cmp_val, 2),
+                "entry": round(entry_p, 2),
+                "sl": round(float(tr.get("initial_sl") or curr_sl or 0.0), 1),
+                "exitPrice": round(exit_p, 2),
+                "pnlPct": pct_v,
+                "pnlR": r_mult,
+                "oneRInr": round(risk_inr_per_slot, 2),
+                "pnlInr": round(r_mult * risk_inr_per_slot, 0) if status != "EXPIRED" else 0.0,
+                "isSplitAnomaly": is_split_anomaly,
+                "sectorTier": st_live.get("sectorTier", "NEUTRAL"),
+                "stockTier": st_live.get("preExplodeTier", "NEUTRAL"),
+                "notes": (
+                    f"Split/corporate-action price mismatch ({entry_p} -> {exit_p})"
+                    if is_split_anomaly
+                    else str(tr.get("notes") or "")[:140]
+                ),
+            })
+
+            if status in ("STOPPED_OUT", "STOPPED_OUT_BE"):
+                exit_dt_str = tr.get("exit_date") or ""
+                days_since_exit = 99
+                if exit_dt_str:
+                    try:
+                        dt_ex = datetime.datetime.strptime(exit_dt_str, "%Y-%m-%d")
+                        days_since_exit = (now_ist.replace(tzinfo=None) - dt_ex).days
+                    except Exception:
+                        pass
+                init_sl = float(tr.get("initial_sl") or curr_sl or 0.0)
+                dma20 = float(st_live.get("dma20") or cmp_val)
+                if days_since_exit <= 7 and cmp_val > init_sl and cmp_val >= dma20 and init_sl > 0:
+                    open_actions.append({
+                        "symbol": sym,
+                        "name": tr.get("name", sym),
+                        "track": tr.get("track", "Track B"),
+                        "sector": sec_key,
+                        "status": "SPRING_RECLAIM",
+                        "action": "REENTRY_WATCH",
+                        "freeRoll": False,
+                        "timeStop": False,
+                        "daysHeld": days_held,
+                        "cmp": round(cmp_val, 2),
+                        "entry": round(cmp_val, 2),
+                        "sl": round(init_sl * 0.985, 1),
+                        "t1": round(t1, 1),
+                        "t2": round(t2, 1),
+                        "pnlPct": 0.0,
+                        "pnlR": 0.0,
+                        "oneRInr": round(risk_inr_per_slot, 2),
+                        "pnlInr": 0.0,
+                        "sectorTier": st_live.get("sectorTier", "NEUTRAL"),
+                        "stockTier": st_live.get("preExplodeTier", "NEUTRAL"),
+                        "note": f"Spring & Reclaim above SL ₹{init_sl:.0f} + 20DMA — 1-shot re-entry watch",
+                    })
+
+    closed_actions.sort(key=lambda x: x.get("exitDate") or x.get("detectedDate") or "", reverse=True)
+    resolved_all = [x for x in closed_actions if x.get("status") in _RESOLVED_LEDGER_STATUSES]
+    resolved_clean = [x for x in resolved_all if not x.get("isSplitAnomaly")]
+    anomaly_syms = sorted({x["symbol"] for x in resolved_all if x.get("isSplitAnomaly")})
+
+    active_rows_only = [x for x in open_actions if x.get("status") in _ACTIVE_MTM_STATUSES]
+    pending_count = sum(1 for x in open_actions if x.get("status") == "PENDING_TRIGGER")
+    spring_count = sum(1 for x in open_actions if x.get("status") == "SPRING_RECLAIM")
+    total_cnt = len(trades or [])
+
+    raw_block = _calc_ledger_stats_block(
+        resolved_all, active_rows_only, pending_count, expired_count, spring_count,
+        total_cnt, capital, risk_inr_per_slot,
+    )
+    clean_block = _calc_ledger_stats_block(
+        resolved_clean, active_rows_only, pending_count, expired_count, spring_count,
+        max(0, total_cnt - len(resolved_all) + len(resolved_clean)), capital, risk_inr_per_slot,
+    )
 
     open_heat_pct = round((total_open_risk_inr / max(1.0, capital)) * 100.0, 2)
     return {
         "open_actions": open_actions,
+        "closed_actions": closed_actions,
         "open_symbols": open_symbols,
         "active_swing_count": active_non_freeroll_count,
         "sector_counts": sector_counts,
         "open_heat_pct": open_heat_pct,
         "open_heat_inr": round(total_open_risk_inr, 0),
+        "ledger_stats": {
+            "baseline_capital": capital,
+            "baseline_risk_pct": risk_pct,
+            "one_r_inr": round(risk_inr_per_slot, 2),
+            "anomaly_count": len(resolved_all) - len(resolved_clean),
+            "anomaly_symbols": anomaly_syms,
+            "raw": raw_block,
+            "clean": clean_block,
+        },
     }
 
 
@@ -1063,6 +1238,8 @@ def build_trade_plan_payload(
             "max_active_swings": MAX_ACTIVE_SWINGS,
             "sector_counts": audit["sector_counts"],
             "open_actions": audit["open_actions"],
+            "closed_actions": audit["closed_actions"],
+            "ledger_stats": audit["ledger_stats"],
         },
         "confirm_swing": confirm_swing,
         "confirm_core": confirm_core,
