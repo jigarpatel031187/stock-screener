@@ -1626,5 +1626,60 @@
     "qualifiesCore": true,
     "fundReason": "ROE 12.4% | D/E 0.15 | P/E 30.77",
     "fetched_at": "2026-12-01"
+  },
+  "TI": {
+    "ticker": "TI",
+    "roePct": -2.7,
+    "deRatio": 0.73,
+    "peRatio": 34.32,
+    "pbRatio": 4.47,
+    "mcapCr": 13520.4,
+    "qualifiesCore": false,
+    "fundReason": "ROE -2.7% < 12.0%; D/E 0.73 > 0.6 (Consumer)",
+    "fetched_at": "2026-12-02"
+  },
+  "GRWRHITECH": {
+    "ticker": "GRWRHITECH",
+    "roePct": 15.7,
+    "deRatio": 0.0,
+    "peRatio": 41.82,
+    "pbRatio": 6.09,
+    "mcapCr": 17704.2,
+    "qualifiesCore": true,
+    "fundReason": "ROE 15.7% | D/E 0.0 | P/E 41.82",
+    "fetched_at": "2026-12-02"
+  },
+  "KPRMILL": {
+    "ticker": "KPRMILL",
+    "roePct": 18.0,
+    "deRatio": 0.05,
+    "peRatio": 32.74,
+    "pbRatio": 6.59,
+    "mcapCr": 41020.5,
+    "qualifiesCore": true,
+    "fundReason": "ROE 18.0% | D/E 0.05 | P/E 32.74",
+    "fetched_at": "2026-12-02"
+  },
+  "KOTAKBANK": {
+    "ticker": "KOTAKBANK",
+    "roePct": 11.8,
+    "deRatio": null,
+    "peRatio": 21.15,
+    "pbRatio": 2.65,
+    "mcapCr": 516149.2,
+    "qualifiesCore": false,
+    "fundReason": "ROE 11.8% < 12.0%",
+    "fetched_at": "2026-12-02"
+  },
+  "TORNTPHARM": {
+    "ticker": "TORNTPHARM",
+    "roePct": 15.7,
+    "deRatio": 0.77,
+    "peRatio": 55.6,
+    "pbRatio": 10.45,
+    "mcapCr": 192218.9,
+    "qualifiesCore": false,
+    "fundReason": "D/E 0.77 > 0.6 (Healthcare)",
+    "fetched_at": "2026-12-02"
   }
 }
