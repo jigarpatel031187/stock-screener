@@ -1791,5 +1791,60 @@
     "qualifiesCore": false,
     "fundReason": "ROE 5.6% < 12.0%",
     "fetched_at": "2026-12-03"
+  },
+  "AEQUS": {
+    "ticker": "AEQUS",
+    "roePct": -18.4,
+    "deRatio": 0.6,
+    "peRatio": 418.93,
+    "pbRatio": 11.49,
+    "mcapCr": 16006.6,
+    "qualifiesCore": false,
+    "fundReason": "ROE -18.4% < 12.0%; Val P/E 418.93 P/B 11.49 out of bounds",
+    "fetched_at": "2026-12-03"
+  },
+  "LOTUSDEV": {
+    "ticker": "LOTUSDEV",
+    "roePct": 16.1,
+    "deRatio": 0.06,
+    "peRatio": 22.77,
+    "pbRatio": 5.63,
+    "mcapCr": 11463.0,
+    "qualifiesCore": true,
+    "fundReason": "ROE 16.1% | D/E 0.06 | P/E 22.77",
+    "fetched_at": "2026-12-03"
+  },
+  "SAREGAMA": {
+    "ticker": "SAREGAMA",
+    "roePct": 13.9,
+    "deRatio": 0.01,
+    "peRatio": 37.51,
+    "pbRatio": 6.61,
+    "mcapCr": 12059.9,
+    "qualifiesCore": true,
+    "fundReason": "ROE 13.9% | D/E 0.01 | P/E 37.51",
+    "fetched_at": "2026-12-03"
+  },
+  "CEIGALL": {
+    "ticker": "CEIGALL",
+    "roePct": 16.9,
+    "deRatio": 0.76,
+    "peRatio": 15.47,
+    "pbRatio": 2.9,
+    "mcapCr": 6691.2,
+    "qualifiesCore": true,
+    "fundReason": "ROE 16.9% | D/E 0.76 | P/E 15.47",
+    "fetched_at": "2026-12-03"
+  },
+  "INDIGO": {
+    "ticker": "INDIGO",
+    "roePct": -60.1,
+    "deRatio": 17.39,
+    "peRatio": 25.42,
+    "pbRatio": 42.57,
+    "mcapCr": 212628.5,
+    "qualifiesCore": false,
+    "fundReason": "ROE -60.1% < 12.0%; D/E 17.39 > 0.9 (Industrial / General)",
+    "fetched_at": "2026-12-03"
   }
 }
