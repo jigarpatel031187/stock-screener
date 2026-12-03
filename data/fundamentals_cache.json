@@ -1681,5 +1681,115 @@
     "qualifiesCore": false,
     "fundReason": "D/E 0.77 > 0.6 (Healthcare)",
     "fetched_at": "2026-12-02"
+  },
+  "AEROFLEX": {
+    "ticker": "AEROFLEX",
+    "roePct": 20.9,
+    "deRatio": 0.05,
+    "peRatio": 45.63,
+    "pbRatio": 13.61,
+    "mcapCr": 6763.4,
+    "qualifiesCore": true,
+    "fundReason": "ROE 20.9% | D/E 0.05 | P/E 45.63",
+    "fetched_at": "2026-12-03"
+  },
+  "ATHERENERG": {
+    "ticker": "ATHERENERG",
+    "roePct": -6.7,
+    "deRatio": 0.22,
+    "peRatio": 1041.21,
+    "pbRatio": 19.27,
+    "mcapCr": 78106.5,
+    "qualifiesCore": false,
+    "fundReason": "ROE -6.7% < 12.0%; Val P/E 1041.21 P/B 19.27 out of bounds",
+    "fetched_at": "2026-12-03"
+  },
+  "QUESS": {
+    "ticker": "QUESS",
+    "roePct": 24.0,
+    "deRatio": 0.11,
+    "peRatio": 16.1,
+    "pbRatio": 4.13,
+    "mcapCr": 4880.2,
+    "qualifiesCore": true,
+    "fundReason": "ROE 24.0% | D/E 0.11 | P/E 16.1",
+    "fetched_at": "2026-12-03"
+  },
+  "TIPSMUSIC": {
+    "ticker": "TIPSMUSIC",
+    "roePct": 78.1,
+    "deRatio": 0.01,
+    "peRatio": 33.81,
+    "pbRatio": 31.06,
+    "mcapCr": 10032.9,
+    "qualifiesCore": true,
+    "fundReason": "ROE 78.1% | D/E 0.01 | P/E 33.81",
+    "fetched_at": "2026-12-03"
+  },
+  "AXISCADES": {
+    "ticker": "AXISCADES",
+    "roePct": 2.4,
+    "deRatio": 0.92,
+    "peRatio": null,
+    "pbRatio": 11.07,
+    "mcapCr": 8401.5,
+    "qualifiesCore": false,
+    "fundReason": "ROE 2.4% < 12.0%; D/E 0.92 > 0.9 (Industrial / General); Val P/E None P/B 11.07 out of bounds",
+    "fetched_at": "2026-12-03"
+  },
+  "GROWW": {
+    "ticker": "GROWW",
+    "roePct": 28.3,
+    "deRatio": 0.01,
+    "peRatio": 36.55,
+    "pbRatio": 12.19,
+    "mcapCr": 141200.0,
+    "qualifiesCore": true,
+    "fundReason": "ROE 28.3% | D/E 0.01 | P/E 36.55",
+    "fetched_at": "2026-12-03"
+  },
+  "DIACABS": {
+    "ticker": "DIACABS",
+    "roePct": 1151.8,
+    "deRatio": 2.59,
+    "peRatio": 71.31,
+    "pbRatio": 27.41,
+    "mcapCr": 21707.0,
+    "qualifiesCore": false,
+    "fundReason": "D/E 2.59 > 0.9 (Industrial / General)",
+    "fetched_at": "2026-12-03"
+  },
+  "360ONE": {
+    "ticker": "360ONE",
+    "roePct": 12.7,
+    "deRatio": 1.67,
+    "peRatio": 29.91,
+    "pbRatio": 4.77,
+    "mcapCr": 52418.7,
+    "qualifiesCore": true,
+    "fundReason": "ROE 12.7% | D/E 1.67 | P/E 29.91",
+    "fetched_at": "2026-12-03"
+  },
+  "CENTUM": {
+    "ticker": "CENTUM",
+    "roePct": 24.0,
+    "deRatio": 0.29,
+    "peRatio": 44.1,
+    "pbRatio": 13.76,
+    "mcapCr": 6330.0,
+    "qualifiesCore": true,
+    "fundReason": "ROE 24.0% | D/E 0.29 | P/E 44.1",
+    "fetched_at": "2026-12-03"
+  },
+  "RKFORGE": {
+    "ticker": "RKFORGE",
+    "roePct": 5.6,
+    "deRatio": 0.64,
+    "peRatio": 35.82,
+    "pbRatio": 4.1,
+    "mcapCr": 15022.8,
+    "qualifiesCore": false,
+    "fundReason": "ROE 5.6% < 12.0%",
+    "fetched_at": "2026-12-03"
   }
 }
