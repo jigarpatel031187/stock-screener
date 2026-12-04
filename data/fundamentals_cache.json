@@ -1,14 +1,14 @@
 {
   "LTTS": {
     "ticker": "LTTS",
-    "roePct": 20.2,
-    "deRatio": 0.08,
-    "peRatio": 25.58,
-    "pbRatio": 6.33,
-    "mcapCr": 44835.6,
-    "qualifiesCore": true,
-    "fundReason": "ROE 20.2% | D/E 0.08 | P/E 25.58",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "BAJAJ-AUTO": {
     "ticker": "BAJAJ-AUTO",
@@ -23,14 +23,14 @@
   },
   "TECHM": {
     "ticker": "TECHM",
-    "roePct": 19.2,
-    "deRatio": 0.07,
-    "peRatio": 20.71,
-    "pbRatio": 5.52,
-    "mcapCr": 163792.6,
-    "qualifiesCore": true,
-    "fundReason": "ROE 19.2% | D/E 0.07 | P/E 20.71",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "ABB": {
     "ticker": "ABB",
@@ -56,14 +56,14 @@
   },
   "HCLTECH": {
     "ticker": "HCLTECH",
-    "roePct": 24.6,
-    "deRatio": 0.08,
-    "peRatio": 17.95,
-    "pbRatio": 5.2,
-    "mcapCr": 389185.7,
-    "qualifiesCore": true,
-    "fundReason": "ROE 24.6% | D/E 0.08 | P/E 17.95",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "BEL": {
     "ticker": "BEL",
@@ -78,25 +78,25 @@
   },
   "UNIMECH": {
     "ticker": "UNIMECH",
-    "roePct": 11.7,
-    "deRatio": 0.22,
-    "peRatio": 57.64,
-    "pbRatio": 11.71,
-    "mcapCr": 9340.5,
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
     "qualifiesCore": false,
-    "fundReason": "ROE 11.7% < 12.0%",
-    "fetched_at": "2026-11-27"
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "COFORGE": {
     "ticker": "COFORGE",
-    "roePct": 13.3,
-    "deRatio": 0.27,
-    "peRatio": 27.74,
-    "pbRatio": 4.13,
-    "mcapCr": 92379.7,
-    "qualifiesCore": true,
-    "fundReason": "ROE 13.3% | D/E 0.27 | P/E 27.74",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "SUNPHARMA": {
     "ticker": "SUNPHARMA",
@@ -188,14 +188,14 @@
   },
   "TANLA": {
     "ticker": "TANLA",
-    "roePct": 22.2,
-    "deRatio": 0.03,
-    "peRatio": 13.5,
-    "pbRatio": 3.04,
-    "mcapCr": 8253.2,
-    "qualifiesCore": true,
-    "fundReason": "ROE 22.2% | D/E 0.03 | P/E 13.5",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "MTARTECH": {
     "ticker": "MTARTECH",
@@ -210,25 +210,25 @@
   },
   "HAPPYFORGE": {
     "ticker": "HAPPYFORGE",
-    "roePct": 16.6,
-    "deRatio": 0.24,
-    "peRatio": 34.39,
-    "pbRatio": 7.39,
-    "mcapCr": 16891.1,
-    "qualifiesCore": true,
-    "fundReason": "ROE 16.6% | D/E 0.24 | P/E 34.39",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "ACUTAAS": {
     "ticker": "ACUTAAS",
-    "roePct": 26.1,
-    "deRatio": 0.01,
-    "peRatio": 49.79,
-    "pbRatio": 17.88,
-    "mcapCr": 33222.5,
-    "qualifiesCore": true,
-    "fundReason": "ROE 26.1% | D/E 0.01 | P/E 49.79",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "PARAS": {
     "ticker": "PARAS",
@@ -254,69 +254,69 @@
   },
   "NAUKRI": {
     "ticker": "NAUKRI",
-    "roePct": 4.4,
-    "deRatio": 0.0,
-    "peRatio": 51.4,
-    "pbRatio": 1.7,
-    "mcapCr": 78577.3,
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
     "qualifiesCore": false,
-    "fundReason": "ROE 4.4% < 12.0%",
-    "fetched_at": "2026-11-27"
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "GRAPHITE": {
     "ticker": "GRAPHITE",
-    "roePct": 3.8,
-    "deRatio": 0.05,
-    "peRatio": 15.18,
-    "pbRatio": 2.6,
-    "mcapCr": 15507.9,
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
     "qualifiesCore": false,
-    "fundReason": "ROE 3.8% < 12.0%",
-    "fetched_at": "2026-11-27"
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "TCS": {
     "ticker": "TCS",
-    "roePct": 45.6,
-    "deRatio": 0.1,
-    "peRatio": 16.13,
-    "pbRatio": 7.88,
-    "mcapCr": 938061.5,
-    "qualifiesCore": true,
-    "fundReason": "ROE 45.6% | D/E 0.1 | P/E 16.13",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "CPPLUS": {
     "ticker": "CPPLUS",
-    "roePct": 22.6,
-    "deRatio": 0.11,
-    "peRatio": 55.63,
-    "pbRatio": 13.72,
-    "mcapCr": 52161.4,
-    "qualifiesCore": true,
-    "fundReason": "ROE 22.6% | D/E 0.11 | P/E 55.63",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "ZENSARTECH": {
     "ticker": "ZENSARTECH",
-    "roePct": 17.1,
-    "deRatio": 0.01,
-    "peRatio": 14.18,
-    "pbRatio": 2.54,
-    "mcapCr": 12323.3,
-    "qualifiesCore": true,
-    "fundReason": "ROE 17.1% | D/E 0.01 | P/E 14.18",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "PWL": {
     "ticker": "PWL",
-    "roePct": 2.9,
-    "deRatio": 0.21,
-    "peRatio": 67.44,
-    "pbRatio": 8.44,
-    "mcapCr": 38777.7,
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
     "qualifiesCore": false,
-    "fundReason": "ROE 2.9% < 12.0%",
-    "fetched_at": "2026-11-27"
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "SONACOMS": {
     "ticker": "SONACOMS",
@@ -331,14 +331,14 @@
   },
   "PERSISTENT": {
     "ticker": "PERSISTENT",
-    "roePct": 22.9,
-    "deRatio": 0.07,
-    "peRatio": 35.44,
-    "pbRatio": 11.49,
-    "mcapCr": 103002.2,
-    "qualifiesCore": true,
-    "fundReason": "ROE 22.9% | D/E 0.07 | P/E 35.44",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "ACMESOLAR": {
     "ticker": "ACMESOLAR",
@@ -375,14 +375,14 @@
   },
   "GLAND": {
     "ticker": "GLAND",
-    "roePct": 12.2,
-    "deRatio": 0.02,
-    "peRatio": 34.18,
-    "pbRatio": 5.2,
-    "mcapCr": 55572.0,
-    "qualifiesCore": true,
-    "fundReason": "ROE 12.2% | D/E 0.02 | P/E 34.18",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "PTCIL": {
     "ticker": "PTCIL",
@@ -397,14 +397,14 @@
   },
   "SAGILITY": {
     "ticker": "SAGILITY",
-    "roePct": 10.7,
-    "deRatio": 0.09,
-    "peRatio": 15.27,
-    "pbRatio": 2.13,
-    "mcapCr": 21838.4,
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
     "qualifiesCore": false,
-    "fundReason": "ROE 10.7% < 12.0%",
-    "fetched_at": "2026-11-27"
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "GLAXO": {
     "ticker": "GLAXO",
@@ -430,36 +430,36 @@
   },
   "INFY": {
     "ticker": "INFY",
-    "roePct": 30.0,
-    "deRatio": 0.09,
-    "peRatio": 14.48,
-    "pbRatio": 4.81,
-    "mcapCr": 468628.5,
-    "qualifiesCore": true,
-    "fundReason": "ROE 30.0% | D/E 0.09 | P/E 14.48",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "SHADOWFAX": {
     "ticker": "SHADOWFAX",
-    "roePct": 17.4,
-    "deRatio": 0.19,
-    "peRatio": 43.29,
-    "pbRatio": 9.74,
-    "mcapCr": 18481.6,
-    "qualifiesCore": true,
-    "fundReason": "ROE 17.4% | D/E 0.19 | P/E 43.29",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "GPPL": {
     "ticker": "GPPL",
-    "roePct": 22.7,
-    "deRatio": 0.01,
-    "peRatio": 14.83,
-    "pbRatio": 3.54,
-    "mcapCr": 8660.3,
-    "qualifiesCore": true,
-    "fundReason": "ROE 22.7% | D/E 0.01 | P/E 14.83",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "INOXINDIA": {
     "ticker": "INOXINDIA",
@@ -474,14 +474,14 @@
   },
   "JYOTICNC": {
     "ticker": "JYOTICNC",
-    "roePct": 15.6,
-    "deRatio": 0.44,
-    "peRatio": 42.65,
-    "pbRatio": 11.28,
-    "mcapCr": 24103.4,
-    "qualifiesCore": true,
-    "fundReason": "ROE 15.6% | D/E 0.44 | P/E 42.65",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "AETHER": {
     "ticker": "AETHER",
@@ -496,14 +496,14 @@
   },
   "KRBL": {
     "ticker": "KRBL",
-    "roePct": 14.4,
-    "deRatio": 0.01,
-    "peRatio": 11.17,
-    "pbRatio": 1.54,
-    "mcapCr": 9588.2,
-    "qualifiesCore": true,
-    "fundReason": "ROE 14.4% | D/E 0.01 | P/E 11.17",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "EPL": {
     "ticker": "EPL",
@@ -518,47 +518,47 @@
   },
   "SHREEJISPG": {
     "ticker": "SHREEJISPG",
-    "roePct": 19.4,
-    "deRatio": 0.32,
-    "peRatio": 97.77,
-    "pbRatio": 17.13,
-    "mcapCr": 15004.8,
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
     "qualifiesCore": false,
-    "fundReason": "Val P/E 97.77 P/B 17.13 out of bounds",
-    "fetched_at": "2026-11-27"
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "ANANDRATHI": {
     "ticker": "ANANDRATHI",
-    "roePct": 43.0,
-    "deRatio": 0.05,
-    "peRatio": 72.75,
-    "pbRatio": 31.17,
-    "mcapCr": 40172.0,
-    "qualifiesCore": true,
-    "fundReason": "ROE 43.0% | D/E 0.05 | P/E 72.75",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "JSWINFRA": {
     "ticker": "JSWINFRA",
-    "roePct": 9.9,
-    "deRatio": 0.45,
-    "peRatio": 32.53,
-    "pbRatio": 4.66,
-    "mcapCr": 82821.3,
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
     "qualifiesCore": false,
-    "fundReason": "ROE 9.9% < 12.0%",
-    "fetched_at": "2026-11-27"
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "LTM": {
     "ticker": "LTM",
-    "roePct": 21.0,
-    "deRatio": 0.09,
-    "peRatio": 19.03,
-    "pbRatio": 5.01,
-    "mcapCr": 129575.1,
-    "qualifiesCore": true,
-    "fundReason": "ROE 21.0% | D/E 0.09 | P/E 19.03",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "DYNAMATECH": {
     "ticker": "DYNAMATECH",
@@ -584,25 +584,25 @@
   },
   "BELRISE": {
     "ticker": "BELRISE",
-    "roePct": 8.9,
-    "deRatio": 0.2,
-    "peRatio": 26.84,
-    "pbRatio": 3.29,
-    "mcapCr": 23430.2,
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
     "qualifiesCore": false,
-    "fundReason": "ROE 8.9% < 12.0%",
-    "fetched_at": "2026-11-27"
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "FSL": {
     "ticker": "FSL",
-    "roePct": 15.7,
-    "deRatio": 0.6,
-    "peRatio": 17.23,
-    "pbRatio": 4.06,
-    "mcapCr": 19843.2,
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
     "qualifiesCore": false,
-    "fundReason": "D/E 0.6 > 0.35 (IT & Tech)",
-    "fetched_at": "2026-11-27"
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "POLYMED": {
     "ticker": "POLYMED",
@@ -672,14 +672,14 @@
   },
   "NUVOCO": {
     "ticker": "NUVOCO",
-    "roePct": 4.2,
-    "deRatio": 0.53,
-    "peRatio": 20.94,
-    "pbRatio": 1.35,
-    "mcapCr": 12825.5,
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
     "qualifiesCore": false,
-    "fundReason": "ROE 4.2% < 12.0%",
-    "fetched_at": "2026-11-27"
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "KAJARIACER": {
     "ticker": "KAJARIACER",
@@ -716,14 +716,14 @@
   },
   "WAKEFIT": {
     "ticker": "WAKEFIT",
-    "roePct": 16.4,
-    "deRatio": 0.28,
-    "peRatio": 35.09,
-    "pbRatio": 3.93,
-    "mcapCr": 4616.5,
-    "qualifiesCore": true,
-    "fundReason": "ROE 16.4% | D/E 0.28 | P/E 35.09",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "JUSTDIAL": {
     "ticker": "JUSTDIAL",
@@ -749,14 +749,14 @@
   },
   "STYLAMIND": {
     "ticker": "STYLAMIND",
-    "roePct": 21.6,
-    "deRatio": 0.05,
-    "peRatio": 24.55,
-    "pbRatio": 6.17,
-    "mcapCr": 5525.2,
-    "qualifiesCore": true,
-    "fundReason": "ROE 21.6% | D/E 0.05 | P/E 24.55",
-    "fetched_at": "2026-11-27"
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   },
   "BEML": {
     "ticker": "BEML",
@@ -1846,5 +1846,60 @@
     "qualifiesCore": false,
     "fundReason": "ROE -60.1% < 12.0%; D/E 17.39 > 0.9 (Industrial / General)",
     "fetched_at": "2026-12-03"
+  },
+  "SAILIFE": {
+    "ticker": "SAILIFE",
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
+  },
+  "DEVYANI": {
+    "ticker": "DEVYANI",
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
+  },
+  "WELSPUNLIV": {
+    "ticker": "WELSPUNLIV",
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
+  },
+  "LEMONTREE": {
+    "ticker": "LEMONTREE",
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
+  },
+  "RBLBANK": {
+    "ticker": "RBLBANK",
+    "roePct": null,
+    "deRatio": null,
+    "peRatio": null,
+    "pbRatio": null,
+    "mcapCr": null,
+    "qualifiesCore": false,
+    "fundReason": "ROE N/A% < 12.0%; Val P/E None P/B None out of bounds",
+    "fetched_at": "2026-12-04"
   }
 }
