@@ -9,7 +9,7 @@ import os
 import json
 import datetime
 
-def generate_html_dashboard(active_breakouts, pre_breakout_squeezes, benchmark_indices=None, total_scanned=750, trades=None, strategy_metrics=None, sector_rotation=None, trade_plan=None):
+def generate_html_dashboard(active_breakouts, pre_breakout_squeezes, benchmark_indices=None, total_scanned=750, trades=None, strategy_metrics=None, sector_rotation=None, trade_plan=None, confirm_945=None):
     """
     Renders a futuristic dark-mode HTML dashboard with embedded JSON data,
     TradingView mini widgets, search/filter controls, and statistics.
@@ -88,8 +88,15 @@ def generate_html_dashboard(active_breakouts, pre_breakout_squeezes, benchmark_i
         except Exception:
             trade_plan = {}
 
+    if confirm_945 is None:
+        try:
+            from confirm_945 import load_confirm_945_cache
+            confirm_945 = load_confirm_945_cache() or {}
+        except Exception:
+            confirm_945 = {}
+
     from tab4_sector_rotation import render_tab4_fragments
-    sr_css, sr_html, sr_js = render_tab4_fragments(sector_rotation, trade_plan=trade_plan)
+    sr_css, sr_html, sr_js = render_tab4_fragments(sector_rotation, trade_plan=trade_plan, confirm_945=confirm_945)
     sector_nodes_count = len((sector_rotation or {}).get("universe_nodes", []))
 
     html_content = f"""<!DOCTYPE html>
@@ -1468,7 +1475,7 @@ def generate_html_dashboard(active_breakouts, pre_breakout_squeezes, benchmark_i
 </html>"""
     return html_content
 
-def save_dashboard(active_breakouts, pre_breakout_squeezes, benchmark_indices=None, output_dir=None, total_scanned=750, trades=None, strategy_metrics=None, sector_rotation=None, trade_plan=None):
+def save_dashboard(active_breakouts, pre_breakout_squeezes, benchmark_indices=None, output_dir=None, total_scanned=750, trades=None, strategy_metrics=None, sector_rotation=None, trade_plan=None, confirm_945=None):
     """Saves generated dashboard to docs/index.html and root dashboard.html."""
     if output_dir is None:
         output_dir = os.path.dirname(os.path.abspath(__file__))
@@ -1476,7 +1483,7 @@ def save_dashboard(active_breakouts, pre_breakout_squeezes, benchmark_indices=No
     html = generate_html_dashboard(
         active_breakouts, pre_breakout_squeezes, benchmark_indices,
         total_scanned=total_scanned, trades=trades, strategy_metrics=strategy_metrics,
-        sector_rotation=sector_rotation, trade_plan=trade_plan
+        sector_rotation=sector_rotation, trade_plan=trade_plan, confirm_945=confirm_945
     )
     
     # 1. Save to docs/index.html for GitHub Pages (atomic replace avoids OneDrive ReparsePoint Errno 22)

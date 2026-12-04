@@ -7,10 +7,11 @@ cleanly into AntiGravity Dual Track Radar without colliding with Track A/B/Ledge
 import json
 
 
-def render_tab4_fragments(sector_rotation_data, trade_plan=None):
+def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=None):
     """Returns (sr_css, sr_html, sr_js) ready for embedding into generate_dashboard.py."""
     payload_json = json.dumps(sector_rotation_data or {}, ensure_ascii=False).replace("</", "<\\/")
     trade_plan_json = json.dumps(trade_plan or {}, ensure_ascii=False).replace("</", "<\\/")
+    confirm_945_json = json.dumps(confirm_945 or {}, ensure_ascii=False).replace("</", "<\\/")
 
     sr_css = """
     /* =====================================================================
@@ -425,6 +426,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
           </div>
 
           <div id="sr-f1-sm-bar" class="sr-sm-radar-bar" style="display:none;"></div>
+          <div id="sr-f1-confirm-bar" class="sr-panel" style="display:none; border-color: rgba(255, 179, 0, 0.45); margin-bottom:12px;"></div>
 
           <div class="sr-panel">
             <div class="sr-panel-hdr">
@@ -711,6 +713,8 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
             </div>
           </div>
 
+          <div id="sr-exec-confirm945-panel" style="display:none; margin-bottom:12px;"></div>
+
           <div id="sr-exec-ledger-audit" style="display:none; margin-bottom:12px;"></div>
 
           <div class="sr-panel">
@@ -909,6 +913,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
     sr_js = """
     const SR_LIVE_DATA = __SECTOR_ROTATION_JSON__;
     const TRADE_PLAN_DB = __TRADE_PLAN_JSON__;
+    const CONFIRM_945_DB = __CONFIRM_945_JSON__;
 
     window.SR = (function () {
       const UNIVERSE_DB = (SR_LIVE_DATA.universe_nodes || []).map(n => ({ ...n }));
@@ -1304,6 +1309,43 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
 
           const badgeEl = document.getElementById('badge-sector');
           if (badgeEl) badgeEl.textContent = p3Nodes.length > 0 ? `${leadCount} Lead • P3:${p3Nodes.length}` : `${leadCount} Lead`;
+
+          const confBar = document.getElementById('sr-f1-confirm-bar');
+          if (confBar) {
+            if (!CONFIRM_945_DB || !CONFIRM_945_DB.generated_at) {
+              confBar.style.display = 'none';
+            } else {
+              const rot = CONFIRM_945_DB.rotation || {};
+              const cf = CONFIRM_945_DB.confirmations || {};
+              const buys = cf.confirmedBuys || [];
+              const skips = cf.skipChases || [];
+              const oAlerts = cf.openAlerts || [];
+              const flips = rot.quadFlips || [];
+              const turns = rot.headingTurns || [];
+              const inflows = rot.topInflows || [];
+              const eodNewer = (TRADE_PLAN_DB.market_date || '') >= (CONFIRM_945_DB.market_date || '');
+              confBar.style.display = 'block';
+              confBar.innerHTML = `
+                <div class="sr-panel-hdr" style="background: linear-gradient(90deg, rgba(255,179,0,0.12), rgba(0,212,255,0.06), #131a26); padding:7px 12px;">
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="sr-panel-title sr-warn">🌅 9:45 AM TRADE CONFIRM &amp; MONEY ROTATION SHIFT</span>
+                    <span class="sr-pill ${eodNewer ? 'pill-neutral' : 'pill-amber'}">${eodNewer ? 'EOD 5 PM RESEARCH FINALIZED' : 'LIVE SESSION CHECK'}</span>
+                    <span class="sr-muted sr-mono" style="font-size:10px;">${ui.escAttr(CONFIRM_945_DB.generated_at)} vs EOD ${ui.escAttr(CONFIRM_945_DB.baseline_research_date || '--')}</span>
+                  </div>
+                  <button class="sr-btn amber" style="padding:3px 9px; font-size:10.5px;" onclick="SR.app.switchTab('f5')">View 9:45 Confirm [F5] →</button>
+                </div>
+                <div class="sr-panel-body" style="padding:8px 12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:11px;">
+                  <span class="sr-pill pill-emerald">✅ Confirmed: ${buys.length}</span>
+                  <span class="sr-pill pill-crimson">⛔ Skip Chase: ${skips.length}</span>
+                  ${oAlerts.length ? `<span class="sr-pill pill-amber">🛡️ Open Alerts: ${oAlerts.length}</span>` : ''}
+                  <span class="sr-mono sr-info">Cap Flow: <strong>${ui.escAttr(rot.capRegime || 'BALANCED')}</strong></span>
+                  ${flips.length ? `<span class="sr-mono sr-vio">⚡ Quad Flips: ${flips.slice(0,2).map(x => `${ui.escAttr(x.short)} (${ui.escAttr(x.prevQuad)}→${ui.escAttr(x.quadrant)})`).join(', ')}</span>` : ''}
+                  ${(!flips.length && turns.length) ? `<span class="sr-mono sr-pos">↗ Turning Up: ${turns.slice(0,2).map(x => `${ui.escAttr(x.short)} (${ui.escAttr(x.heading)})`).join(', ')}</span>` : ''}
+                  ${inflows.length ? `<span class="sr-muted sr-mono">Inflows: ${inflows.slice(0,3).map(x => `${ui.escAttr(x.short)} ${x.dayChg >= 0 ? '+' : ''}${x.dayChg}%`).join(' | ')}</span>` : ''}
+                </div>
+              `;
+            }
+          }
 
           const corePool = (TRADE_PLAN_DB.confirm_core || TRADE_PLAN_DB.core_queue || []);
           const avgUp = corePool.length
@@ -2636,8 +2678,93 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
           `;
         },
 
+        showConfirmArchive: false,
+
+        toggleConfirmArchive: () => {
+          execEngine.showConfirmArchive = !execEngine.showConfirmArchive;
+          execEngine.renderConfirm945();
+        },
+
+        renderConfirm945: () => {
+          const host = document.getElementById('sr-exec-confirm945-panel');
+          if (!host) return;
+          if (!CONFIRM_945_DB || !CONFIRM_945_DB.generated_at) {
+            host.style.display = 'none';
+            return;
+          }
+          host.style.display = 'block';
+          const rot = CONFIRM_945_DB.rotation || {};
+          const cf = CONFIRM_945_DB.confirmations || {};
+          const n50 = rot.nifty50 || {};
+          const n500 = rot.nifty500 || {};
+          const vix = rot.vix || {};
+          const eodNewer = (TRADE_PLAN_DB.market_date || '') >= (CONFIRM_945_DB.market_date || '');
+          const isCollapsed = eodNewer && !execEngine.showConfirmArchive;
+
+          const buys = cf.confirmedBuys || [];
+          const skips = cf.skipChases || [];
+          const below = cf.belowGtt || [];
+          const waits = cf.waitPivots || [];
+          const oAlerts = cf.openAlerts || [];
+          const surges = cf.coilSurges || [];
+          const flips = rot.quadFlips || [];
+          const turns = rot.headingTurns || [];
+          const inflows = rot.topInflows || [];
+          const outflows = rot.bottomOutflows || [];
+          const caps = rot.capShifts || [];
+
+          const mkStockPill = (x, cls, extra) => `<button class="sr-pill ${cls}" style="cursor:pointer;" onclick="SR.inspectorModal.open('${ui.escAttr(x.ticker || x.symbol)}')">${ui.escAttr(x.ticker || x.symbol)} ₹${x.liveCmp} (${x.dayChgPct >= 0 ? '+' : ''}${x.dayChgPct}%${extra})</button>`;
+
+          host.innerHTML = `
+            <div class="sr-panel" style="border-color: ${eodNewer ? 'rgba(148,163,184,0.3)' : 'rgba(255,179,0,0.52)'}; margin-bottom:0;">
+              <div class="sr-panel-hdr" style="background: linear-gradient(90deg, rgba(255,179,0,0.12), rgba(0,230,118,0.06), #131a26);">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="sr-panel-title sr-warn">🌅 9:45 AM TRADE CONFIRM &amp; MONEY ROTATION CHECK</span>
+                  <span class="sr-pill ${eodNewer ? 'pill-neutral' : 'pill-amber'}">${eodNewer ? '5 PM EOD COMPLETED · MORNING ARCHIVE' : 'LIVE MARKET CONFIRM'}</span>
+                  <span class="sr-muted sr-mono" style="font-size:10px;">${ui.escAttr(CONFIRM_945_DB.generated_at)} • vs EOD ${ui.escAttr(CONFIRM_945_DB.baseline_research_date || '--')}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="sr-pill pill-emerald">✅ ${buys.length} Confirmed</span>
+                  <span class="sr-pill pill-crimson">⛔ ${skips.length} Skip Chase</span>
+                  <span class="sr-pill pill-neutral">⏳ ${waits.length} Wait</span>
+                  ${eodNewer ? `<button class="sr-btn" style="padding:3px 9px; font-size:10px;" onclick="SR.execEngine.toggleConfirmArchive()">${isCollapsed ? 'Show 9:45 Archive ▾' : 'Hide Archive ▴'}</button>` : ''}
+                </div>
+              </div>
+              ${isCollapsed ? '' : `
+              <div class="sr-panel-body" style="display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:11px; border-bottom:1px solid #182130; padding-bottom:8px;">
+                  <span class="sr-mono">Nifty <strong>${n50.last ?? '--'}</strong> (<span class="${(n50.d1||0)>=0?'sr-pos':'sr-neg'}">${(n50.d1||0)>=0?'+':''}${n50.d1 ?? 0}%</span>)</span>
+                  <span class="sr-mono">N500 <span class="${(n500.d1||0)>=0?'sr-pos':'sr-neg'}">${(n500.d1||0)>=0?'+':''}${n500.d1 ?? 0}%</span></span>
+                  <span class="sr-mono">VIX <strong>${vix.last ?? '--'}</strong> (${(vix.d1||0)>=0?'+':''}${vix.d1 ?? 0}%)</span>
+                  <span class="sr-pill pill-cyan">Cap Flow: ${ui.escAttr(rot.capRegime || 'BALANCED')}</span>
+                  ${caps.slice(0, 4).map(c => `<span class="sr-muted sr-mono" style="font-size:10px;">${ui.escAttr(c.short)}: <strong class="${c.dayChg>=0?'sr-pos':'sr-neg'}">${c.dayChg>=0?'+':''}${c.dayChg}%</strong> (${ui.escAttr(c.quadrant)} ${ui.escAttr(c.heading)})</span>`).join('')}
+                </div>
+                <div class="sr-grid-equal">
+                  <div class="sr-meth-card" style="padding:10px;">
+                    <h4 style="color:#00d4ff; margin-bottom:6px;">🔄 Money Rotation Shifts (9:45 vs 5 PM Close)</h4>
+                    <div style="margin-bottom:5px; font-size:11px;">
+                      <strong>Quadrant Flips:</strong> ${flips.length ? flips.map(fl => `<span class="sr-pill pill-p3">${ui.escAttr(fl.short)}: ${ui.escAttr(fl.prevQuad)}→${ui.escAttr(fl.quadrant)} (${fl.dayChg>=0?'+':''}${fl.dayChg}%)</span>`).join(' ') : '<span class="sr-muted">Zero quadrant flips — leadership intact</span>'}
+                    </div>
+                    ${turns.length ? `<div style="margin-bottom:5px; font-size:11px;"><strong>Heading Turning Up:</strong> ${turns.slice(0,4).map(t => `<span class="sr-pill pill-cyan">${ui.escAttr(t.short)} ${ui.escAttr(t.prevHeading)}→${ui.escAttr(t.heading)} (${t.dayChg>=0?'+':''}${t.dayChg}%)</span>`).join(' ')}</div>` : ''}
+                    <div style="margin-bottom:4px; font-size:11px;"><strong>Top Inflows:</strong> ${inflows.map(s => `<span class="sr-pill pill-emerald">${ui.escAttr(s.short)} ${s.dayChg>=0?'+':''}${s.dayChg}%</span>`).join(' ') || '--'}</div>
+                    <div style="font-size:11px;"><strong>Outflows:</strong> ${outflows.map(s => `<span class="sr-pill pill-crimson">${ui.escAttr(s.short)} ${s.dayChg>=0?'+':''}${s.dayChg}%</span>`).join(' ') || '--'}</div>
+                  </div>
+                  <div class="sr-meth-card" style="padding:10px;">
+                    <h4 style="color:#00e676; margin-bottom:6px;">✅ Morning Execution Confirmation</h4>
+                    <div style="margin-bottom:6px; font-size:11px;"><strong>Confirmed Buys (${buys.length}):</strong> ${buys.length ? buys.slice(0,6).map(b => mkStockPill(b, 'pill-emerald', b.volPace ? ` · ${b.volPace}x` : '')).join(' ') : '<span class="sr-muted">No opening confirmation triggers yet</span>'}</div>
+                    ${oAlerts.length ? `<div style="margin-bottom:6px; font-size:11px;"><strong>Open Alerts (${oAlerts.length}):</strong> ${oAlerts.slice(0,5).map(a => mkStockPill(a, a.alertCode === 'GTT_RISK_ALERT' ? 'pill-crimson' : 'pill-amber', ` · ${ui.escAttr(a.alertCode)}`)).join(' ')}</div>` : ''}
+                    ${(skips.length || below.length) ? `<div style="margin-bottom:5px; font-size:11px;"><strong>Guards (${skips.length + below.length}):</strong> ${skips.slice(0,4).map(s => mkStockPill(s, 'pill-crimson', s.gapPct > 2.5 ? ` · Gap +${s.gapPct}%` : (s.entryExtPct > 2.5 ? ` · +${s.entryExtPct}% >Ref` : ` · ${s.atrExt}×ATR`))).join(' ')} ${below.slice(0,3).map(b => mkStockPill(b, 'pill-crimson', ' · &lt;GTT')).join(' ')}</div>` : ''}
+                    ${surges.length ? `<div style="font-size:11px;"><strong>Coil Surges:</strong> ${surges.slice(0,4).map(s => mkStockPill(s, 'pill-violet', s.volPace ? ` · ${s.volPace}x` : '')).join(' ')}</div>` : ''}
+                  </div>
+                </div>
+              </div>`}
+            </div>
+          `;
+        },
+
         render: () => {
           execEngine.renderRegimeStrip();
+          execEngine.renderConfirm945();
           const bkt = execEngine.bucket;
           const auditHost = document.getElementById('sr-exec-ledger-audit');
           if (auditHost && bkt !== 'open_ledger') auditHost.style.display = 'none';
@@ -3167,5 +3294,5 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None):
     })();
     """
 
-    sr_js = sr_js.replace("__SECTOR_ROTATION_JSON__", payload_json).replace("__TRADE_PLAN_JSON__", trade_plan_json)
+    sr_js = sr_js.replace("__SECTOR_ROTATION_JSON__", payload_json).replace("__TRADE_PLAN_JSON__", trade_plan_json).replace("__CONFIRM_945_JSON__", confirm_945_json)
     return sr_css, sr_html, sr_js

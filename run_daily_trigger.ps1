@@ -1,5 +1,11 @@
-# Daily trigger runner for AntiGravity Stock Screener
-# Executed silently by Windows Task Scheduler every trading day at 5:01 PM IST
+# Scheduled trigger runner for AntiGravity Stock Screener
+# Supports two distinct daily jobs with strict IST time-window protection:
+#   1) confirm_945 (9:45 AM IST): Trade Confirmation + Money Rotation Shift check
+#   2) eod_5pm     (5:01 PM IST): Full 5:00 PM EOD Research, Trade Ledger & Plan
+param(
+    [ValidateSet("eod_5pm", "confirm_945")]
+    [string]$Mode = "eod_5pm"
+)
 
 $WorkingDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $LogDir = Join-Path $WorkingDir "logs"
@@ -8,49 +14,61 @@ if (-not (Test-Path $LogDir)) {
 }
 $LogFile = Join-Path $LogDir "daily_trigger.log"
 $Timestamp = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+$nowLocal = Get-Date
+$minsOfDay = ($nowLocal.Hour * 60) + $nowLocal.Minute
 
-Add-Content -Path $LogFile -Value "[$Timestamp] Triggering AntiGravity Stock Screener GitHub Action..."
+# Strict IST window guard prevents Task Scheduler wake-catchups from running the wrong job at the wrong hour
+if ($Mode -eq "eod_5pm") {
+    if ($minsOfDay -lt (15 * 60 + 45)) {
+        Add-Content -Path $LogFile -Value "[$Timestamp] SKIPPED [eod_5pm]: Current time $($nowLocal.ToString('HH:mm')) is before 15:45 post-close EOD research window."
+        exit 0
+    }
+    $WorkflowFile = "nifty_momentum_alert.yml"
+    $cutoffUtc = [DateTime]::Today.AddHours(15).AddMinutes(30).ToUniversalTime()
+} else {
+    if ($minsOfDay -lt (9 * 60 + 35) -or $minsOfDay -gt (15 * 60 + 15)) {
+        Add-Content -Path $LogFile -Value "[$Timestamp] SKIPPED [confirm_945]: Current time $($nowLocal.ToString('HH:mm')) is outside 09:35-15:15 market confirmation window."
+        exit 0
+    }
+    $WorkflowFile = "confirm_945_alert.yml"
+    $cutoffUtc = [DateTime]::Today.AddHours(9).AddMinutes(0).ToUniversalTime()
+}
+
+Add-Content -Path $LogFile -Value "[$Timestamp] Triggering [$Mode] -> $WorkflowFile..."
 
 $GhPath = (Get-Command gh -ErrorAction SilentlyContinue).Source
 if (-not $GhPath) {
     $GhPath = "C:\Program Files\GitHub CLI\gh.exe"
 }
 
-# Pre-check: skip duplicate dispatch if today's evening run already ran (or yesterday's catch-up already covered overnight)
 $dispatched = $false
 for ($attempt = 1; $attempt -le 3; $attempt++) {
     try {
-        $recentRaw = (& $GhPath run list --workflow nifty_momentum_alert.yml -R jigarpatel031187/stock-screener --limit 3 --json createdAt,event,status,conclusion 2>&1) | Out-String
+        $recentRaw = (& $GhPath run list --workflow $WorkflowFile -R jigarpatel031187/stock-screener --limit 3 --json createdAt,event,status,conclusion 2>&1) | Out-String
         if ($LASTEXITCODE -eq 0 -and $recentRaw.Trim().StartsWith("[")) {
             $runs = $recentRaw | ConvertFrom-Json
-            $nowLocal = Get-Date
-            if ($nowLocal.Hour -ge 15) {
-                $cutoffUtc = [DateTime]::Today.AddHours(15).AddMinutes(30).ToUniversalTime()
-            } else {
-                $cutoffUtc = $nowLocal.ToUniversalTime().AddHours(-10)
-            }
             $alreadyRan = $runs | Where-Object {
                 ([DateTime]::Parse($_.createdAt).ToUniversalTime() -ge $cutoffUtc) -and ($_.conclusion -ne "failure")
             } | Select-Object -First 1
             if ($alreadyRan) {
                 $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
-                Add-Content -Path $LogFile -Value "[$ts] SKIPPED: Prior workflow run already active/succeeded for this session ($($alreadyRan.event) at $($alreadyRan.createdAt))."
+                Add-Content -Path $LogFile -Value "[$ts] SKIPPED [$Mode]: Prior workflow run already active/succeeded ($($alreadyRan.event) at $($alreadyRan.createdAt))."
                 exit 0
             }
         }
 
-        $output = (& $GhPath workflow run nifty_momentum_alert.yml -R jigarpatel031187/stock-screener 2>&1) | Out-String
+        $output = (& $GhPath workflow run $WorkflowFile -R jigarpatel031187/stock-screener 2>&1) | Out-String
         $code = $LASTEXITCODE
         $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
         if ($code -eq 0) {
-            Add-Content -Path $LogFile -Value "[$ts] SUCCESS (attempt $attempt): Dispatch sent to GitHub Actions! ($($output.Trim()))"
+            Add-Content -Path $LogFile -Value "[$ts] SUCCESS [$Mode] (attempt $attempt): Dispatch sent! ($($output.Trim()))"
             $dispatched = $true
             break
         }
-        Add-Content -Path $LogFile -Value "[$ts] WARN (attempt $attempt exit=$code): $($output.Trim())"
+        Add-Content -Path $LogFile -Value "[$ts] WARN [$Mode] (attempt $attempt exit=$code): $($output.Trim())"
     } catch {
         $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
-        Add-Content -Path $LogFile -Value "[$ts] ERROR (attempt $attempt): Failed to trigger workflow: $_"
+        Add-Content -Path $LogFile -Value "[$ts] ERROR [$Mode] (attempt $attempt): Failed to trigger workflow: $_"
     }
     if ($attempt -lt 3) {
         Start-Sleep -Seconds 10
@@ -58,6 +76,5 @@ for ($attempt = 1; $attempt -le 3; $attempt++) {
 }
 if (-not $dispatched) {
     $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
-    Add-Content -Path $LogFile -Value "[$ts] FAILED after 3 attempts; relying on GitHub backup cron or webhook."
-    exit 1
+    Add-Content -Path $LogFile -Value "[$ts] ERROR [$Mode]: Exhausted 3 dispatch attempts."
 }

@@ -1,0 +1,70 @@
+name: AntiGravity 9:45 AM Trade Confirmation & Money Rotation
+
+on:
+  schedule:
+    # 04:15 UTC = 9:45 AM IST Mon-Fri backup trigger
+    - cron: '15 4 * * 1-5'
+  workflow_dispatch: # Triggered by Windows 9:45 AM Task Scheduler or manually
+  repository_dispatch:
+    types: [morning-confirm]
+
+concurrency:
+  group: morning-confirm-945
+  cancel-in-progress: false
+
+jobs:
+  confirm-945-and-rotation:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Verify Live Market IST Window for Scheduled Cron
+        id: window_guard
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          IST_MINS=$(TZ=Asia/Kolkata date +'%H %M' | awk '{print ($1 * 60) + $2}')
+          echo "Current IST minutes since midnight: $IST_MINS"
+          if [ "$IST_MINS" -ge 575 ] && [ "$IST_MINS" -le 915 ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping scheduled 9:45 AM confirm outside 09:35-15:15 IST live market window."
+          fi
+
+      - name: Checkout Code Repository
+        if: steps.window_guard.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        if: steps.window_guard.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        if: steps.window_guard.outputs.should_run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Execute 9:45 AM Trade Confirmation & Rotation Check
+        if: steps.window_guard.outputs.should_run == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python confirm_945.py
+
+      - name: Commit & Publish 9:45 AM Confirm Snapshot
+        if: steps.window_guard.outputs.should_run == 'true'
+        run: |
+          git config --global user.name "GitHub Actions Bot"
+          git config --global user.email "actions@github.com"
+          git add data/confirm_945.json docs/index.html dashboard.html
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update 9:45 AM trade confirmation and rotation snapshot [skip ci]" && git pull --rebase origin main && git push origin main)

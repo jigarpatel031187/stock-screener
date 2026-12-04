@@ -1,39 +1,49 @@
-# Registers the daily 5:01 PM IST trigger in Windows Task Scheduler
-# Silent execution in background with logging to logs/daily_trigger.log
+﻿# Registers BOTH daily Mon-Fri triggers in Windows Task Scheduler:
+#   1) 9:45 AM IST: Trade Confirmation & Money Rotation Check (confirm_945)
+#   2) 5:01 PM IST: Full Research, Trade Ledger & EOD Trade Plan (eod_5pm)
 
-$TaskName = "AntiGravity_Stock_Screener_Daily_5PM"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RunnerScript = Join-Path $ScriptDir "run_daily_trigger.ps1"
 
-# Action: Run PowerShell completely hidden without console pop-up
-$Action = New-ScheduledTaskAction `
-    -Execute "powershell.exe" `
-    -Argument "-WindowStyle Hidden -ExecutionPolicy Bypass -File `"$RunnerScript`"" `
-    -WorkingDirectory $ScriptDir
-
-# Trigger: Monday to Friday at 5:01 PM IST
-$Trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At 5:01PM
-
-# Settings: Wake from sleep, run even on battery, catch up if missed
 $Settings = New-ScheduledTaskSettingsSet `
     -AllowStartIfOnBatteries `
     -DontStopIfGoingOnBatteries `
     -StartWhenAvailable `
     -WakeToRun
 
+# Task 1: 5:01 PM IST EOD Research
+$Task5pm = "AntiGravity_Stock_Screener_Daily_5PM"
+$Action5pm = New-ScheduledTaskAction `
+    -Execute "powershell.exe" `
+    -Argument "-WindowStyle Hidden -ExecutionPolicy Bypass -File `"$RunnerScript`" -Mode eod_5pm" `
+    -WorkingDirectory $ScriptDir
+$Trigger5pm = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At 5:01PM
 Register-ScheduledTask `
-    -TaskName $TaskName `
-    -Action $Action `
-    -Trigger $Trigger `
+    -TaskName $Task5pm `
+    -Action $Action5pm `
+    -Trigger $Trigger5pm `
     -Settings $Settings `
-    -Description "Triggers AntiGravity Stock Screener GitHub Action silently at 5:01 PM IST every trading day" `
+    -Description "Triggers 5:00 PM EOD Research Screener & Trade Plan silently Mon-Fri (>= 15:45 IST guard)" `
+    -Force | Out-Null
+
+# Task 2: 9:45 AM IST Trade Confirmation & Money Rotation Check
+$Task945 = "AntiGravity_Trade_Confirm_945AM"
+$Action945 = New-ScheduledTaskAction `
+    -Execute "powershell.exe" `
+    -Argument "-WindowStyle Hidden -ExecutionPolicy Bypass -File `"$RunnerScript`" -Mode confirm_945" `
+    -WorkingDirectory $ScriptDir
+$Trigger945 = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At 9:45AM
+Register-ScheduledTask `
+    -TaskName $Task945 `
+    -Action $Action945 `
+    -Trigger $Trigger945 `
+    -Settings $Settings `
+    -Description "Triggers 9:45 AM Trade Confirmation & Money Rotation Shift check silently Mon-Fri (09:35-15:15 IST guard)" `
     -Force | Out-Null
 
 Write-Host "=================================================================" -ForegroundColor Cyan
-Write-Host "✅ Solution 1 is FULLY CONFIGURED & ACTIVE!" -ForegroundColor Green
-Write-Host "Task Name : $TaskName"
-Write-Host "Schedule  : Mon - Fri at 5:01 PM IST"
-Write-Host "Action    : Triggers GitHub Action via gh CLI (Zero queue delay)"
-Write-Host "Features  : Silent background run, Wake-on-sleep, Battery-safe, Catch-up enabled"
-Write-Host "Log file  : $ScriptDir\logs\daily_trigger.log"
+Write-Host "✅ Both Daily Windows Tasks Configured!" -ForegroundColor Green
+Write-Host "1) $Task945 : Mon - Fri @ 9:45 AM IST (Confirm + Rotation)"
+Write-Host "2) $Task5pm : Mon - Fri @ 5:01 PM IST (EOD Research)"
+Write-Host "Log file : $ScriptDir\logs\daily_trigger.log"
 Write-Host "=================================================================" -ForegroundColor Cyan
