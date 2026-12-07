@@ -774,26 +774,39 @@ def main():
     parser.add_argument("--no-save", action="store_true", help="Do not write data/confirm_945.json or rebuild HTML")
     args = parser.parse_args()
 
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+    today_str = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date().strftime("%Y-%m-%d")
+    if event_name in ("schedule", "repository_dispatch"):
+        prev_c = load_confirm_945_cache() or {}
+        prev_done = str(prev_c.get("telegram_dispatched_market_date") or prev_c.get("market_date") or "")
+        if prev_done >= today_str:
+            logger.info(
+                f"Skipping duplicate 9:45 AM confirmation for {today_str} on '{event_name}' trigger (already delivered {prev_done})."
+            )
+            return
+
     payload = build_confirm_945_payload(allow_closed=args.allow_closed)
     if not payload:
         return
 
     msg = build_confirm_945_telegram(payload)
-    if not args.no_save:
-        save_confirm_945_cache(payload)
-        _rebuild_dashboard_preserving_eod(payload)
-        logger.info(f"Saved {CONFIRM_945_CACHE_PATH} and updated HTML dashboards cleanly.")
-
     if not args.no_telegram:
         from nifty_momentum_bot import TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, send_telegram_alert
         if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
             ok = send_telegram_alert(msg)
             logger.info(f"9:45 AM Telegram confirm dispatched: ok={ok}")
+            if ok:
+                payload["telegram_dispatched_market_date"] = payload["market_date"]
         else:
             logger.info("Telegram credentials not set; printing 9:45 AM brief instead.")
             print(msg)
     else:
         print(msg)
+
+    if not args.no_save:
+        save_confirm_945_cache(payload)
+        _rebuild_dashboard_preserving_eod(payload)
+        logger.info(f"Saved {CONFIRM_945_CACHE_PATH} and updated HTML dashboards cleanly.")
 
 
 if __name__ == "__main__":
