@@ -688,6 +688,7 @@ def _enrich_candidate_ticket(
     risk_pct: float,
     swing_slot_inr: float,
     core_slot_inr: float,
+    sector_router: Optional[Dict[str, str]] = None,
 ) -> dict:
     """Computes complete live ticket with 40/45/15 Swing pyramiding and Yahoo-checked Core sizing."""
     price = float(st.get("price") or (curated or {}).get("price") or 0.0)
@@ -756,7 +757,7 @@ def _enrich_candidate_ticket(
     cr_t3_sh = max(0, core_shares - cr_t1_sh - cr_t2_sh)
 
     sector = st.get("sector") or "Equities"
-    assigned = SECTOR_ACCOUNT_ROUTER.get(sector, "Kritika")
+    assigned = (sector_router or SECTOR_ACCOUNT_ROUTER).get(sector, "Kritika")
 
     return {
         "ticker": st["ticker"],
@@ -1022,6 +1023,12 @@ def build_trade_plan_payload(
         allow_network=fetch_live_fundamentals,
     )
 
+    from astro_engine import build_astro_quant_snapshot
+
+    now_ist_astro = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+    astro_quant = build_astro_quant_snapshot(now_ist_astro)
+    live_router = (astro_quant.get("seg3") or {}).get("sectorRouter") or SECTOR_ACCOUNT_ROUTER
+
     regime = compute_market_regime(tape, universe_nodes)
     audit = evaluate_open_trades(trades or [], merged_map, sector_map, capital=capital, risk_pct=risk_pct)
 
@@ -1041,6 +1048,7 @@ def build_trade_plan_payload(
             risk_pct=risk_pct,
             swing_slot_inr=swing_slot_inr,
             core_slot_inr=core_slot_inr,
+            sector_router=live_router,
         )
         if tkt:
             tickets.append(tkt)
@@ -1230,6 +1238,7 @@ def build_trade_plan_payload(
         ),
         "capital": capital,
         "risk_pct": risk_pct,
+        "astro_quant": astro_quant,
         "regime": regime,
         "portfolio_audit": {
             "open_heat_pct": audit["open_heat_pct"],

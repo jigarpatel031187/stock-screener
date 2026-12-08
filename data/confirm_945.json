@@ -1205,5 +1205,217 @@
       }
     ]
   },
-  "telegram_dispatched_market_date": "2026-12-08"
+  "telegram_dispatched_market_date": "2026-12-08",
+  "astro_quant": {
+    "asOfDate": "2026-12-08",
+    "dateLabel": "DEC 08, 2026",
+    "ephemeris": {
+      "asOfDate": "2026-12-08",
+      "dateLabel": "DEC 08, 2026",
+      "bodies": [
+        {
+          "body": "Sun",
+          "lon": 231.866,
+          "signIdx": 7,
+          "sign": "Sco",
+          "rashi": "Vrishchika",
+          "pos": "21\u00b052' Sco",
+          "nak": "Jyeshtha",
+          "motion": "Direct",
+          "spd": 1.0156
+        },
+        {
+          "body": "Mars",
+          "lon": 130.212,
+          "signIdx": 4,
+          "sign": "Leo",
+          "rashi": "Simha",
+          "pos": "10\u00b013' Leo",
+          "nak": "Magha",
+          "motion": "Direct",
+          "spd": 0.3216
+        },
+        {
+          "body": "Jupiter",
+          "lon": 122.75,
+          "signIdx": 4,
+          "sign": "Leo",
+          "rashi": "Simha",
+          "pos": "2\u00b045' Leo",
+          "nak": "Magha",
+          "motion": "Direct",
+          "spd": 0.014
+        },
+        {
+          "body": "Mercury",
+          "lon": 218.566,
+          "signIdx": 7,
+          "sign": "Sco",
+          "rashi": "Vrishchika",
+          "pos": "8\u00b034' Sco",
+          "nak": "Anuradha",
+          "motion": "Direct",
+          "spd": 1.5238
+        },
+        {
+          "body": "Venus",
+          "lon": 188.37,
+          "signIdx": 6,
+          "sign": "Lib",
+          "rashi": "Tula",
+          "pos": "8\u00b022' Lib",
+          "nak": "Swati",
+          "motion": "Direct",
+          "spd": 0.7217
+        },
+        {
+          "body": "Saturn",
+          "lon": 343.714,
+          "signIdx": 11,
+          "sign": "Pis",
+          "rashi": "Meena",
+          "pos": "13\u00b043' Pis",
+          "nak": "U.Bhadra",
+          "motion": "Stationary Rx",
+          "spd": -0.0041
+        },
+        {
+          "body": "Rahu",
+          "lon": 299.869,
+          "signIdx": 9,
+          "sign": "Cap",
+          "rashi": "Makara",
+          "pos": "29\u00b052' Cap",
+          "nak": "Dhanishta",
+          "motion": "Mean",
+          "spd": -0.053
+        },
+        {
+          "body": "Ketu",
+          "lon": 119.869,
+          "signIdx": 3,
+          "sign": "Can",
+          "rashi": "Karka",
+          "pos": "29\u00b052' Can",
+          "nak": "Ashlesha",
+          "motion": "Mean",
+          "spd": -0.053
+        }
+      ],
+      "satDirectEst": "Dec 11",
+      "regimeNote": "Jupiter (2\u00b045' Leo) & Mars (10\u00b013' Leo) energize BSE fiery growth trines while Mercury (8\u00b034' Sco, Anuradha) drives NIFTY rotational flow. Saturn in Meena (13\u00b043' Pis, Stationary Rx, turns Direct ~Dec 11) & Rahu in Makara (29\u00b052' Cap) enforce quality Stage-2 selectivity."
+    },
+    "seg3": {
+      "asOfDate": "2026-12-08",
+      "dateLabel": "DEC 08, 2026",
+      "members": [
+        {
+          "key": "Kritika",
+          "name": "Kritika Patel",
+          "chart": "Lagna: Kumbha | Moon: Mithuna (Ardra)",
+          "status": "pass",
+          "badge": "SEG-3 PASS",
+          "pill": "pill-emerald",
+          "note": "Active: Mercury (8\u00b034' Sco) & Venus (8\u00b022' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+        },
+        {
+          "key": "Vina",
+          "name": "Vina Patel",
+          "chart": "Lagna: Mesha | Moon: Vrishabha (Rohini)",
+          "status": "pass",
+          "badge": "SEG-3 PASS",
+          "pill": "pill-emerald",
+          "note": "Active: Jupiter (2\u00b045' Leo, 5H Trine Mesha) & Saturn (13\u00b043' Pis, 11H Gains from Rohini) \u2192 Financials, PSU Banks, CapGoods, Pharma."
+        },
+        {
+          "key": "Jigar",
+          "name": "Jigar Patel",
+          "chart": "Lagna: Meena | Moon: Meena (Revati)",
+          "status": "guard",
+          "badge": "0.5x PILOT WATCH",
+          "pill": "pill-amber",
+          "note": "Rahu cleared 12H \u2192 11H Makara (29\u00b052' Cap, Gains)! Saturn Stationary Rx (13\u00b043' Pis) on Moon \u2014 0.5x Pilot until Saturn Direct (~Dec 11)."
+        },
+        {
+          "key": "Dipak",
+          "name": "Dipak Patel",
+          "chart": "Lagna: Dhanu | Moon: Karka (Pushya)",
+          "status": "pass",
+          "badge": "SEG-3 PASS",
+          "pill": "pill-emerald",
+          "note": "Unlocked: Rahu shifted out of 8H \u2192 Makara (7H) \u00b7 Jupiter in Simha (9H Bhagya Trine) \u2192 Metals, Power, Infra, Chemicals."
+        }
+      ],
+      "byKey": {
+        "Kritika": {
+          "key": "Kritika",
+          "name": "Kritika Patel",
+          "chart": "Lagna: Kumbha | Moon: Mithuna (Ardra)",
+          "status": "pass",
+          "badge": "SEG-3 PASS",
+          "pill": "pill-emerald",
+          "note": "Active: Mercury (8\u00b034' Sco) & Venus (8\u00b022' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+        },
+        "Vina": {
+          "key": "Vina",
+          "name": "Vina Patel",
+          "chart": "Lagna: Mesha | Moon: Vrishabha (Rohini)",
+          "status": "pass",
+          "badge": "SEG-3 PASS",
+          "pill": "pill-emerald",
+          "note": "Active: Jupiter (2\u00b045' Leo, 5H Trine Mesha) & Saturn (13\u00b043' Pis, 11H Gains from Rohini) \u2192 Financials, PSU Banks, CapGoods, Pharma."
+        },
+        "Jigar": {
+          "key": "Jigar",
+          "name": "Jigar Patel",
+          "chart": "Lagna: Meena | Moon: Meena (Revati)",
+          "status": "guard",
+          "badge": "0.5x PILOT WATCH",
+          "pill": "pill-amber",
+          "note": "Rahu cleared 12H \u2192 11H Makara (29\u00b052' Cap, Gains)! Saturn Stationary Rx (13\u00b043' Pis) on Moon \u2014 0.5x Pilot until Saturn Direct (~Dec 11)."
+        },
+        "Dipak": {
+          "key": "Dipak",
+          "name": "Dipak Patel",
+          "chart": "Lagna: Dhanu | Moon: Karka (Pushya)",
+          "status": "pass",
+          "badge": "SEG-3 PASS",
+          "pill": "pill-emerald",
+          "note": "Unlocked: Rahu shifted out of 8H \u2192 Makara (7H) \u00b7 Jupiter in Simha (9H Bhagya Trine) \u2192 Metals, Power, Infra, Chemicals."
+        }
+      },
+      "activeAccounts": [
+        "Kritika",
+        "Vina",
+        "Dipak"
+      ],
+      "guardAccounts": [
+        "Jigar"
+      ],
+      "vetoAccounts": [],
+      "sectorRouter": {
+        "IT": "Kritika",
+        "Capital Markets": "Kritika",
+        "Telecom": "Kritika",
+        "Auto": "Kritika",
+        "FMCG & Consumer": "Kritika",
+        "Consumer Durables": "Kritika",
+        "Media & Entertainment": "Kritika",
+        "Financials": "Vina",
+        "PSU Banks": "Vina",
+        "Capital Goods": "Vina",
+        "Pharmaceuticals": "Vina",
+        "Metals & Mining": "Dipak",
+        "Energy & Power": "Dipak",
+        "Infrastructure": "Dipak",
+        "Chemicals": "Dipak",
+        "Textiles": "Jigar (0.5x) / Kritika",
+        "Services & Logistics": "Jigar (0.5x) / Kritika",
+        "Real Estate": "Jigar (0.5x) / Kritika"
+      },
+      "summaryBadge": "3 Full Pass \u00b7 1 Pilot (Jigar \u2192 Full Dec 11)",
+      "kpiHeadline": "KRITIKA, VINA & DIPAK PASS",
+      "kpiSub": "Jigar: 0.5x Pilot till Sat Direct Dec 11"
+    }
+  }
 }

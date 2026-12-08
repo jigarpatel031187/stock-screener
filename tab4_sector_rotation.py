@@ -420,8 +420,8 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
             </div>
             <div class="sr-kpi-card">
               <span class="sr-kpi-lbl">Astro-Quant Seg-3 Routing</span>
-              <span class="sr-kpi-val sr-vio">KRITIKA &amp; VINA ACTIVE</span>
-              <span class="sr-kpi-sub">Jigar &amp; Dipak VETOED till Dec 5</span>
+              <span class="sr-kpi-val sr-vio" id="sr-f1-astro-val">AUTO-UPDATING...</span>
+              <span class="sr-kpi-sub" id="sr-f1-astro-sub">Live Sidereal Lahiri Transit Gatekeeper</span>
             </div>
           </div>
 
@@ -661,7 +661,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                   <h4 style="color:#c084fc;">🪐 Daily Delta (5 PM) &amp; Weekly Friday Dispatch</h4>
                   <div class="sr-formula-box">Mon–Thu 5 PM: Delta Change Summary + Rationale across all 5 Trade Plan Buckets</div>
                   <div class="sr-formula-box">Friday 5 PM: Weekly Delta + Full Existing Summary (Confirm 1–2M, 8–12M &amp; Common Dual)</div>
-                  <div class="sr-muted" style="font-size:10.5px;">Astro Seg 1–3 routes Kritika / Vina; Gann Sq9 remains reference-only (never inside SL math).</div>
+                  <div class="sr-muted" id="sr-f5-astro-note" style="font-size:10.5px;">Astro Seg 1–3 routes dynamically via live Sidereal Lahiri transits; Gann Sq9 remains reference-only (never inside SL math).</div>
                 </div>
               </div>
             </div>
@@ -733,13 +733,13 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
             <div>
               <div class="sr-panel">
                 <div class="sr-panel-hdr">
-                  <span class="sr-panel-title">🪐 SEGMENT 1: SIDEREAL LAHIRI EPHEMERIS (NOV 20, 2026)</span>
-                  <span class="sr-pill pill-violet">Timing &amp; Gatekeeper Only</span>
+                  <span class="sr-panel-title" id="sr-f6-seg1-title">🪐 SEGMENT 1: SIDEREAL LAHIRI EPHEMERIS (LIVE TRANSIT)</span>
+                  <span class="sr-pill pill-violet">Auto-Updated Daily</span>
                 </div>
                 <div class="sr-panel-body">
                   <div class="sr-eph-strip" id="sr-f6-eph-strip"></div>
-                  <div style="margin-top:9px; padding:8px 10px; background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.3); border-radius:5px; font-size:11.5px; line-height:1.5;">
-                    <strong class="sr-vio">Seg-1 Regime Gate:</strong> Jupiter (1°55' Leo) &amp; Mars (3°11' Leo) trine BSE (01-Apr-1875) natal fiery expansion points while Mercury Direct (13°47' Lib, Swati) energizes NIFTY (03-Nov-1995) natal Libra exchange axis. Saturn Rx (14°05' Pis) filters weak microcaps while favoring quality Stage 2 leaders.
+                  <div id="sr-f6-seg1-note" style="margin-top:9px; padding:8px 10px; background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.3); border-radius:5px; font-size:11.5px; line-height:1.5;">
+                    <strong class="sr-vio">Seg-1 Regime Gate:</strong> Computing live Sidereal Lahiri positions against BSE (01-Apr-1875) &amp; NIFTY (03-Nov-1995) natal axes.
                   </div>
                 </div>
               </div>
@@ -747,31 +747,10 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
               <div class="sr-panel">
                 <div class="sr-panel-hdr">
                   <span class="sr-panel-title">🧬 SEGMENT 3: FAMILY ACCOUNT SYNASTRY GATEKEEPERS</span>
-                  <span class="sr-pill pill-crimson">2 Circuit Breakers Active Till Dec 5</span>
+                  <span class="sr-pill pill-cyan" id="sr-f6-seg3-badge">Auto-Updating Live Transits</span>
                 </div>
                 <div class="sr-panel-body">
-                  <div class="sr-syn-grid">
-                    <div class="sr-syn-card" style="border-color:rgba(0,230,118,0.4);">
-                      <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><strong>Kritika Patel</strong><span class="sr-pill pill-emerald">SEG-3 PASS</span></div>
-                      <div class="sr-mono sr-muted" style="font-size:10px;">Lagna: Kumbha | Moon: Mithuna (Ardra)</div>
-                      <div style="margin-top:4px;">Active: <span class="sr-info">Mercury (5H) &amp; Venus (6H)</span> → Capital Markets, IT, Telecom, Auto.</div>
-                    </div>
-                    <div class="sr-syn-card" style="border-color:rgba(0,230,118,0.4);">
-                      <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><strong>Vina Patel</strong><span class="sr-pill pill-emerald">SEG-3 PASS</span></div>
-                      <div class="sr-mono sr-muted" style="font-size:10px;">Lagna: Mesha | Moon: Vrishabha (Rohini)</div>
-                      <div style="margin-top:4px;">Active: <span class="sr-info">Jupiter (5H Trine) &amp; Saturn (11H)</span> → Financials, Banks, Precision Mfg.</div>
-                    </div>
-                    <div class="sr-syn-card" style="border-color:rgba(255,59,92,0.45);">
-                      <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><strong>Jigar Patel</strong><span class="sr-pill pill-crimson">VETOED &lt; DEC 5</span></div>
-                      <div class="sr-mono sr-muted" style="font-size:10px;">Lagna: Meena | Moon: Meena (Revati)</div>
-                      <div class="sr-neg" style="margin-top:4px;">Hard Circuit Breaker: Saturn Rx over natal Moon + Rahu axis till Dec 5.</div>
-                    </div>
-                    <div class="sr-syn-card" style="border-color:rgba(255,59,92,0.45);">
-                      <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><strong>Dipak Patel</strong><span class="sr-pill pill-crimson">VETOED &lt; DEC 5</span></div>
-                      <div class="sr-mono sr-muted" style="font-size:10px;">Lagna: Dhanu | Moon: Karka (Pushya)</div>
-                      <div class="sr-neg" style="margin-top:4px;">Hard Circuit Breaker: Ashtama Rahu / Saturn transit block till Dec 5.</div>
-                    </div>
-                  </div>
+                  <div class="sr-syn-grid" id="sr-f6-syn-grid"></div>
                 </div>
               </div>
 
@@ -871,8 +850,8 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 <p>Uses sector-matched intrinsic valuation: <em>P/B-ROE Gordon Growth</em> (Banks), <em>EV/EBITDA + DCF</em> (Telecom/Auto/Power), and <em>Forward P/E + PEG</em> (IT/Exchanges/Precision/Defence/Pharma).</p>
               </div>
               <div class="sr-meth-card" style="border-color:rgba(168,85,247,0.45);">
-                <h4 style="color:#c084fc;">3. Astro-Quant Gatekeeper (Timing &amp; Account Only)</h4>
-                <p>Evaluates Seg-1 (BSE 1875 &amp; NIFTY 1995 natal transits), Seg-2 (Sector planet &amp; Company IPO natal chart), and Seg-3 (Kritika &amp; Vina Patel PASS; Jigar &amp; Dipak Patel VETOED till Dec 5). Never modifies price levels.</p>
+                <h4 style="color:#c084fc;">3. Astro-Quant Gatekeeper (Auto-Updating Timing &amp; Account Only)</h4>
+                <p id="sr-meth-astro-desc">Evaluates Seg-1 (live Sidereal Lahiri transits over BSE 1875 &amp; NIFTY 1995 natal axes), Seg-2 (Sector planet &amp; Stock structure), and Seg-3 (auto-updating Family Account synastry gatekeepers across Kritika, Vina, Jigar &amp; Dipak). Never modifies price levels.</p>
               </div>
               <div class="sr-meth-card" style="border-color:rgba(255,179,0,0.45);">
                 <h4 style="color:#ffb300;">4. Gann Square of 9 (Strictly Non-Execution Reference)</h4>
@@ -922,6 +901,17 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
       const UNIVERSE_LOOKUP = TRADE_PLAN_DB.stock_lookup || {};
       const LIVE_TAPE = SR_LIVE_DATA.tape || {};
       const BENCH_NAME = SR_LIVE_DATA.benchmark_name || 'NIFTY 500';
+      const ASTRO_DB = (
+        (CONFIRM_945_DB && CONFIRM_945_DB.astro_quant && CONFIRM_945_DB.astro_quant.asOfDate >= ((TRADE_PLAN_DB.astro_quant && TRADE_PLAN_DB.astro_quant.asOfDate) || ''))
+          ? CONFIRM_945_DB.astro_quant
+          : (TRADE_PLAN_DB.astro_quant || null)
+      );
+
+      function resolveAccount(sector, fallback) {
+        const router = ASTRO_DB && ASTRO_DB.seg3 && ASTRO_DB.seg3.sectorRouter;
+        if (router && sector && router[sector]) return router[sector];
+        return fallback || 'Kritika';
+      }
 
       function getLiveScreenPool() {
         const seen = new Set();
@@ -963,7 +953,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
           const stkTier = tierHint || tkt.stockTier || rawNode.preExplodeTier || 'NEUTRAL';
           const stkScore = scoreHint ?? tkt.stockScore ?? rawNode.preExplodeScore ?? 0;
           const isS2 = (s2Hint !== undefined) ? s2Hint : !!(tkt.stage2Pass ?? rawNode.stage2Pass);
-          const acct = accountHint || tkt.account || ((secNode && /IT|Capital Markets|Telecom|Auto|FMCG|Consumer|Media|Textiles|Services/.test(sector)) ? 'Kritika' : 'Vina');
+          const acct = resolveAccount(sector, accountHint || tkt.account || ((secNode && /IT|Capital Markets|Telecom|Auto|FMCG|Consumer|Media|Textiles|Services/.test(sector)) ? 'Kritika' : 'Vina'));
           rows.push({
             ticker: tk,
             tag,
@@ -988,7 +978,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
         return rows;
       }
 
-      const EPHEMERIS_NOV20 = [
+      const EPHEMERIS_FALLBACK = [
         { body: 'Sun', pos: "3°12' Sco", nak: 'Anuradha', motion: 'Direct' },
         { body: 'Mars', pos: "3°11' Leo", nak: 'Magha', motion: 'Direct' },
         { body: 'Jupiter', pos: "1°55' Leo", nak: 'Magha', motion: 'Direct' },
@@ -1071,11 +1061,30 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
       }
 
       function evaluateSeg3(stock) {
-        const p = (stock && stock.assigned) || 'Kritika';
-        if (p === 'Jigar' || p === 'Dipak') {
-          return { person: `${p} Patel`, status: 'fail', pill: 'pill-crimson', badge: 'VETO < DEC 5' };
+        const raw = String((stock && stock.assigned) || 'Kritika');
+        const primary = raw.split(/[\s(/]/)[0].trim() || 'Kritika';
+        const byKey = ASTRO_DB && ASTRO_DB.seg3 && ASTRO_DB.seg3.byKey;
+        if (byKey && byKey[primary]) {
+          const m = byKey[primary];
+          return {
+            person: m.name || `${primary} Patel`,
+            status: m.status || 'pass',
+            pill: m.pill || (m.status === 'fail' ? 'pill-crimson' : (m.status === 'guard' ? 'pill-amber' : 'pill-emerald')),
+            badge: m.badge || 'SEG-3 PASS'
+          };
         }
-        if (p === 'Kritika') {
+        const postDec5 = new Date().toISOString().slice(0, 10) > '2026-12-05';
+        if (primary === 'Dipak') {
+          return postDec5
+            ? { person: 'Dipak Patel', status: 'pass', pill: 'pill-emerald', badge: 'SEG-3 PASS' }
+            : { person: 'Dipak Patel', status: 'fail', pill: 'pill-crimson', badge: 'VETO < DEC 5' };
+        }
+        if (primary === 'Jigar') {
+          return postDec5
+            ? { person: 'Jigar Patel', status: 'guard', pill: 'pill-amber', badge: '0.5x PILOT WATCH' }
+            : { person: 'Jigar Patel', status: 'fail', pill: 'pill-crimson', badge: 'VETO < DEC 5' };
+        }
+        if (primary === 'Kritika') {
           return { person: 'Kritika Patel', status: 'pass', pill: 'pill-emerald', badge: 'PASS (Merc/Ven)' };
         }
         return { person: 'Vina Patel', status: 'pass', pill: 'pill-emerald', badge: 'PASS (Jup/Sat)' };
@@ -1310,6 +1319,20 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
           const badgeEl = document.getElementById('badge-sector');
           if (badgeEl) badgeEl.textContent = p3Nodes.length > 0 ? `${leadCount} Lead • P3:${p3Nodes.length}` : `${leadCount} Lead`;
 
+          const seg3Live = ASTRO_DB && ASTRO_DB.seg3;
+          const astroValEl = document.getElementById('sr-f1-astro-val');
+          const astroSubEl = document.getElementById('sr-f1-astro-sub');
+          if (astroValEl) {
+            astroValEl.textContent = (seg3Live && seg3Live.kpiHeadline) || 'KRITIKA, VINA & DIPAK ACTIVE';
+          }
+          if (astroSubEl) {
+            astroSubEl.textContent = (seg3Live && seg3Live.kpiSub) || 'Dynamic Seg-3 Transit Routing';
+          }
+          const f5AstroNote = document.getElementById('sr-f5-astro-note');
+          if (f5AstroNote && seg3Live) {
+            f5AstroNote.textContent = `Astro Seg 1–3 (${seg3Live.dateLabel || ''}): ${seg3Live.summaryBadge || 'Dynamic Routing'}; Gann Sq9 remains reference-only (never inside SL math).`;
+          }
+
           const confBar = document.getElementById('sr-f1-confirm-bar');
           if (confBar) {
             if (!CONFIRM_945_DB || !CONFIRM_945_DB.generated_at) {
@@ -1398,7 +1421,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
           document.getElementById('sr-f1-gems-tbody').innerHTML = dualLive.length ? dualLive.slice(0, 10).map(t => {
             const sw = t.swing || {};
             const cr = t.core || {};
-            const seg = evaluateSeg3({ assigned: t.account || 'Kritika' });
+            const seg = evaluateSeg3({ assigned: resolveAccount(t.sector, t.account) });
             const safeTk = ui.escAttr(t.ticker);
             return `
               <tr class="sr-row-click" onclick="SR.inspectorModal.open('${safeTk}')">
@@ -2791,7 +2814,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 ? `<div class="${isWatch ? 'sr-warn' : 'sr-muted'}" style="font-size:9.5px; margin-top:2px; white-space:normal; max-width:210px;">${ui.escAttr(t.watchRemark)}</div>`
                 : '';
               return `<tr class="sr-row-click" onclick="SR.inspectorModal.open('${safeTk}')">
-                <td><span class="sr-ticker-btn">${t.ticker}</span> ${extraTag}<div class="sr-muted" style="font-size:10px;">${t.sector} • ${t.account}</div></td>
+                <td><span class="sr-ticker-btn">${t.ticker}</span> ${extraTag}<div class="sr-muted" style="font-size:10px;">${t.sector} • ${resolveAccount(t.sector, t.account)}</div></td>
                 <td class="sr-num sr-bold">₹${Number(t.price || 0).toFixed(2)}</td>
                 <td>${execEngine.phaseBadgeHtml(t.sectorTier, t.sectorScore)} &rarr; ${execEngine.phaseBadgeHtml(t.stockTier, t.stockScore)}</td>
                 <td>${multBadge}${remarkHtml}</td>
@@ -2821,7 +2844,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
               const safeTk = ui.escAttr(t.ticker);
               const qPill = t.qualifiesCore ? '<span class="sr-pill pill-emerald" style="font-size:9px;">YAHOO VERIFIED</span>' : '<span class="sr-pill pill-neutral" style="font-size:9px;">STAGE-2 CORE</span>';
               return `<tr class="sr-row-click" onclick="SR.inspectorModal.open('${safeTk}')">
-                <td><span class="sr-ticker-btn">${t.ticker}</span> ${qPill}<div class="sr-muted" style="font-size:10px;">${t.sector} • ${t.account}</div></td>
+                <td><span class="sr-ticker-btn">${t.ticker}</span> ${qPill}<div class="sr-muted" style="font-size:10px;">${t.sector} • ${resolveAccount(t.sector, t.account)}</div></td>
                 <td class="sr-num sr-bold">₹${Number(t.price || 0).toFixed(2)}</td>
                 <td>${execEngine.phaseBadgeHtml(t.sectorTier, t.sectorScore)} &rarr; ${execEngine.phaseBadgeHtml(t.stockTier, t.stockScore)}</td>
                 <td class="sr-mono" style="font-size:10.5px;">ROE <strong class="sr-pos">${cr.roe ?? '--'}%</strong> | D/E ${cr.de ?? '--'} | P/E ${cr.pe ?? '--'}<div class="sr-muted" style="font-size:9.5px;">${cr.valModel || ''}</div></td>
@@ -2851,7 +2874,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
               const sz = execEngine.sizeLiveSwing(t);
               const safeTk = ui.escAttr(t.ticker);
               return `<tr class="sr-row-click sr-row-p3" onclick="SR.inspectorModal.open('${safeTk}')">
-                <td><span class="sr-ticker-btn">${t.ticker}</span> ${t.signalTag ? `<span class="sr-pill pill-violet" style="font-size:9px;">${t.signalTag}</span>` : ''}<div class="sr-muted" style="font-size:10px;">${t.sector} • ${t.account}</div></td>
+                <td><span class="sr-ticker-btn">${t.ticker}</span> ${t.signalTag ? `<span class="sr-pill pill-violet" style="font-size:9px;">${t.signalTag}</span>` : ''}<div class="sr-muted" style="font-size:10px;">${t.sector} • ${resolveAccount(t.sector, t.account)}</div></td>
                 <td class="sr-num sr-bold">₹${Number(t.price || 0).toFixed(2)}</td>
                 <td>${execEngine.phaseBadgeHtml(t.sectorTier, t.sectorScore)} &rarr; ${execEngine.phaseBadgeHtml(t.stockTier, t.stockScore)}</td>
                 <td><span class="sr-pill ${t.sizeMult >= 1.25 ? 'pill-p3' : 'pill-emerald'}">${t.sizeMult || 1.0}R ${t.guard || ''}</span><div class="sr-muted" style="font-size:9.5px;">T1 ₹${sw.t1_2r} / T2 ₹${sw.t2_35r} + 25% Run</div></td>
@@ -2888,7 +2911,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 <td class="sr-num"><span class="sr-neg">₹${sw.hardGttSl}</span> / <span class="sr-warn">₹${sw.softEodSl}</span></td>
                 <td class="sr-num sr-pos">₹${sw.t1_2r} / ₹${sw.t2_35r}</td>
                 <td class="sr-num"><span class="sr-neg">₹${cr.structSl}</span> / <span class="sr-info">₹${Math.round(cr.baseTarget || 0)}</span></td>
-                <td><span class="sr-muted" style="font-size:10px;">${t.account || 'Kritika'}</span> <button class="sr-btn" style="padding:2px 7px; font-size:10px;" onclick="event.stopPropagation(); SR.inspectorModal.open('${safeTk}')">Math &rarr;</button></td>
+                <td><span class="sr-muted" style="font-size:10px;">${resolveAccount(t.sector, t.account)}</span> <button class="sr-btn" style="padding:2px 7px; font-size:10px;" onclick="event.stopPropagation(); SR.inspectorModal.open('${safeTk}')">Math &rarr;</button></td>
               </tr>`;
             }).join('') : '<tr><td colspan="8" class="sr-muted">No Watchlist stocks loaded.</td></tr>';
             execEngine.updateSummary(list);
@@ -2999,16 +3022,60 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
 
       const astroEngine = {
         render: () => {
-          document.getElementById('sr-f6-eph-strip').innerHTML = EPHEMERIS_NOV20.map(e => `
+          const eph = (ASTRO_DB && ASTRO_DB.ephemeris) || {};
+          const seg3 = (ASTRO_DB && ASTRO_DB.seg3) || {};
+          const bodies = (eph.bodies && eph.bodies.length) ? eph.bodies : EPHEMERIS_FALLBACK;
+
+          const seg1Title = document.getElementById('sr-f6-seg1-title');
+          if (seg1Title && eph.dateLabel) {
+            seg1Title.textContent = `🪐 SEGMENT 1: SIDEREAL LAHIRI EPHEMERIS (${eph.dateLabel})`;
+          }
+          const seg1Note = document.getElementById('sr-f6-seg1-note');
+          if (seg1Note && eph.regimeNote) {
+            seg1Note.innerHTML = `<strong class="sr-vio">Seg-1 Regime Gate:</strong> ${ui.escAttr(eph.regimeNote)}`;
+          }
+
+          document.getElementById('sr-f6-eph-strip').innerHTML = bodies.map(e => `
             <div class="sr-eph-box">
               <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
-                <strong class="sr-info">${e.body}</strong>
-                <span class="${e.motion === 'Retrograde' ? 'sr-neg' : 'sr-pos'}" style="font-size:9.5px;">${e.motion}</span>
+                <strong class="sr-info">${ui.escAttr(e.body)}</strong>
+                <span class="${String(e.motion).includes('Retro') || String(e.motion).includes('Rx') ? 'sr-neg' : 'sr-pos'}" style="font-size:9.5px;">${ui.escAttr(e.motion)}</span>
               </div>
-              <div class="sr-bold">${e.pos}</div>
-              <div class="sr-muted" style="font-size:10px;">${e.nak}</div>
+              <div class="sr-bold">${ui.escAttr(e.pos)}</div>
+              <div class="sr-muted" style="font-size:10px;">${ui.escAttr(e.nak)}</div>
             </div>
           `).join('');
+
+          const seg3Badge = document.getElementById('sr-f6-seg3-badge');
+          if (seg3Badge && seg3.summaryBadge) {
+            seg3Badge.textContent = seg3.summaryBadge;
+            seg3Badge.className = `sr-pill ${(seg3.vetoAccounts && seg3.vetoAccounts.length) ? 'pill-crimson' : ((seg3.guardAccounts && seg3.guardAccounts.length) ? 'pill-amber' : 'pill-emerald')}`;
+          }
+          const synGrid = document.getElementById('sr-f6-syn-grid');
+          if (synGrid) {
+            const members = (seg3.members && seg3.members.length) ? seg3.members : [
+              { name: 'Kritika Patel', chart: 'Lagna: Kumbha | Moon: Mithuna (Ardra)', status: 'pass', badge: 'SEG-3 PASS', pill: 'pill-emerald', note: 'Active: Mercury & Venus → Capital Markets, IT, Telecom, Auto.' },
+              { name: 'Vina Patel', chart: 'Lagna: Mesha | Moon: Vrishabha (Rohini)', status: 'pass', badge: 'SEG-3 PASS', pill: 'pill-emerald', note: 'Active: Jupiter (5H) & Saturn (11H) → Financials, Banks, CapGoods, Pharma.' },
+              { name: 'Jigar Patel', chart: 'Lagna: Meena | Moon: Meena (Revati)', status: 'guard', badge: '0.5x PILOT WATCH', pill: 'pill-amber', note: 'Rahu shifted to 11H Gains post-Dec 5; Saturn Direct Dec 11 unlocks full PASS.' },
+              { name: 'Dipak Patel', chart: 'Lagna: Dhanu | Moon: Karka (Pushya)', status: 'pass', badge: 'SEG-3 PASS', pill: 'pill-emerald', note: 'Ashtama Rahu cleared post-Dec 5 → Metals, Energy & Power, Infra, Chemicals.' },
+            ];
+            synGrid.innerHTML = members.map(m => {
+              const bdr = m.status === 'fail' ? 'rgba(255,59,92,0.45)' : (m.status === 'guard' ? 'rgba(255,179,0,0.45)' : 'rgba(0,230,118,0.4)');
+              const nCls = m.status === 'fail' ? 'sr-neg' : (m.status === 'guard' ? 'sr-warn' : 'sr-info');
+              return `
+                <div class="sr-syn-card" style="border-color:${bdr};">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><strong>${ui.escAttr(m.name)}</strong><span class="sr-pill ${ui.escAttr(m.pill)}">${ui.escAttr(m.badge)}</span></div>
+                  <div class="sr-mono sr-muted" style="font-size:10px;">${ui.escAttr(m.chart)}</div>
+                  <div class="${nCls}" style="margin-top:4px;">${ui.escAttr(m.note)}</div>
+                </div>
+              `;
+            }).join('');
+          }
+
+          const methDesc = document.getElementById('sr-meth-astro-desc');
+          if (methDesc && seg3.summaryBadge) {
+            methDesc.textContent = `Evaluates Seg-1 (live ${eph.dateLabel || ''} Sidereal Lahiri transits over BSE 1875 & NIFTY 1995), Seg-2 (Sector planet & Stock structure), and Seg-3 (${seg3.summaryBadge}). Never modifies price levels.`;
+          }
 
           const matrixList = getLiveSeg2Matrix();
           const seg2TitleEl = document.getElementById('sr-f6-seg2-title');
@@ -3095,7 +3162,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
               const liveFallback = getLiveScreenPool().slice(0, 6);
               txt = `📋 *LIVE TOP SMART MONEY WATCH | ${dt}*\\n\\n`;
               liveFallback.forEach(s => {
-                const seg = evaluateSeg3({ assigned: s.account || 'Kritika' });
+                const seg = evaluateSeg3({ assigned: resolveAccount(s.sector, s.account) });
                 const acctTag = pub ? ' [Seg-3 Verified]' : ` [${seg.person}]`;
                 const sw = s.swing || {};
                 const cr = s.core || {};
@@ -3189,7 +3256,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
           const quad = deriveQuadrant(c.angle || 45);
           const sz = tkt ? execEngine.sizeLiveSwing(tkt) : { shares: Math.floor((execEngine.capital * (execEngine.riskPct / 100)) / risk), t1Sh: 0, t2Sh: 0, t3Sh: 0, allocInr: 0 };
           if (!tkt) { sz.t1Sh = Math.round(sz.shares * 0.40); sz.t2Sh = Math.round(sz.shares * 0.45); sz.t3Sh = Math.max(0, sz.shares - sz.t1Sh - sz.t2Sh); sz.allocInr = Math.round(sz.shares * c.price); }
-          const acct = (tkt && tkt.account) || 'Kritika / Vina';
+          const acct = resolveAccount(c.sector, tkt && tkt.account);
           const peTier = c.preExplodeTier || 'NEUTRAL';
           const peCol = peTier === 'PHASE_3' ? '#e879f9' : (peTier === 'PHASE_2' ? '#a855f7' : (peTier === 'PHASE_1' ? '#38bdf8' : (peTier === 'EXTENDED' ? '#ffb300' : '#8c99ad')));
 

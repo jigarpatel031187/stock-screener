@@ -617,6 +617,8 @@ def build_confirm_945_payload(allow_closed: bool = False) -> Optional[dict]:
 
     rotation = evaluate_money_rotation_945(sr_cache, daily_hist, group_members)
     trades_eval = evaluate_trade_confirmations_945(trade_plan, daily_hist, intra_hist, rotation, live_date=latest_mkt_dt)
+    from astro_engine import build_astro_quant_snapshot
+    astro_quant = build_astro_quant_snapshot(now_ist)
 
     return {
         "generated_at": now_ist.strftime("%b %d, %Y (%I:%M %p IST)"),
@@ -624,6 +626,7 @@ def build_confirm_945_payload(allow_closed: bool = False) -> Optional[dict]:
         "baseline_research_date": trade_plan.get("market_date") or "",
         "baseline_generated_at": trade_plan.get("generated_at") or "",
         "is_live_session": is_live_session,
+        "astro_quant": astro_quant,
         "rotation": rotation,
         "confirmations": trades_eval,
     }
