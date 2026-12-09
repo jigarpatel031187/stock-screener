@@ -157,12 +157,12 @@
     "ticker": "INDIANB",
     "roePct": 16.1,
     "deRatio": null,
-    "peRatio": 8.19,
-    "pbRatio": 1.45,
-    "mcapCr": 126325.0,
+    "peRatio": 8.1,
+    "pbRatio": 1.44,
+    "mcapCr": 125112.7,
     "qualifiesCore": true,
-    "fundReason": "ROE 16.1% | D/E BFSI | P/E 8.19",
-    "fetched_at": "2026-11-27"
+    "fundReason": "ROE 16.1% | D/E BFSI | P/E 8.1",
+    "fetched_at": "2026-12-09"
   },
   "NTPC": {
     "ticker": "NTPC",
@@ -641,12 +641,12 @@
     "ticker": "CRAFTSMAN",
     "roePct": 12.3,
     "deRatio": 0.71,
-    "peRatio": 35.4,
-    "pbRatio": 5.68,
-    "mcapCr": 31317.3,
+    "peRatio": 36.97,
+    "pbRatio": 5.96,
+    "mcapCr": 32834.3,
     "qualifiesCore": false,
     "fundReason": "D/E 0.71 > 0.6 (Consumer)",
-    "fetched_at": "2026-11-27"
+    "fetched_at": "2026-12-09"
   },
   "PNBHOUSING": {
     "ticker": "PNBHOUSING",
@@ -861,12 +861,12 @@
     "ticker": "LALPATHLAB",
     "roePct": 22.6,
     "deRatio": 0.08,
-    "peRatio": 43.44,
-    "pbRatio": 12.07,
-    "mcapCr": 33162.9,
+    "peRatio": 44.81,
+    "pbRatio": 12.45,
+    "mcapCr": 34209.6,
     "qualifiesCore": true,
-    "fundReason": "ROE 22.6% | D/E 0.08 | P/E 43.44",
-    "fetched_at": "2026-11-28"
+    "fundReason": "ROE 22.6% | D/E 0.08 | P/E 44.81",
+    "fetched_at": "2026-12-09"
   },
   "SHAILY": {
     "ticker": "SHAILY",
@@ -1268,12 +1268,12 @@
     "ticker": "ARVIND",
     "roePct": 11.1,
     "deRatio": 0.63,
-    "peRatio": 20.32,
-    "pbRatio": 3.25,
-    "mcapCr": 13609.0,
+    "peRatio": 20.74,
+    "pbRatio": 3.32,
+    "mcapCr": 13884.2,
     "qualifiesCore": false,
     "fundReason": "ROE 11.1% < 12.0%; D/E 0.63 > 0.6 (Consumer)",
-    "fetched_at": "2026-11-30"
+    "fetched_at": "2026-12-09"
   },
   "AFFLE": {
     "ticker": "AFFLE",
@@ -1295,7 +1295,7 @@
     "mcapCr": 35064.5,
     "qualifiesCore": false,
     "fundReason": "ROE N/A% < 12.0%",
-    "fetched_at": "2026-11-30"
+    "fetched_at": "2026-12-09"
   },
   "BHEL": {
     "ticker": "BHEL",
@@ -1345,12 +1345,12 @@
     "ticker": "APOLLO",
     "roePct": 10.1,
     "deRatio": 0.44,
-    "peRatio": 55.65,
-    "pbRatio": 10.63,
-    "mcapCr": 16352.2,
+    "peRatio": 57.19,
+    "pbRatio": 10.92,
+    "mcapCr": 16803.7,
     "qualifiesCore": false,
     "fundReason": "ROE 10.1% < 12.0%",
-    "fetched_at": "2026-11-30"
+    "fetched_at": "2026-12-09"
   },
   "JSWSTEEL": {
     "ticker": "JSWSTEEL",
@@ -1400,12 +1400,12 @@
     "ticker": "MEDANTA",
     "roePct": 15.2,
     "deRatio": 0.31,
-    "peRatio": 40.98,
-    "pbRatio": 8.93,
-    "mcapCr": 38634.6,
+    "peRatio": 43.07,
+    "pbRatio": 9.39,
+    "mcapCr": 40597.4,
     "qualifiesCore": true,
-    "fundReason": "ROE 15.2% | D/E 0.31 | P/E 40.98",
-    "fetched_at": "2026-11-30"
+    "fundReason": "ROE 15.2% | D/E 0.31 | P/E 43.07",
+    "fetched_at": "2026-12-09"
   },
   "ETERNAL": {
     "ticker": "ETERNAL",
@@ -1455,12 +1455,12 @@
     "ticker": "APOLLOHOSP",
     "roePct": 22.5,
     "deRatio": 0.73,
-    "peRatio": 41.65,
-    "pbRatio": 12.33,
-    "mcapCr": 130757.8,
+    "peRatio": 42.67,
+    "pbRatio": 12.69,
+    "mcapCr": 134582.4,
     "qualifiesCore": false,
     "fundReason": "D/E 0.73 > 0.6 (Healthcare)",
-    "fetched_at": "2026-12-01"
+    "fetched_at": "2026-12-09"
   },
   "MBAPL": {
     "ticker": "MBAPL",
@@ -1653,12 +1653,12 @@
     "ticker": "KPRMILL",
     "roePct": 18.0,
     "deRatio": 0.05,
-    "peRatio": 32.74,
-    "pbRatio": 6.59,
-    "mcapCr": 41020.5,
+    "peRatio": 33.72,
+    "pbRatio": 6.79,
+    "mcapCr": 42253.6,
     "qualifiesCore": true,
-    "fundReason": "ROE 18.0% | D/E 0.05 | P/E 32.74",
-    "fetched_at": "2026-12-02"
+    "fundReason": "ROE 18.0% | D/E 0.05 | P/E 33.72",
+    "fetched_at": "2026-12-09"
   },
   "KOTAKBANK": {
     "ticker": "KOTAKBANK",
@@ -2055,5 +2055,71 @@
     "qualifiesCore": true,
     "fundReason": "ROE 20.2% | D/E 0.2 | P/E 26.91",
     "fetched_at": "2026-12-08"
+  },
+  "ASAHIINDIA": {
+    "ticker": "ASAHIINDIA",
+    "roePct": 13.9,
+    "deRatio": 0.54,
+    "peRatio": 40.17,
+    "pbRatio": 7.42,
+    "mcapCr": 31131.7,
+    "qualifiesCore": true,
+    "fundReason": "ROE 13.9% | D/E 0.54 | P/E 40.17",
+    "fetched_at": "2026-12-09"
+  },
+  "HINDPETRO": {
+    "ticker": "HINDPETRO",
+    "roePct": 2.6,
+    "deRatio": 1.4,
+    "peRatio": 6.6,
+    "pbRatio": 1.57,
+    "mcapCr": 82953.2,
+    "qualifiesCore": false,
+    "fundReason": "ROE 2.6% < 12.0%",
+    "fetched_at": "2026-12-09"
+  },
+  "APARINDS": {
+    "ticker": "APARINDS",
+    "roePct": 20.6,
+    "deRatio": 0.12,
+    "peRatio": 39.26,
+    "pbRatio": 7.77,
+    "mcapCr": 66229.5,
+    "qualifiesCore": true,
+    "fundReason": "ROE 20.6% | D/E 0.12 | P/E 39.26",
+    "fetched_at": "2026-12-09"
+  },
+  "CEATLTD": {
+    "ticker": "CEATLTD",
+    "roePct": 10.8,
+    "deRatio": 0.82,
+    "peRatio": 15.77,
+    "pbRatio": 2.86,
+    "mcapCr": 14178.9,
+    "qualifiesCore": false,
+    "fundReason": "ROE 10.8% < 12.0%; D/E 0.82 > 0.6 (Consumer)",
+    "fetched_at": "2026-12-09"
+  },
+  "CDSL": {
+    "ticker": "CDSL",
+    "roePct": 26.4,
+    "deRatio": 0.0,
+    "peRatio": 47.41,
+    "pbRatio": 15.1,
+    "mcapCr": 29949.7,
+    "qualifiesCore": true,
+    "fundReason": "ROE 26.4% | D/E 0.0 | P/E 47.41",
+    "fetched_at": "2026-12-09"
+  },
+  "BSOFT": {
+    "ticker": "BSOFT",
+    "roePct": 15.3,
+    "deRatio": 0.04,
+    "peRatio": 12.63,
+    "pbRatio": 2.0,
+    "mcapCr": 8690.7,
+    "qualifiesCore": true,
+    "fundReason": "ROE 15.3% | D/E 0.04 | P/E 12.63",
+    "fetched_at": "2026-12-09"
   }
 }
