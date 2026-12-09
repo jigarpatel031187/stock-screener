@@ -9,7 +9,10 @@ $Settings = New-ScheduledTaskSettingsSet `
     -AllowStartIfOnBatteries `
     -DontStopIfGoingOnBatteries `
     -StartWhenAvailable `
-    -WakeToRun
+    -WakeToRun `
+    -ExecutionTimeLimit (New-TimeSpan -Minutes 5) `
+    -RestartCount 3 `
+    -RestartInterval (New-TimeSpan -Minutes 1)
 
 # Task 1: 5:01 PM IST EOD Research
 $Task5pm = "AntiGravity_Stock_Screener_Daily_5PM"
@@ -42,7 +45,7 @@ Register-ScheduledTask `
     -Force | Out-Null
 
 Write-Host "=================================================================" -ForegroundColor Cyan
-Write-Host "✅ Both Daily Windows Tasks Configured!" -ForegroundColor Green
+Write-Host "✅ Both Daily Windows Tasks Configured (with wake-net & retry)!" -ForegroundColor Green
 Write-Host "1) $Task945 : Mon - Fri @ 9:45 AM IST (Confirm + Rotation)"
 Write-Host "2) $Task5pm : Mon - Fri @ 5:01 PM IST (EOD Research)"
 Write-Host "Log file : $ScriptDir\logs\daily_trigger.log"

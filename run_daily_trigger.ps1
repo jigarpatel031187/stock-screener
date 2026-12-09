@@ -34,6 +34,27 @@ if ($Mode -eq "eod_5pm") {
     $cutoffUtc = [DateTime]::Today.AddHours(9).AddMinutes(0).ToUniversalTime()
 }
 
+# Wait up to 45s after wake-from-sleep for Wi-Fi / DNS to reach api.github.com before invoking gh
+$netReady = $false
+for ($w = 1; $w -le 15; $w++) {
+    try {
+        $tcp = New-Object System.Net.Sockets.TcpClient
+        $ar = $tcp.BeginConnect("api.github.com", 443, $null, $null)
+        if ($ar.AsyncWaitHandle.WaitOne(2000, $false) -and $tcp.Connected) {
+            $tcp.Close()
+            $netReady = $true
+            break
+        }
+        $tcp.Close()
+    } catch {}
+    Start-Sleep -Seconds 3
+}
+$Timestamp = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+if (-not $netReady) {
+    Add-Content -Path $LogFile -Value "[$Timestamp] ERROR [$Mode]: Network/DNS unavailable after wake (45s timeout)."
+    exit 1
+}
+
 Add-Content -Path $LogFile -Value "[$Timestamp] Triggering [$Mode] -> $WorkflowFile..."
 
 $GhPath = (Get-Command gh -ErrorAction SilentlyContinue).Source
@@ -77,4 +98,5 @@ for ($attempt = 1; $attempt -le 3; $attempt++) {
 if (-not $dispatched) {
     $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
     Add-Content -Path $LogFile -Value "[$ts] ERROR [$Mode]: Exhausted 3 dispatch attempts."
+    exit 1
 }
