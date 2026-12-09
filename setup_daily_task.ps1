@@ -5,6 +5,13 @@
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RunnerScript = Join-Path $ScriptDir "run_daily_trigger.ps1"
 
+# Ensure Windows allows Wake Timers on BOTH AC and Battery (fixes missed 5 PM wakeups when unplugged)
+try {
+    & powercfg /SETACVALUEINDEX SCHEME_CURRENT SUB_SLEEP RTCWAKE 1 | Out-Null
+    & powercfg /SETDCVALUEINDEX SCHEME_CURRENT SUB_SLEEP RTCWAKE 1 | Out-Null
+    & powercfg /S SCHEME_CURRENT | Out-Null
+} catch {}
+
 $Settings = New-ScheduledTaskSettingsSet `
     -AllowStartIfOnBatteries `
     -DontStopIfGoingOnBatteries `

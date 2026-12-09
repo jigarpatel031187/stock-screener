@@ -2,8 +2,8 @@ name: AntiGravity Smart Money Dual Track Radar (Daily 5 PM)
 
 on:
   schedule:
-    # Single fallback trigger if both 5 PM Cloud webhook & Windows 5:01 PM trigger missed (auto-deduped when already delivered)
-    - cron: '33 11 * * 1-5'
+    # Off-peak fallback cron (11:41 UTC = 5:11 PM IST Mon-Fri) if laptop & cloud webhook missed
+    - cron: '41 11 * * 1-5'
   workflow_dispatch: # Triggered on-demand or via Windows 5:01 PM Task Scheduler
   repository_dispatch: # Triggered via Cloud Scheduler webhook at 5:02 PM IST (works even when laptop is off)
     types: [daily-alert]

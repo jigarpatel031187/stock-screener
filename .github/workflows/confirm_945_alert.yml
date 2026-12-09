@@ -2,8 +2,8 @@ name: AntiGravity 9:45 AM Trade Confirmation & Money Rotation
 
 on:
   schedule:
-    # 04:15 UTC = 9:45 AM IST Mon-Fri backup trigger
-    - cron: '15 4 * * 1-5'
+    # Off-peak fallback cron (04:21 UTC = 9:51 AM IST Mon-Fri)
+    - cron: '21 4 * * 1-5'
   workflow_dispatch: # Triggered by Windows 9:45 AM Task Scheduler or manually
   repository_dispatch:
     types: [morning-confirm]
