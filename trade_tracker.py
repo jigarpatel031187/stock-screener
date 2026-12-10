@@ -12,6 +12,8 @@ import datetime
 import pandas as pd
 import yfinance as yf
 
+from yf_safe import safe_yf_download
+
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 LEDGER_PATH = os.path.join(DATA_DIR, "trades.json")
 
@@ -176,17 +178,8 @@ def update_existing_trades(trades, all_hist=None):
             missing.append(f"{clean}.NS")
 
     if missing:
-        try:
-            d = yf.download(missing, period="6mo", group_by="ticker", threads=True, progress=False)
-            for s in missing:
-                if isinstance(d.columns, pd.MultiIndex):
-                    if s in d.columns.levels[0]:
-                        hist_map[s] = d[s].dropna(subset=["Close"])
-                else:
-                    if not d.empty:
-                        hist_map[s] = d.dropna(subset=["Close"])
-        except Exception as e:
-            print(f"Error fetching tracking history: {e}")
+        fetched = safe_yf_download(missing, period="6mo", interval="1d", threads=True, min_rows=1, retries=3)
+        hist_map.update(fetched)
 
     updated_count = 0
 

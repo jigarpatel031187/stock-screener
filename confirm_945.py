@@ -20,10 +20,14 @@ import logging
 import math
 import os
 import re
+import sys
+import time
 from typing import Any, Dict, List, Optional, Tuple
 
 import pandas as pd
 import yfinance as yf
+
+from yf_safe import init_yfinance_safe, safe_yf_download
 
 from sector_rotation_engine import (
     CAP_INDEX_SPECS,
@@ -72,42 +76,17 @@ def load_confirm_945_cache(cache_path: str = CONFIRM_945_CACHE_PATH) -> Optional
     return None
 
 
-def _extract_ticker_frame(downloaded: Any, symbol: str) -> Optional[pd.DataFrame]:
-    """Extracts clean non-empty OHLCV DataFrame for one ticker from yf.download output."""
-    if downloaded is None or getattr(downloaded, "empty", True):
-        return None
-    try:
-        if isinstance(downloaded.columns, pd.MultiIndex):
-            if symbol not in downloaded.columns.levels[0]:
-                return None
-            df = downloaded[symbol].dropna(subset=["Close"])
-        else:
-            df = downloaded.dropna(subset=["Close"])
-        return df if not df.empty else None
-    except Exception:
-        return None
-
-
 def _yf_batch(tickers: List[str], period: str, interval: str, chunk_size: int = 80) -> Dict[str, pd.DataFrame]:
-    """Downloads OHLCV in safe batches from Yahoo Finance."""
-    unique = sorted({t for t in tickers if t})
-    out: Dict[str, pd.DataFrame] = {}
-    for i in range(0, len(unique), chunk_size):
-        chunk = unique[i : i + chunk_size]
-        try:
-            d = yf.download(chunk, period=period, interval=interval, group_by="ticker", threads=True, progress=False)
-            if len(chunk) == 1 and not isinstance(d.columns, pd.MultiIndex):
-                df = d.dropna(subset=["Close"])
-                if not df.empty:
-                    out[chunk[0]] = df
-            else:
-                for sym in chunk:
-                    df = _extract_ticker_frame(d, sym)
-                    if df is not None:
-                        out[sym] = df
-        except Exception as e:
-            logger.warning(f"Batch download failed ({period}/{interval}) chunk {i}: {e}")
-    return out
+    """Thread-safe batch OHLCV fetcher with sequential fallback on SQLite/network hiccups."""
+    return safe_yf_download(
+        tickers,
+        period=period,
+        interval=interval,
+        chunk_size=chunk_size,
+        min_rows=1,
+        retries=3,
+        retry_sleep=2.0,
+    )
 
 
 def _collect_synthetic_proxies(sr_cache: dict, max_per_group: int = 8) -> Tuple[Dict[str, List[str]], List[str]]:
@@ -583,28 +562,74 @@ def evaluate_trade_confirmations_945(
     }
 
 
-def build_confirm_945_payload(allow_closed: bool = False) -> Optional[dict]:
-    """Runs the 9:45 AM live check against cached 5 PM Research files without altering EOD state."""
+def _detect_live_market_date(today_ist: datetime.date) -> Tuple[Optional[datetime.date], Dict[str, pd.DataFrame]]:
+    """
+    Determines the latest NSE trading session date using Yahoo daily + 15m intraday bars,
+    falling back from ^NSEI -> ^CRSLDX -> bellwether equities if a feed glitches.
+    """
+    init_yfinance_safe()
+    bench_daily = safe_yf_download(["^NSEI", "^CRSLDX", "^INDIAVIX"], period="5d", interval="1d", threads=False, retries=3)
+
+    latest_dt: Optional[datetime.date] = None
+    for key in ("^NSEI", "^CRSLDX"):
+        df = bench_daily.get(key)
+        if df is not None and not df.empty:
+            dt = _normalize_series_index(df["Close"]).index[-1].date()
+            if latest_dt is None or dt > latest_dt:
+                latest_dt = dt
+
+    # At 9:45 AM IST Yahoo's daily candle can occasionally lag 1-2 mins while 15m candles already trade
+    if latest_dt != today_ist:
+        intra_probe = safe_yf_download(
+            ["^NSEI", "RELIANCE.NS", "HDFCBANK.NS"],
+            period="5d",
+            interval="15m",
+            threads=False,
+            retries=2,
+        )
+        for key in ("^NSEI", "RELIANCE.NS", "HDFCBANK.NS"):
+            idf = intra_probe.get(key)
+            if idf is not None and not idf.empty:
+                idx = pd.to_datetime(idf.index)
+                idx = idx.tz_convert("Asia/Kolkata") if idx.tz is not None else idx.tz_localize("Asia/Kolkata")
+                dt_i = idx[-1].date()
+                if latest_dt is None or dt_i > latest_dt:
+                    latest_dt = dt_i
+
+    if latest_dt is None:
+        bell_daily = safe_yf_download(["RELIANCE.NS", "HDFCBANK.NS", "TCS.NS"], period="5d", interval="1d", threads=False, retries=2)
+        for df in bell_daily.values():
+            if df is not None and not df.empty:
+                dt_b = _normalize_series_index(df["Close"]).index[-1].date()
+                if latest_dt is None or dt_b > latest_dt:
+                    latest_dt = dt_b
+
+    return latest_dt, bench_daily
+
+
+def build_confirm_945_payload(allow_closed: bool = False) -> Tuple[Optional[dict], str]:
+    """
+    Runs the 9:45 AM live check against cached 5 PM Research files without altering EOD state.
+    Returns (payload, status) where status is 'ok', 'market_closed', or 'fetch_failed'.
+    """
     now_ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
     trade_plan = load_trade_plan_cache() or {}
     sr_cache = load_sector_rotation_cache() or {}
 
     if not trade_plan or not sr_cache:
-        logger.warning("Missing data/trade_plan.json or data/sector_rotation.json baseline.")
-        return None
+        logger.error("Missing data/trade_plan.json or data/sector_rotation.json baseline.")
+        return None, "fetch_failed"
 
-    bench_chk = _yf_batch(["^NSEI", "^CRSLDX", "^INDIAVIX"], period="5d", interval="1d", chunk_size=10)
-    n50_chk = bench_chk.get("^NSEI")
-    if n50_chk is None or n50_chk.empty:
-        logger.warning("Could not load ^NSEI from Yahoo Finance; aborting 9:45 AM check.")
-        return None
-
-    latest_mkt_dt = _normalize_series_index(n50_chk["Close"]).index[-1].date()
     today_ist = now_ist.date()
+    latest_mkt_dt, bench_chk = _detect_live_market_date(today_ist)
+    if latest_mkt_dt is None:
+        logger.error("Could not load ^NSEI / market benchmark from Yahoo Finance after retries.")
+        return None, "fetch_failed"
+
     is_live_session = (latest_mkt_dt == today_ist)
     if not is_live_session and not allow_closed:
         logger.info(f"Market closed/holiday today ({today_ist}; latest bar {latest_mkt_dt}). Skipping 9:45 AM confirmation.")
-        return None
+        return None, "market_closed"
 
     group_members, proxy_syms = _collect_synthetic_proxies(sr_cache, max_per_group=8)
     index_syms = ["^NSEI", "^CRSLDX", "^INDIAVIX"] + [s["yf"] for s in CAP_INDEX_SPECS + SECTOR_SPECS if s.get("yf")]
@@ -613,6 +638,12 @@ def build_confirm_945_payload(allow_closed: bool = False) -> Optional[dict]:
     all_daily_syms = sorted(set(index_syms + proxy_syms + plan_syms))
     logger.info(f"Fetching 9:45 AM live snapshot for {len(all_daily_syms)} daily + {len(plan_syms)} 15m symbols...")
     daily_hist = _yf_batch(all_daily_syms, period="6mo", interval="1d", chunk_size=80)
+    for k, v in bench_chk.items():
+        if k not in daily_hist or daily_hist[k].empty:
+            daily_hist[k] = v
+    if not daily_hist:
+        logger.error("Zero daily market series downloaded at 9:45 AM; aborting with failure.")
+        return None, "fetch_failed"
     intra_hist = _yf_batch(plan_syms, period="5d", interval="15m", chunk_size=60)
 
     rotation = evaluate_money_rotation_945(sr_cache, daily_hist, group_members)
@@ -629,7 +660,7 @@ def build_confirm_945_payload(allow_closed: bool = False) -> Optional[dict]:
         "astro_quant": astro_quant,
         "rotation": rotation,
         "confirmations": trades_eval,
-    }
+    }, "ok"
 
 
 def build_confirm_945_telegram(payload: dict) -> str:
@@ -788,18 +819,26 @@ def main():
             )
             return
 
-    payload = build_confirm_945_payload(allow_closed=args.allow_closed)
+    payload, status = build_confirm_945_payload(allow_closed=args.allow_closed)
     if not payload:
-        return
+        if status == "market_closed":
+            return
+        sys.exit(1)
 
     msg = build_confirm_945_telegram(payload)
+    telegram_failed = False
     if not args.no_telegram:
         from nifty_momentum_bot import TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, send_telegram_alert
         if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
             ok = send_telegram_alert(msg)
+            if not ok:
+                time.sleep(3)
+                ok = send_telegram_alert(msg)
             logger.info(f"9:45 AM Telegram confirm dispatched: ok={ok}")
             if ok:
                 payload["telegram_dispatched_market_date"] = payload["market_date"]
+            else:
+                telegram_failed = True
         else:
             logger.info("Telegram credentials not set; printing 9:45 AM brief instead.")
             print(msg)
@@ -810,6 +849,10 @@ def main():
         save_confirm_945_cache(payload)
         _rebuild_dashboard_preserving_eod(payload)
         logger.info(f"Saved {CONFIRM_945_CACHE_PATH} and updated HTML dashboards cleanly.")
+
+    if telegram_failed:
+        logger.error("9:45 AM Telegram dispatch failed after retry.")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

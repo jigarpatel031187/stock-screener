@@ -68,3 +68,17 @@ jobs:
           git config --global user.email "actions@github.com"
           git add data/confirm_945.json docs/index.html dashboard.html
           git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update 9:45 AM trade confirmation and rotation snapshot [skip ci]" && git pull --rebase origin main && git push origin main)
+
+      - name: Notify Telegram on Workflow Failure
+        if: failure() && steps.window_guard.outputs.should_run == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            MSG="AntiGravity 9:45 AM Confirm workflow failed (${{ github.event_name }}). Check run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=${MSG}" \
+              --data-urlencode "disable_web_page_preview=true" || true
+          fi

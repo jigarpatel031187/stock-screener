@@ -69,7 +69,9 @@ for ($attempt = 1; $attempt -le 3; $attempt++) {
         if ($LASTEXITCODE -eq 0 -and $recentRaw.Trim().StartsWith("[")) {
             $runs = $recentRaw | ConvertFrom-Json
             $alreadyRan = $runs | Where-Object {
-                ([DateTime]::Parse($_.createdAt).ToUniversalTime() -ge $cutoffUtc) -and ($_.conclusion -ne "failure")
+                ([DateTime]::Parse($_.createdAt).ToUniversalTime() -ge $cutoffUtc) -and (
+                    $_.status -in @("queued", "in_progress") -or $_.conclusion -eq "success"
+                )
             } | Select-Object -First 1
             if ($alreadyRan) {
                 $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")

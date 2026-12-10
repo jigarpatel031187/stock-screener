@@ -13,6 +13,10 @@ import os
 import pandas as pd
 import yfinance as yf
 
+from yf_safe import init_yfinance_safe, safe_yf_download
+
+init_yfinance_safe()
+
 logger = logging.getLogger("SectorRotationEngine")
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -488,28 +492,16 @@ def _build_equal_weight_series(symbols, all_hist, norm_close_map=None):
 
 def _fetch_yf_batch(tickers):
     """Downloads 2Y daily history for a list of Yahoo Finance index/stock tickers."""
-    out = {}
-    unique = sorted(set(t for t in tickers if t))
-    if not unique:
-        return out
-    try:
-        data = yf.download(unique, period="2y", group_by="ticker", threads=True, progress=False)
-        for t in unique:
-            try:
-                if isinstance(data.columns, pd.MultiIndex):
-                    if t in data.columns.levels[0]:
-                        df_t = data[t].dropna(subset=["Close"])
-                        if len(df_t) >= 5:
-                            out[t] = df_t
-                elif not data.empty:
-                    df_t = data.dropna(subset=["Close"])
-                    if len(df_t) >= 5:
-                        out[t] = df_t
-            except Exception:
-                pass
-    except Exception as e:
-        logger.warning(f"Sector Rotation yf.download batch warning: {e}")
-    return out
+    return safe_yf_download(
+        tickers,
+        period="2y",
+        interval="1d",
+        threads=True,
+        chunk_size=80,
+        min_rows=5,
+        retries=3,
+        retry_sleep=2.0,
+    )
 
 
 def _fetch_nse_live_snapshots(nse_session):

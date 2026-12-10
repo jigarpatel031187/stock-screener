@@ -214,6 +214,9 @@ def fetch_stage2_fundamentals(
     if allow_network and to_fetch:
         try:
             import yfinance as yf
+            from yf_safe import init_yfinance_safe
+
+            init_yfinance_safe()
         except Exception:
             yf = None
 

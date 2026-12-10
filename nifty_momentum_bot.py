@@ -18,11 +18,16 @@ import os
 import sys
 import io
 import re
+import time
 import logging
 import datetime
 import requests
 import pandas as pd
 import yfinance as yf
+
+from yf_safe import init_yfinance_safe, safe_yf_download
+
+init_yfinance_safe()
 
 # Configure Logging
 logging.basicConfig(
@@ -201,26 +206,20 @@ def fetch_dynamic_universe():
 def download_universe_history(universe, chunk_size=100):
     """
     Downloads 2-year OHLCV for the entire 650+ stock universe
-    in parallel multi-threaded chunks.
+    using thread-safe SQLite cache guards and automatic retry fallback.
     """
     all_tickers = [item["symbol"] for item in universe]
-    all_hist = {}
     logger.info(f"Downloading 2Y history for {len(all_tickers)} stocks in chunks of {chunk_size}...")
-    for i in range(0, len(all_tickers), chunk_size):
-        chunk = all_tickers[i:i+chunk_size]
-        try:
-            d = yf.download(chunk, period="2y", group_by="ticker", threads=True, progress=False)
-            for sym in chunk:
-                if isinstance(d.columns, pd.MultiIndex):
-                    if sym in d.columns.levels[0]:
-                        df_t = d[sym].dropna(subset=["Close"])
-                        if len(df_t) >= 200:
-                            all_hist[sym] = df_t
-                else:
-                    if not d.empty and len(d) >= 200:
-                        all_hist[sym] = d.dropna(subset=["Close"])
-        except Exception as e:
-            logger.warning(f"Error downloading chunk {i}-{i+chunk_size}: {e}")
+    all_hist = safe_yf_download(
+        all_tickers,
+        period="2y",
+        interval="1d",
+        threads=True,
+        chunk_size=chunk_size,
+        min_rows=200,
+        retries=3,
+        retry_sleep=2.0,
+    )
     logger.info(f"Successfully loaded price history for {len(all_hist)} stocks.")
     return all_hist
 
@@ -1407,6 +1406,9 @@ def main():
         )
     elif TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
         report_ok = send_telegram_alert(report)
+        if not report_ok:
+            time.sleep(3)
+            report_ok = send_telegram_alert(report)
         if report_ok:
             logger.info("Telegram alert dispatched successfully.")
         else:
@@ -1417,6 +1419,9 @@ def main():
             try:
                 plan_msg = build_daily_trade_plan_telegram(trade_plan_payload)
                 plan_ok = send_telegram_alert(plan_msg)
+                if not plan_ok:
+                    time.sleep(3)
+                    plan_ok = send_telegram_alert(plan_msg)
                 if plan_ok:
                     logger.info("Telegram daily Trade Plan brief dispatched successfully.")
                 else:
