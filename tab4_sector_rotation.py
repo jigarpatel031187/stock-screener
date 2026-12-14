@@ -2363,7 +2363,9 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
             const verdict = getVerdict(s);
             const roeTxt = (cr.roe !== undefined && cr.roe !== '--') ? `${cr.roe}%` : (s.roePct != null ? `${s.roePct}%` : '--');
             const peTxt = (cr.pe !== undefined && cr.pe !== '--') ? `${cr.pe}x` : ((cr.isBfsi && cr.pb !== undefined && cr.pb !== '--') ? `P/B ${cr.pb}x` : '--');
+            const pegSub = (cr.peg !== undefined && cr.peg !== '--') ? `<div class="sr-muted" style="font-size:9px;">PEG ${cr.peg}x</div>` : '';
             const deTxt = cr.isBfsi ? 'N/A (BFSI)' : ((cr.de !== undefined && cr.de !== '--') ? `${cr.de}` : '--');
+            const delivSub = (s.deliv && s.deliv.pct != null) ? `<div class="sr-muted" style="font-size:9px;">Deliv ${s.deliv.pct}%${(s.inst && s.inst.mfPct != null) ? ` · MF ${s.inst.mfPct}%` : ''}</div>` : '';
             const baseTxt = baseVal !== null ? `₹${Math.round(baseVal).toLocaleString('en-IN')}` : '<span class="sr-muted">Unverified</span>';
             const upTxt = up !== null ? `${up > 0 ? '+' : ''}${up.toFixed(1)}%` : '<span class="sr-muted">--</span>';
             return `
@@ -2374,7 +2376,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 </td>
                 <td><span class="sr-pill pill-neutral">${getModel(s)}</span></td>
                 <td class="sr-num sr-bold">₹${Number(s.price || 0).toFixed(2)}</td>
-                <td class="sr-num sr-bold sr-info">${peTxt}</td>
+                <td class="sr-num sr-bold sr-info">${peTxt}${pegSub}</td>
                 <td class="sr-num sr-muted">${deTxt}</td>
                 <td class="sr-num sr-bold">${smScore}</td>
                 <td class="sr-num sr-neg">₹${cr.structSl || Math.round((s.dma150 || s.price * 0.9))}</td>
@@ -2382,7 +2384,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 <td class="sr-num sr-pos sr-bold">${baseTxt}</td>
                 <td class="sr-num sr-bold ${up === null ? 'sr-muted' : (up >= 0 ? 'sr-pos' : 'sr-neg')}">${upTxt}</td>
                 <td><span class="sr-pill ${verdictPill(verdict)}">${verdict}</span></td>
-                <td><span class="sr-pill ${s.qualifiesCore ? 'pill-emerald' : 'pill-neutral'}" style="font-size:9.5px;">${s.qualifiesCore ? 'ROE ≥12% PASS' : (verdict === 'UNVERIFIED' ? 'UNVERIFIED' : 'WATCH')}</span></td>
+                <td><span class="sr-pill ${s.qualifiesCore ? 'pill-emerald' : 'pill-neutral'}" style="font-size:9.5px;">${s.qualifiesCore ? 'ROE ≥12% PASS' : (verdict === 'UNVERIFIED' ? 'UNVERIFIED' : 'WATCH')}</span>${delivSub}</td>
                 <td><span class="sr-gann-pill">90°: ₹${Math.round(gann.r90)} | 180°: ₹${Math.round(gann.r180)}</span></td>
               </tr>
             `;
@@ -2537,11 +2539,14 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
             if (b) b.textContent = btnMap[k];
           });
 
+          const fRollReg = TRADE_PLAN_DB.fii_dii_rolling || LIVE_TAPE.fii_dii_rolling || null;
+          const fRollSub = (fRollReg && fRollReg.net5dCr != null) ? ` • ${fRollReg.n5d}D Inst ${ui.fmtCr(fRollReg.net5dCr)}` : '';
+
           strip.innerHTML = `
             <div class="sr-kpi-card">
               <span class="sr-kpi-lbl">Market Regime</span>
               <span class="sr-kpi-val ${reg.regime === 'RISK_ON_EXPANSION' ? 'sr-pos' : (reg.regime === 'DEFENSIVE_PRESERVATION' ? 'sr-neg' : 'sr-warn')}">${reg.label || 'SELECTIVE ROTATION'}</span>
-              <span class="sr-kpi-sub">${reg.breadth_pct ?? '--'}% Adv • VIX ${reg.vix ?? '--'} • ${chgCnt} Daily Shifts</span>
+              <span class="sr-kpi-sub">${reg.breadth_pct ?? '--'}% Adv • VIX ${reg.vix ?? '--'} • ${chgCnt} Shifts${fRollSub}</span>
             </div>
             <div class="sr-kpi-card">
               <span class="sr-kpi-lbl">Horizon &amp; Overlap Funnel</span>
@@ -3310,13 +3315,14 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
             ? `<span class="sr-pos sr-bold">₹${Math.round(crLive.baseTarget)}</span> (<span class="${(crLive.upsidePct || 0) >= 0 ? 'sr-pos' : 'sr-neg'}">${(crLive.upsidePct || 0) > 0 ? '+' : ''}${crLive.upsidePct ?? 0}%</span>) | Bull <strong>₹${crLive.bullTarget != null ? Math.round(crLive.bullTarget) : '--'}</strong>`
             : `<span class="sr-warn">Unverified (Pending Yahoo Fundamentals Check)</span>`;
 
-          // Card 4 Execution Gatekeeper: 1) Live 9:45 Confirm, 2) Deterministic EOD Rules
+          // Card 4 Execution Gatekeeper: 1) Live 9:45 Confirm (incl openAlerts), 2) Deterministic EOD Rules
           const confAll = (CONFIRM_945_DB && CONFIRM_945_DB.confirmations) || {};
           let live945 = null;
           for (const bucketList of [confAll.confirmedBuys, confAll.skipChases, confAll.belowGtt, confAll.waitPivots, confAll.coilSurges]) {
             const hit = (bucketList || []).find(x => x.ticker === c.ticker);
             if (hit) { live945 = hit; break; }
           }
+          const openAlert945 = (confAll.openAlerts || []).find(x => x.symbol === c.ticker);
           const atrExt = (tkt && tkt.atrExt !== undefined) ? tkt.atrExt : +((c.price - dma20) / Math.max(0.5, atr)).toFixed(2);
           let gateLabel = 'WAIT PIVOT';
           let gatePill = 'pill-amber';
@@ -3325,6 +3331,10 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
             gateLabel = `9:45 ${live945.verdict.replace(/_/g, ' ')}`;
             gatePill = live945.verdict === 'CONFIRMED_BUY' ? 'pill-emerald' : (live945.verdict === 'WAIT_PIVOT' ? 'pill-amber' : 'pill-crimson');
             gateNote = `${live945.reason || ''} (Gap ${live945.gapPct > 0 ? '+' : ''}${live945.gapPct ?? 0}%${live945.volPace ? ` · Vol ${live945.volPace}x` : ''})`;
+          } else if (openAlert945 && openAlert945.alertCode) {
+            gateLabel = `9:45 ${openAlert945.alertCode.replace(/_/g, ' ')}`;
+            gatePill = openAlert945.alertCode === 'GTT_RISK_ALERT' ? 'pill-crimson' : (openAlert945.alertCode === 'SPRING_TRIGGERED' || openAlert945.alertCode === 'T1_BOOK_40' ? 'pill-emerald' : 'pill-cyan');
+            gateNote = `${openAlert945.note || ''} (1D ${openAlert945.dayChgPct > 0 ? '+' : ''}${openAlert945.dayChgPct ?? 0}%${openAlert945.volPace ? ` · Vol ${openAlert945.volPace}x` : ''})`;
           } else if (c.price <= sl) {
             gateLabel = 'BELOW GTT';
             gatePill = 'pill-crimson';

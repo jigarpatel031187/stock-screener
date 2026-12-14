@@ -147,6 +147,18 @@ def _evaluate_fundamental_quality(
                     peg_val = round(calc_peg, 2)
     except (ValueError, TypeError):
         pass
+    if peg_val is None and pe_val is not None:
+        try:
+            tr_eps = info.get("trailingEps")
+            fw_eps = info.get("forwardEps")
+            if tr_eps and fw_eps and float(tr_eps) > 0 and float(fw_eps) > float(tr_eps) * 1.03:
+                imp_g = ((float(fw_eps) - float(tr_eps)) / float(tr_eps)) * 100.0
+                if imp_g > 3.0:
+                    calc_peg = pe_val / imp_g
+                    if 0.0 < calc_peg < 12.0:
+                        peg_val = round(calc_peg, 2)
+        except (ValueError, TypeError):
+            pass
 
     de_raw = info.get("debtToEquity")
     de_ratio = round(float(de_raw) / 100.0, 2) if de_raw is not None else None
@@ -210,7 +222,7 @@ def fetch_stage2_fundamentals(
     candidates: List[dict],
     cache_path: str = FUNDAMENTALS_CACHE_PATH,
     ttl_days: int = FUND_TTL_DAYS,
-    max_live_fetches: int = 140,
+    max_live_fetches: int = 180,
     allow_network: bool = True,
 ) -> Dict[str, dict]:
     """
@@ -1141,13 +1153,20 @@ def build_trade_plan_payload(
         if t.get("status") in ("ACTIVE", "T1_HIT", "RUNNER_ACTIVE", "PENDING_TRIGGER")
     }
 
-    # Prioritize Open Positions, Track A/B, and Stage-2 candidates first, then broader universe up to 140/run
+    # Prioritize Open Positions, Track A/B, Displayed Sector Constituents, and Stage-2 candidates first
+    displayed_const_syms = {
+        str(c.get("ticker", "")).strip()
+        for clist in ((sr.get("sector_constituents") or {}).values())
+        for c in (clist or [])
+        if c.get("ticker")
+    }
     fund_candidates = sorted(
         [st for st in merged_map.values() if st.get("preExplodeTier") != "EXTENDED"],
         key=lambda x: (
             1 if x.get("ticker") in open_syms_hint else 0,
             1 if x.get("signalTag") else 0,
             1 if (x.get("stage2Pass") and x.get("preExplodeTier") in ("PHASE_3", "PHASE_2", "PHASE_1")) else 0,
+            1 if x.get("ticker") in displayed_const_syms else 0,
             1 if x.get("stage2Pass") else 0,
             x.get("preExplodeScore", 0) + (x.get("sectorScore", 0) * 0.4),
         ),
@@ -1155,7 +1174,7 @@ def build_trade_plan_payload(
     )
     fund_cache = fetch_stage2_fundamentals(
         fund_candidates,
-        max_live_fetches=140,
+        max_live_fetches=180,
         allow_network=fetch_live_fundamentals,
     )
     peer_medians = _compute_sector_peer_medians(fund_cache, merged_map)
@@ -1175,12 +1194,12 @@ def build_trade_plan_payload(
         nse_session=nse_session,
         allow_network=fetch_live_fundamentals,
     )
-    priority_shp_syms = [x["ticker"] for x in fund_candidates[:120]]
+    priority_shp_syms = [x["ticker"] for x in fund_candidates[:200]]
     shp_map = fetch_quarterly_institutional_shp(
         priority_shp_syms,
         nse_session=nse_session,
         allow_network=fetch_live_fundamentals,
-        max_live_fetches=30,
+        max_live_fetches=60,
     )
 
     from astro_engine import build_astro_quant_snapshot

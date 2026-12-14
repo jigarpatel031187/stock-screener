@@ -130,6 +130,7 @@ SECTOR_SPECS = [
         "yf": "^CNXPSUBANK",
         "nse_name": "NIFTY PSU BANK",
         "industries": ["Financial Services"],
+        "tickers_proxy": ["SBIN.NS", "BANKBARODA.NS", "PNB.NS", "CANBK.NS", "UNIONBANK.NS", "INDIANB.NS", "BANKINDIA.NS", "MAHABANK.NS", "CENTRALBK.NS", "IOB.NS", "UCOBANK.NS", "PSB.NS"],
         "ruler": "Jupiter / Mars",
         "natalNote": "Public sector bank re-rating & asset quality cycle",
     },
