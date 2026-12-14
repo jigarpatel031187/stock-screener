@@ -278,6 +278,8 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
     #view-sector .sr-ticker-btn:hover { color: #00d4ff; text-decoration: underline; }
 
     #view-sector .sr-meth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    #view-sector .sr-insp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 720px) { #view-sector .sr-insp-grid { grid-template-columns: 1fr; } }
     #view-sector .sr-meth-card {
       background: #070a0f; border: 1px solid #1d2738; border-radius: 5px;
       padding: 10px 12px; font-size: 11.5px; line-height: 1.52;
@@ -318,7 +320,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
     }
     #view-sector .sr-modal-box {
       background: #0d121a; border: 1px solid #00d4ff; border-radius: 8px;
-      width: 920px; max-width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+      width: 960px; max-width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88);
     }
     #view-sector .sr-modal-body { padding: 14px; overflow-y: auto; }
@@ -593,9 +595,8 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 <option value="ALL">All Fair Value Verdicts</option>
                 <option value="UNDERVALUED">UNDERVALUED</option>
                 <option value="FAIRLY VALUED">FAIRLY VALUED</option>
-                <option value="GROWTH PREMIUM / GARP">GROWTH PREMIUM / GARP</option>
-                <option value="RICH / STAGGERED BUY">RICH / STAGGERED BUY</option>
-                <option value="WATCHLIST COIL">WATCHLIST COIL</option>
+                <option value="OVERVALUED">OVERVALUED</option>
+                <option value="UNVERIFIED">UNVERIFIED</option>
               </select>
               <select id="sr-f4-sort" class="sr-select" onchange="SR.screenerEngine.render()">
                 <option value="mos">Sort: Fair Value Upside % (High-Low)</option>
@@ -1013,6 +1014,8 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
       function verdictPill(v) {
         if (v === 'UNDERVALUED') return 'pill-emerald';
         if (v === 'FAIRLY VALUED') return 'pill-cyan';
+        if (v === 'OVERVALUED') return 'pill-crimson';
+        if (v === 'UNVERIFIED') return 'pill-neutral';
         if (v === 'GROWTH PREMIUM / GARP') return 'pill-violet';
         return 'pill-amber';
       }
@@ -1191,15 +1194,18 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
 
           const fiiEl = document.getElementById('sr-hdr-fii');
           const diiEl = document.getElementById('sr-hdr-dii');
+          const fRoll = LIVE_TAPE.fii_dii_rolling || TRADE_PLAN_DB.fii_dii_rolling || null;
           if (LIVE_TAPE.fii_day_cr !== null && LIVE_TAPE.fii_day_cr !== undefined) {
-            fiiEl.textContent = ui.fmtCr(LIVE_TAPE.fii_day_cr);
+            const rollF = (fRoll && fRoll.n5d >= 2 && fRoll.fii5dCr != null) ? ` (${fRoll.n5d}D ${ui.fmtCr(fRoll.fii5dCr)})` : '';
+            fiiEl.textContent = ui.fmtCr(LIVE_TAPE.fii_day_cr) + rollF;
             fiiEl.className = `sr-bold ${LIVE_TAPE.fii_day_cr >= 0 ? 'sr-pos' : 'sr-neg'}`;
-            document.getElementById('sr-csv-fii').value = fiiEl.textContent;
+            document.getElementById('sr-csv-fii').value = ui.fmtCr(LIVE_TAPE.fii_day_cr);
           }
           if (LIVE_TAPE.dii_day_cr !== null && LIVE_TAPE.dii_day_cr !== undefined) {
-            diiEl.textContent = ui.fmtCr(LIVE_TAPE.dii_day_cr);
+            const rollD = (fRoll && fRoll.n5d >= 2 && fRoll.dii5dCr != null) ? ` (${fRoll.n5d}D ${ui.fmtCr(fRoll.dii5dCr)})` : '';
+            diiEl.textContent = ui.fmtCr(LIVE_TAPE.dii_day_cr) + rollD;
             diiEl.className = `sr-bold ${LIVE_TAPE.dii_day_cr >= 0 ? 'sr-pos' : 'sr-neg'}`;
-            document.getElementById('sr-csv-dii').value = diiEl.textContent;
+            document.getElementById('sr-csv-dii').value = ui.fmtCr(LIVE_TAPE.dii_day_cr);
           }
         },
 
@@ -1371,10 +1377,13 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
           }
 
           const corePool = (TRADE_PLAN_DB.confirm_core || TRADE_PLAN_DB.core_queue || []);
-          const avgUp = corePool.length
-            ? corePool.reduce((a, t) => a + Number((t.core && t.core.upsidePct) || 0), 0) / corePool.length
-            : 0;
-          document.getElementById('sr-f1-fv-kpi').textContent = `${avgUp >= 0 ? '+' : ''}${avgUp.toFixed(1)}% Avg (${corePool.length} Core)`;
+          const verifiedCore = corePool.filter(t => t.core && t.core.upsidePct !== null && t.core.upsidePct !== undefined);
+          const avgUp = verifiedCore.length
+            ? verifiedCore.reduce((a, t) => a + Number(t.core.upsidePct), 0) / verifiedCore.length
+            : null;
+          document.getElementById('sr-f1-fv-kpi').textContent = avgUp !== null
+            ? `${avgUp >= 0 ? '+' : ''}${avgUp.toFixed(1)}% Avg (${corePool.length} Core)`
+            : `Unverified (${corePool.length} Core)`;
           const fvSubEl = document.getElementById('sr-f1-fv-sub');
           if (fvSubEl) fvSubEl.textContent = corePool.length ? `Live Yahoo Q-Check ROE ≥12% (${corePool.slice(0, 3).map(x => x.ticker).join(', ')}...)` : 'Stage-2 + Yahoo Q-Check';
 
@@ -1430,7 +1439,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 <td class="sr-mono sr-vio">${sw.entryBand || sw.entryRef || '--'}</td>
                 <td class="sr-num sr-neg">₹${sw.hardGttSl ?? '--'}</td>
                 <td class="sr-num sr-pos">₹${sw.t1_2r ?? '--'}</td>
-                <td class="sr-num sr-info sr-bold">₹${cr.baseTarget ? Math.round(cr.baseTarget) : '--'}</td>
+                <td class="sr-num sr-info sr-bold">${cr.baseTarget != null ? `₹${Math.round(cr.baseTarget)}` : '<span class="sr-muted">Unverified</span>'}</td>
                 <td><span class="sr-pill ${seg.pill}">${seg.person.split(' ')[0]}</span></td>
               </tr>
             `;
@@ -2323,10 +2332,10 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
 
           const basePool = getLiveScreenPool();
           let list = [...basePool];
-          const getVerdict = (s) => (s.core && s.core.verdict) || (s.qualifiesCore ? 'UNDERVALUED' : 'WATCHLIST COIL');
-          const getModel = (s) => (s.core && s.core.valModel) || s.fundReason || 'Stage-2 + Sector Alpha';
-          const getBase = (s) => Number((s.core && s.core.baseTarget) || (s.price * 1.2));
-          const getUp = (s) => Number((s.core && s.core.upsidePct) ?? (((getBase(s) - s.price) / Math.max(1, s.price)) * 100));
+          const getVerdict = (s) => (s.core && s.core.verdict) || 'UNVERIFIED';
+          const getModel = (s) => (s.core && s.core.valModel) || s.fundReason || 'Pending Yahoo Q-Check';
+          const getBase = (s) => (s.core && s.core.baseTarget != null) ? Number(s.core.baseTarget) : null;
+          const getUp = (s) => (s.core && s.core.upsidePct != null) ? Number(s.core.upsidePct) : null;
           const getRoe = (s) => { const r = (s.core && s.core.roe !== '--') ? parseFloat(s.core.roe) : (s.roePct ?? -999); return isNaN(r) ? -999 : r; };
           const getPe = (s) => { const p = (s.core && s.core.pe !== '--') ? parseFloat(s.core.pe) : (s.peRatio ?? 999); return isNaN(p) ? 999 : p; };
 
@@ -2335,7 +2344,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
           if (q) list = list.filter(s => s.ticker.includes(q) || (s.sector || '').toUpperCase().includes(q) || getModel(s).toUpperCase().includes(q));
 
           list.sort((a, b) => {
-            if (sort === 'mos') return getUp(b) - getUp(a);
+            if (sort === 'mos') return (getUp(b) ?? -999) - (getUp(a) ?? -999);
             if (sort === 'sm') return (b.stockScore || b.preExplodeScore || 0) - (a.stockScore || a.preExplodeScore || 0);
             if (sort === 'roe') return getRoe(b) - getRoe(a);
             if (sort === 'pe') return getPe(a) - getPe(b);
@@ -2345,6 +2354,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
           document.getElementById('sr-f4-count').textContent = `${list.length} of ${basePool.length} Live Stocks`;
           document.getElementById('sr-f4-tbody').innerHTML = list.length ? list.map(s => {
             const cr = s.core || {};
+            const baseVal = getBase(s);
             const up = getUp(s);
             const gann = gannSq9Ref(s.price || 1);
             const safeTk = ui.escAttr(s.ticker);
@@ -2352,8 +2362,10 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
             const smTier = s.stockTier || s.preExplodeTier || 'NEUTRAL';
             const verdict = getVerdict(s);
             const roeTxt = (cr.roe !== undefined && cr.roe !== '--') ? `${cr.roe}%` : (s.roePct != null ? `${s.roePct}%` : '--');
-            const peTxt = (cr.pe !== undefined && cr.pe !== '--') ? `${cr.pe}x` : '--';
-            const deTxt = (cr.de !== undefined && cr.de !== '--') ? `${cr.de}` : '--';
+            const peTxt = (cr.pe !== undefined && cr.pe !== '--') ? `${cr.pe}x` : ((cr.isBfsi && cr.pb !== undefined && cr.pb !== '--') ? `P/B ${cr.pb}x` : '--');
+            const deTxt = cr.isBfsi ? 'N/A (BFSI)' : ((cr.de !== undefined && cr.de !== '--') ? `${cr.de}` : '--');
+            const baseTxt = baseVal !== null ? `₹${Math.round(baseVal).toLocaleString('en-IN')}` : '<span class="sr-muted">Unverified</span>';
+            const upTxt = up !== null ? `${up > 0 ? '+' : ''}${up.toFixed(1)}%` : '<span class="sr-muted">--</span>';
             return `
               <tr class="sr-row-click" onclick="SR.inspectorModal.open('${safeTk}')">
                 <td>
@@ -2367,10 +2379,10 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 <td class="sr-num sr-bold">${smScore}</td>
                 <td class="sr-num sr-neg">₹${cr.structSl || Math.round((s.dma150 || s.price * 0.9))}</td>
                 <td class="sr-num sr-mono">${roeTxt}</td>
-                <td class="sr-num sr-pos sr-bold">₹${Math.round(getBase(s)).toLocaleString('en-IN')}</td>
-                <td class="sr-num sr-bold ${up >= 0 ? 'sr-pos' : 'sr-neg'}">${up > 0 ? '+' : ''}${up.toFixed(1)}%</td>
+                <td class="sr-num sr-pos sr-bold">${baseTxt}</td>
+                <td class="sr-num sr-bold ${up === null ? 'sr-muted' : (up >= 0 ? 'sr-pos' : 'sr-neg')}">${upTxt}</td>
                 <td><span class="sr-pill ${verdictPill(verdict)}">${verdict}</span></td>
-                <td><span class="sr-pill ${s.qualifiesCore ? 'pill-emerald' : 'pill-neutral'}" style="font-size:9.5px;">${s.qualifiesCore ? 'ROE ≥12% PASS' : 'WATCH'}</span></td>
+                <td><span class="sr-pill ${s.qualifiesCore ? 'pill-emerald' : 'pill-neutral'}" style="font-size:9.5px;">${s.qualifiesCore ? 'ROE ≥12% PASS' : (verdict === 'UNVERIFIED' ? 'UNVERIFIED' : 'WATCH')}</span></td>
                 <td><span class="sr-gann-pill">90°: ₹${Math.round(gann.r90)} | 180°: ₹${Math.round(gann.r180)}</span></td>
               </tr>
             `;
@@ -2851,7 +2863,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 <td><span class="sr-pill pill-blue">${t.coreAction || 'PILOT_ACCUM'}</span></td>
                 <td class="sr-mono sr-vio">₹${cr.accumBand || '--'}</td>
                 <td class="sr-num sr-neg">₹${cr.structSl || '--'}</td>
-                <td class="sr-num sr-pos sr-bold">₹${Math.round(cr.baseTarget || 0)} (+${cr.upsidePct || 0}%)<div class="sr-muted" style="font-size:9.5px;">Bull ₹${Math.round(cr.bullTarget || 0)}</div></td>
+                <td class="sr-num sr-pos sr-bold">${cr.baseTarget != null ? `₹${Math.round(cr.baseTarget)} (${(cr.upsidePct || 0) >= 0 ? '+' : ''}${cr.upsidePct || 0}%)` : '<span class="sr-muted">Unverified</span>'}<div class="sr-muted" style="font-size:9.5px;">${cr.bullTarget != null ? `Bull ₹${Math.round(cr.bullTarget)}` : (cr.verdict || '')}</div></td>
                 <td class="sr-mono sr-info">${sz.shares} sh (${sz.sh1} / ${sz.sh2} / ${sz.sh3})</td>
                 <td class="sr-num">${ui.fmtInr(sz.allocInr)}</td>
                 <td><button class="sr-btn" style="padding:2px 7px; font-size:10px;" onclick="event.stopPropagation(); SR.inspectorModal.open('${safeTk}')">Ticket &rarr;</button></td>
@@ -2881,7 +2893,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 <td class="sr-num"><span class="sr-neg sr-bold">₹${sw.hardGttSl}</span> / <span class="sr-warn">₹${sw.softEodSl}</span><div class="sr-muted" style="font-size:9.5px;">-${sw.riskPct}% wide</div></td>
                 <td class="sr-num sr-bold sr-info">${sz.shares} sh<div class="sr-muted" style="font-size:9.5px;">${sz.t1Sh}/${sz.t2Sh}/${sz.t3Sh} (${ui.fmtInr(sz.allocInr)})</div></td>
                 <td class="sr-mono" style="font-size:10.5px;">ROE <strong class="sr-pos">${cr.roe ?? '--'}%</strong> | P/E ${cr.pe ?? '--'}<div class="sr-muted" style="font-size:9.5px;">${t.qualifiesCore ? 'Yahoo Q-Verified' : 'Stage-2 Core'}</div></td>
-                <td class="sr-num"><span class="sr-neg">₹${cr.structSl}</span> / <span class="sr-pos sr-bold">₹${Math.round(cr.baseTarget || 0)}</span></td>
+                <td class="sr-num"><span class="sr-neg">₹${cr.structSl}</span> / ${cr.baseTarget != null ? `<span class="sr-pos sr-bold">₹${Math.round(cr.baseTarget)}</span>` : '<span class="sr-muted">Unverified</span>'}</td>
                 <td><span class="sr-pill pill-blue">${t.coreAction || 'CONFIRM_ADD'}</span></td>
                 <td><button class="sr-btn" style="padding:2px 7px; font-size:10px;" onclick="event.stopPropagation(); SR.inspectorModal.open('${safeTk}')">Ticket &rarr;</button></td>
               </tr>`;
@@ -2910,7 +2922,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 <td class="sr-mono" style="font-size:10.5px;">BBW ${t.bbwPct ?? '--'}% | Dry ${t.volDryRatio ?? '--'}x | UpDn ${t.upDownVol ?? '--'}x</td>
                 <td class="sr-num"><span class="sr-neg">₹${sw.hardGttSl}</span> / <span class="sr-warn">₹${sw.softEodSl}</span></td>
                 <td class="sr-num sr-pos">₹${sw.t1_2r} / ₹${sw.t2_35r}</td>
-                <td class="sr-num"><span class="sr-neg">₹${cr.structSl}</span> / <span class="sr-info">₹${Math.round(cr.baseTarget || 0)}</span></td>
+                <td class="sr-num"><span class="sr-neg">₹${cr.structSl}</span> / ${cr.baseTarget != null ? `<span class="sr-info">₹${Math.round(cr.baseTarget)}</span>` : '<span class="sr-muted">Unverified</span>'}</td>
                 <td><span class="sr-muted" style="font-size:10px;">${resolveAccount(t.sector, t.account)}</span> <button class="sr-btn" style="padding:2px 7px; font-size:10px;" onclick="event.stopPropagation(); SR.inspectorModal.open('${safeTk}')">Math &rarr;</button></td>
               </tr>`;
             }).join('') : '<tr><td colspan="8" class="sr-muted">No Watchlist stocks loaded.</td></tr>';
@@ -3134,9 +3146,9 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
             txt = `⚖ *LIVE STAGE-2 FUNDAMENTAL & FAIR VALUE PICKS | ${dt}*\\n\\n`;
             picks.forEach(s => {
               const cr = s.core || {};
-              const baseT = Math.round(cr.baseTarget || (s.price * 1.24));
-              const up = Number(cr.upsidePct ?? (((baseT - s.price) / Math.max(1, s.price)) * 100)).toFixed(1);
-              txt += `\\`${s.ticker}\\` (${cr.valModel || 'Yahoo Q-Check'})\\nCMP: ₹${s.price} → Base FV: ₹${baseT} (${up > 0 ? '+' : ''}${up}% Upside) | ROE ${cr.roe ?? '--'}% | P/E ${cr.pe ?? '--'}\\n\\n`;
+              const baseTxt = cr.baseTarget != null ? `₹${Math.round(cr.baseTarget)}` : 'Unverified';
+              const upTxt = cr.upsidePct != null ? ` (${cr.upsidePct > 0 ? '+' : ''}${Number(cr.upsidePct).toFixed(1)}%)` : '';
+              txt += `\\`${s.ticker}\\` (${cr.valModel || 'Yahoo Q-Check'})\\nCMP: ₹${s.price} → Base FV: ${baseTxt}${upTxt} | ROE ${cr.roe ?? '--'}% | P/E ${cr.pe ?? '--'}\\n\\n`;
             });
           } else {
             const reg = TRADE_PLAN_DB.regime || {};
@@ -3156,7 +3168,8 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
               });
               txt += `\\n*🏛 Confirm 8-12M (${crQ.length}):*\\n`;
               crQ.slice(0, 5).forEach(t => {
-                txt += `• \\`${t.ticker}\\` (ROE ${t.core.roe ?? '--'}%): Band ₹${t.core.accumBand} | 150D SL ₹${t.core.structSl} | Base ₹${Math.round(t.core.baseTarget)}\\n`;
+                const bt = t.core.baseTarget != null ? `₹${Math.round(t.core.baseTarget)}` : 'Unverified';
+                txt += `• \\`${t.ticker}\\` (ROE ${t.core.roe ?? '--'}%): Band ₹${t.core.accumBand} | 150D SL ₹${t.core.structSl} | Base ${bt}\\n`;
               });
             } else {
               const liveFallback = getLiveScreenPool().slice(0, 6);
@@ -3166,7 +3179,8 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 const acctTag = pub ? ' [Seg-3 Verified]' : ` [${seg.person}]`;
                 const sw = s.swing || {};
                 const cr = s.core || {};
-                txt += `\\`${s.ticker}\\`${acctTag} | CMP: ₹${s.price} | Entry: ₹${sw.entryRef ?? s.price} | SL: ₹${sw.hardGttSl ?? '--'} | T1: ₹${sw.t1_2r ?? '--'} | 12M Base: ₹${Math.round(cr.baseTarget || s.price)}\\n`;
+                const bt = cr.baseTarget != null ? `₹${Math.round(cr.baseTarget)}` : 'Unverified';
+                txt += `\\`${s.ticker}\\`${acctTag} | CMP: ₹${s.price} | Entry: ₹${sw.entryRef ?? s.price} | SL: ₹${sw.hardGttSl ?? '--'} | T1: ₹${sw.t1_2r ?? '--'} | 12M Base: ${bt}\\n`;
               });
             }
           }
@@ -3256,37 +3270,147 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
           const quad = deriveQuadrant(c.angle || 45);
           const sz = tkt ? execEngine.sizeLiveSwing(tkt) : { shares: Math.floor((execEngine.capital * (execEngine.riskPct / 100)) / risk), t1Sh: 0, t2Sh: 0, t3Sh: 0, allocInr: 0 };
           if (!tkt) { sz.t1Sh = Math.round(sz.shares * 0.40); sz.t2Sh = Math.round(sz.shares * 0.45); sz.t3Sh = Math.max(0, sz.shares - sz.t1Sh - sz.t2Sh); sz.allocInr = Math.round(sz.shares * c.price); }
-          const acct = resolveAccount(c.sector, tkt && tkt.account);
+
+          const softRiskPct = c.price > 0 ? +(((c.price - softCloseSl) / c.price) * 100).toFixed(1) : 0;
+          const hardRiskPct = c.price > 0 ? +(((c.price - sl) / c.price) * 100).toFixed(1) : 0;
+          const softRiskInr = Math.round(Math.max(0, c.price - softCloseSl) * (sz.shares || 0));
+          const hardRiskInr = Math.round(Math.max(0, c.price - sl) * (sz.shares || 0));
+
+          const secNode = UNIVERSE_DB.find(n => n.group === c.sector || n.short === c.sector);
+          const secTier = (tkt && tkt.sectorTier) || (secNode && secNode.preExplodeTier) || c.sectorTier || 'NEUTRAL';
+          const secScore = (tkt && tkt.sectorScore) || (secNode && secNode.preExplodeScore) || c.sectorScore || 0;
           const peTier = c.preExplodeTier || 'NEUTRAL';
           const peCol = peTier === 'PHASE_3' ? '#e879f9' : (peTier === 'PHASE_2' ? '#a855f7' : (peTier === 'PHASE_1' ? '#38bdf8' : (peTier === 'EXTENDED' ? '#ffb300' : '#8c99ad')));
 
-          document.getElementById('sr-insp-hdr-title').textContent = `${c.ticker} — ${c.name} (${c.sector}) | 3-CARD TRADE PLAN & AUDIT`;
+          // Institutional Delivery + Quarterly FII/DII/MF Ownership (never fabricated when missing)
+          const deliv = (tkt && tkt.deliv) || { status: 'Unverified' };
+          const inst = (tkt && tkt.inst) || { status: 'Unverified' };
+          const fmtQoq = (v) => v === null || v === undefined ? '--' : `${v > 0 ? '+' : ''}${v}%`;
+          const delivHtml = deliv.pct !== null && deliv.pct !== undefined
+            ? `<strong>${deliv.pct}%</strong> (₹${deliv.cr ?? '--'} Cr) | 5D ${deliv.avg5dPct ?? '--'}% vs 20D ${deliv.avg20dPct ?? '--'}%${deliv.surgePct !== null && deliv.surgePct !== undefined ? ` (<span class="${deliv.surgePct >= 0 ? 'sr-pos' : 'sr-neg'}">${deliv.surgePct > 0 ? '+' : ''}${deliv.surgePct}%</span>)` : ''} <span class="sr-muted">[${ui.escAttr(deliv.status || 'Partial')} · ${ui.escAttr(deliv.asOf || '')}]</span>`
+            : `<span class="sr-muted">Unverified (Exchange delivery CSV not cached)</span>`;
+          const dealsHtml = (deliv.bulkDeals && deliv.bulkDeals.length)
+            ? `<div style="margin-top:3px;">${deliv.bulkDeals.slice(0, 2).map(d => `<span class="sr-pill ${d.side === 'BUY' ? 'pill-emerald' : 'pill-crimson'}" style="font-size:9px;">${ui.escAttr(d.type)} ${ui.escAttr(d.side)}: ${ui.escAttr(d.client)}</span>`).join(' ')}</div>`
+            : '';
+          const instHtml = inst.status === 'Verified'
+            ? `FII <strong>${inst.fiiPct ?? '--'}%</strong> (<span class="${(inst.fiiQoq || 0) >= 0 ? 'sr-pos' : 'sr-neg'}">${fmtQoq(inst.fiiQoq)}</span>) | DII <strong>${inst.diiPct ?? '--'}%</strong> (<span class="${(inst.diiQoq || 0) >= 0 ? 'sr-pos' : 'sr-neg'}">${fmtQoq(inst.diiQoq)}</span>) | MF <strong>${inst.mfPct ?? '--'}%</strong> (<span class="${(inst.mfQoq || 0) >= 0 ? 'sr-pos' : 'sr-neg'}">${fmtQoq(inst.mfQoq)}</span>) <span class="sr-muted">(${ui.escAttr(inst.quarterDate || '')})</span>`
+            : `<span class="sr-muted">Unverified (Quarterly NSE XBRL not yet cached)</span>`;
+
+          // Card 3 Valuation Fields (explicit Unverified when missing Yahoo Check)
+          const coreVerdict = (crLive && crLive.verdict) || 'UNVERIFIED';
+          const coreModel = (crLive && crLive.valModel) || 'Unverified (Pending Yahoo Q-Check)';
+          const roeDisp = (crLive && crLive.roe !== undefined && crLive.roe !== '--') ? `${crLive.roe}%` : (tkt && tkt.roePct != null ? `${tkt.roePct}%` : '--');
+          const deDisp = (crLive && crLive.de !== undefined) ? crLive.de : (tkt && tkt.isBfsi ? 'N/A (BFSI)' : '--');
+          const peDisp = (crLive && crLive.pe !== undefined && crLive.pe !== '--') ? `${crLive.pe}x` : '--';
+          const pbDisp = (crLive && crLive.pb !== undefined && crLive.pb !== '--') ? ` | P/B <strong>${crLive.pb}x</strong>` : '';
+          const pegDisp = (crLive && crLive.peg !== undefined && crLive.peg !== '--') ? `${crLive.peg}x` : '--';
+          const hasCoreTarget = (crLive && crLive.baseTarget !== null && crLive.baseTarget !== undefined);
+          const coreSlDisp = (crLive && crLive.structSl) || Math.round((c.dma150 || c.price * 0.9) - atr);
+          const coreTargetHtml = hasCoreTarget
+            ? `<span class="sr-pos sr-bold">₹${Math.round(crLive.baseTarget)}</span> (<span class="${(crLive.upsidePct || 0) >= 0 ? 'sr-pos' : 'sr-neg'}">${(crLive.upsidePct || 0) > 0 ? '+' : ''}${crLive.upsidePct ?? 0}%</span>) | Bull <strong>₹${crLive.bullTarget != null ? Math.round(crLive.bullTarget) : '--'}</strong>`
+            : `<span class="sr-warn">Unverified (Pending Yahoo Fundamentals Check)</span>`;
+
+          // Card 4 Execution Gatekeeper: 1) Live 9:45 Confirm, 2) Deterministic EOD Rules
+          const confAll = (CONFIRM_945_DB && CONFIRM_945_DB.confirmations) || {};
+          let live945 = null;
+          for (const bucketList of [confAll.confirmedBuys, confAll.skipChases, confAll.belowGtt, confAll.waitPivots, confAll.coilSurges]) {
+            const hit = (bucketList || []).find(x => x.ticker === c.ticker);
+            if (hit) { live945 = hit; break; }
+          }
+          const atrExt = (tkt && tkt.atrExt !== undefined) ? tkt.atrExt : +((c.price - dma20) / Math.max(0.5, atr)).toFixed(2);
+          let gateLabel = 'WAIT PIVOT';
+          let gatePill = 'pill-amber';
+          let gateNote = 'Awaiting pivot / sector confirmation';
+          if (live945 && live945.verdict) {
+            gateLabel = `9:45 ${live945.verdict.replace(/_/g, ' ')}`;
+            gatePill = live945.verdict === 'CONFIRMED_BUY' ? 'pill-emerald' : (live945.verdict === 'WAIT_PIVOT' ? 'pill-amber' : 'pill-crimson');
+            gateNote = `${live945.reason || ''} (Gap ${live945.gapPct > 0 ? '+' : ''}${live945.gapPct ?? 0}%${live945.volPace ? ` · Vol ${live945.volPace}x` : ''})`;
+          } else if (c.price <= sl) {
+            gateLabel = 'BELOW GTT';
+            gatePill = 'pill-crimson';
+            gateNote = `CMP ₹${c.price.toFixed(1)} at/below Hard GTT SL ₹${sl}`;
+          } else if (peTier === 'EXTENDED' || atrExt > 2.5 || c.price > entryHigh) {
+            gateLabel = 'SKIP-CHASE (EXT)';
+            gatePill = 'pill-crimson';
+            gateNote = `Extended ${atrExt}x ATR vs 20-DMA or above Entry High ₹${entryHigh}`;
+          } else if (c.price >= entryLow && c.price <= entryHigh && c.stage2Pass && ['PHASE_3', 'PHASE_2'].includes(secTier) && softRiskPct <= 8.0 && hardRiskPct <= 9.5) {
+            gateLabel = 'BUY ZONE';
+            gatePill = 'pill-emerald';
+            gateNote = `Inside Buy Band ₹${entryLow}–₹${entryHigh} · Stage-2 PASS · Sector ${secTier} · Soft Risk -${softRiskPct}%`;
+          } else if (c.price < entryLow) {
+            gateLabel = 'WAIT PIVOT';
+            gatePill = 'pill-amber';
+            gateNote = `Below 20-DMA ₹${entryLow} — Wait reclaim with volume`;
+          } else if (hardRiskPct > 9.5 || softRiskPct > 8.0) {
+            gateLabel = 'WAIT PIVOT (WIDE SL)';
+            gatePill = 'pill-amber';
+            gateNote = `Hard SL risk -${hardRiskPct}% too wide — Wait pullback toward 20-DMA ₹${entryLow}`;
+          } else if (!['PHASE_3', 'PHASE_2'].includes(secTier) || !c.stage2Pass) {
+            gateLabel = 'WAIT PIVOT';
+            gatePill = 'pill-amber';
+            gateNote = `${!c.stage2Pass ? 'Stage-2 not aligned' : `Sector ${c.sector} in ${secTier}`} — Wait P2+ tailwind`;
+          }
+
+          const openRow = ((TRADE_PLAN_DB.portfolio_audit && TRADE_PLAN_DB.portfolio_audit.open_actions) || []).find(a => a.symbol === c.ticker);
+          const openHtml = openRow
+            ? `<span class="sr-pill pill-cyan">${ui.escAttr(openRow.status)}</span> ${ui.escAttr(openRow.action)} (${openRow.pnlR > 0 ? '+' : ''}${openRow.pnlR ?? 0}R · Day ${openRow.daysHeld ?? 0}/18)`
+            : `<span class="sr-muted">Flat — No Open Position in Trade Ledger</span>`;
+
+          const fiiRoll = TRADE_PLAN_DB.fii_dii_rolling || LIVE_TAPE.fii_dii_rolling || null;
+          const macroHtml = (fiiRoll && fiiRoll.daysCount > 0)
+            ? `FII 5D <strong>${ui.fmtCr(fiiRoll.fii5dCr)}</strong> | DII 5D <strong>${ui.fmtCr(fiiRoll.dii5dCr)}</strong> <span class="sr-muted">(${ui.escAttr(fiiRoll.regimeLabel || '')})</span>`
+            : `<span class="sr-muted">Unverified (FII/DII history not cached)</span>`;
+
+          const acct = resolveAccount(c.sector, tkt && tkt.account);
+          const seg = evaluateSeg3({ assigned: acct });
+
+          document.getElementById('sr-insp-hdr-title').textContent = `${c.ticker} — ${c.name} (${c.sector}) | 4-CARD TRADE PLAN & AUDIT`;
           document.getElementById('sr-insp-modal-body').innerHTML = `
-            <div class="sr-meth-grid">
+            <div class="sr-insp-grid">
               <div class="sr-meth-card">
-                <h4>⚡ Anti-Stop-Hunt 1–2M Swing Plan (${sz.shares} sh)</h4>
-                <div class="sr-formula-box">Live CMP: ₹${c.price.toFixed(2)} | 20-DMA: ₹${dma20} | 150-DMA: ₹${c.dma150 || '--'} | ATR(14): ₹${atr}</div>
+                <h4>⚡ 1. 1–2M Swing Execution &amp; Risk (${sz.shares} sh)</h4>
+                <div class="sr-formula-box">CMP: ₹${c.price.toFixed(2)} | 20-DMA: ₹${dma20} | 150-DMA: ₹${c.dma150 || '--'} | ATR(14): ₹${atr}</div>
                 <div><strong>Pyramid 40/45/15 (${sz.t1Sh}/${sz.t2Sh}/${sz.t3Sh}):</strong> <span class="sr-vio sr-bold">₹${entryLow} – ₹${entryHigh}</span> <span class="sr-muted">(Alloc ${ui.fmtInr(sz.allocInr)})</span></div>
-                <div><strong>Hard Wide GTT SL / EOD Close SL:</strong> <span class="sr-neg sr-bold">₹${sl}</span> / <span class="sr-warn sr-bold">₹${softCloseSl}</span></div>
-                <div><strong>Exit 40% T1 / 35% T2:</strong> <span class="sr-pos sr-bold">₹${t1}</span> / <span class="sr-pos sr-bold">₹${t2}</span> + <strong>25% Uncapped 20-EMA Runner</strong></div>
+                <div><strong>Soft EOD Close SL:</strong> <span class="sr-warn sr-bold">₹${softCloseSl}</span> <span class="sr-muted">(-${softRiskPct}% | Risk ${ui.fmtInr(softRiskInr)})</span></div>
+                <div><strong>Hard Wide GTT SL:</strong> <span class="sr-neg sr-bold">₹${sl}</span> <span class="sr-muted">(-${hardRiskPct}% | Max Loss ${ui.fmtInr(hardRiskInr)})</span></div>
+                <div><strong>Targets:</strong> <span class="sr-pos sr-bold">40% T1 ₹${t1}</span> / <span class="sr-pos sr-bold">35% T2 ₹${t2}</span> + <strong>25% 20-EMA Runner</strong></div>
                 ${(tkt && tkt.watchRemark) ? `<div class="sr-warn" style="font-size:10px; margin-top:3px;">${ui.escAttr(tkt.watchRemark)}</div>` : ''}
               </div>
+
               <div class="sr-meth-card" style="border-color:${peCol}66;">
-                <h4 style="color:${peCol};">🏦 3-Phase Smart Money &amp; Footprint</h4>
-                <div class="sr-formula-box">Phase: ${peTier} (${c.preExplodeScore ?? 0}/100) | ${c.confluence || 'STANDARD'}</div>
-                <div><strong>Volatility Coil:</strong> BBW <strong>${c.bbwPct ?? '--'}%</strong> rank | ATR Decay <strong>${c.atrDecay ?? '--'}x</strong></div>
-                <div><strong>Institutional Volume:</strong> Up/Dn Vol <strong>${c.upDownVol ?? '--'}x</strong> | 5D Dry-Up <strong>${c.volDryRatio ?? '--'}x</strong></div>
-                <div><strong>α vs Sector (1W / 1M):</strong> <span class="${(c.alphaSec1W || 0) >= 0 ? 'sr-pos' : 'sr-neg'}">${(c.alphaSec1W || 0) > 0 ? '+' : ''}${c.alphaSec1W ?? 0}%</span> / <span class="${(c.alphaSec1M || 0) >= 0 ? 'sr-pos' : 'sr-neg'}">${(c.alphaSec1M || 0) > 0 ? '+' : ''}${c.alphaSec1M ?? 0}%</span></div>
-                <div class="sr-muted" style="font-size:10px; margin-top:4px;">${(c.preExplodeReasons || []).join(' • ') || 'Stage-2 & Base structure metrics'}</div>
+                <h4 style="color:${peCol};">🏦 2. Smart Money, Delivery &amp; Sector Rotation</h4>
+                <div class="sr-formula-box">Sector: ${secTier} (${secScore}) &rarr; Stock: ${peTier} (${c.preExplodeScore ?? 0}/100) | ${c.confluence || 'STANDARD'}</div>
+                <div><strong>Volatility Coil &amp; RRG:</strong> BBW <strong>${c.bbwPct ?? '--'}%</strong> | ATR Decay <strong>${c.atrDecay ?? '--'}x</strong> | <strong>${quad}</strong> (${c.angle}°)</div>
+                <div><strong>Volume &amp; α/Sector:</strong> Up/Dn <strong>${c.upDownVol ?? '--'}x</strong> | Dry <strong>${c.volDryRatio ?? '--'}x</strong> | 1W/1M <span class="${(c.alphaSec1W || 0) >= 0 ? 'sr-pos' : 'sr-neg'}">${(c.alphaSec1W || 0) > 0 ? '+' : ''}${c.alphaSec1W ?? 0}%</span> / <span class="${(c.alphaSec1M || 0) >= 0 ? 'sr-pos' : 'sr-neg'}">${(c.alphaSec1M || 0) > 0 ? '+' : ''}${c.alphaSec1M ?? 0}%</span></div>
+                <div><strong>NSE Delivery:</strong> ${delivHtml}</div>
+                ${dealsHtml}
+                <div><strong>Quarterly FII/DII/MF:</strong> ${instHtml}</div>
               </div>
+
               <div class="sr-meth-card">
-                <h4>◎ Yahoo Fundamentals &amp; Core 8–12M Anchor</h4>
-                <div class="sr-formula-box">RRG: ${quad} (${c.angle}°, Rad ${c.radius}) | Route: ${acct} | ${tkt && tkt.qualifiesCore ? 'ROE >=12% PASS' : 'Q-Watch'}</div>
-                <div><strong>Yahoo Fundamentals:</strong> ROE <strong>${(crLive && crLive.roe) ?? '--'}%</strong> | D/E <strong>${(crLive && crLive.de) ?? '--'}</strong> | P/E <strong>${(crLive && crLive.pe) ?? '--'}</strong></div>
+                <h4>◎ 3. Business Quality &amp; 8–12M Core Valuation</h4>
+                <div class="sr-formula-box" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span>${ui.escAttr(coreModel)}</span>
+                  <span class="sr-pill ${verdictPill(coreVerdict)}" style="font-size:9.5px;">${ui.escAttr(coreVerdict)}</span>
+                </div>
+                <div><strong>Fundamentals:</strong> ROE <strong>${roeDisp}</strong> | D/E <strong>${ui.escAttr(String(deDisp))}</strong> | P/E <strong>${peDisp}</strong>${pbDisp} | PEG <strong>${pegDisp}</strong></div>
                 <div><strong>1D / 3M / Stage-2:</strong> <span class="${c.chg >= 0 ? 'sr-pos' : 'sr-neg'}">${c.chg}%</span> / ${c.m3}% / <strong class="${c.stage2Pass ? 'sr-pos' : 'sr-warn'}">${c.stage2Pass ? 'PASS' : 'WATCH'}</strong></div>
-                <div><strong>8–12M Core 150-DMA SL:</strong> <span class="sr-neg">₹${(crLive && crLive.structSl) || Math.round((c.dma150 || c.price * 0.9) - atr)}</span> | Base <strong>₹${(crLive && Math.round(crLive.baseTarget)) || '--'}</strong></div>
-                <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                  ${c.signalTag ? `<span class="sr-pill ${c.signalTag === 'TRACK A' ? 'pill-emerald' : 'pill-violet'}">${c.signalTag} ACTIVE</span>` : '<span class="sr-pill pill-neutral">750 UNIVERSE</span>'}
+                <div><strong>8–12M 150-DMA SL:</strong> <span class="sr-neg sr-bold">₹${coreSlDisp}</span></div>
+                <div><strong>Intrinsic Base Target:</strong> ${coreTargetHtml}</div>
+              </div>
+
+              <div class="sr-meth-card" style="border-color: rgba(0, 212, 255, 0.35);">
+                <h4>🛡️ 4. Execution Gatekeeper &amp; Action Notes</h4>
+                <div class="sr-formula-box" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span class="sr-pill ${gatePill}" style="font-size:10px;">${ui.escAttr(gateLabel)}</span>
+                  <span class="sr-muted" style="font-size:10px;">ATR Ext: ${atrExt}x</span>
+                </div>
+                <div style="margin-bottom:4px;"><strong>Gate Reason:</strong> ${ui.escAttr(gateNote)}</div>
+                <div style="margin-bottom:4px;"><strong>Open Ledger:</strong> ${openHtml}</div>
+                <div style="margin-bottom:6px;"><strong>Macro FII/DII Flow:</strong> ${macroHtml}</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding-top:4px; border-top:1px solid #182130;">
+                  <span class="sr-pill ${seg.pill}" style="font-size:9.5px;">Account: ${ui.escAttr(seg.person)} (${ui.escAttr(seg.badge)})</span>
+                  ${c.signalTag ? `<span class="sr-pill ${c.signalTag === 'TRACK A' ? 'pill-emerald' : 'pill-violet'}" style="font-size:9.5px;">${c.signalTag} ACTIVE</span>` : ''}
                   <span class="sr-gann-pill">Gann 90° ₹${Math.round(gann.r90)} | 180° ₹${Math.round(gann.r180)}</span>
                   <a href="https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(c.ticker)}" target="_blank" class="sr-btn cyan" style="text-decoration:none; padding:2px 8px; font-size:10px;">TradingView ↗</a>
                 </div>

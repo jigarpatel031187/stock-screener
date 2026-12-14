@@ -127,6 +127,27 @@ def _evaluate_fundamental_quality(
     pb_raw = info.get("priceToBook")
     pb_val = round(float(pb_raw), 2) if (pb_raw and pb_raw > 0) else None
 
+    peg_val = None
+    for pk in ("trailingPegRatio", "pegRatio"):
+        pv = info.get(pk)
+        try:
+            if pv is not None and 0.0 < float(pv) < 12.0:
+                peg_val = round(float(pv), 2)
+                break
+        except (ValueError, TypeError):
+            pass
+    eg_raw = info.get("earningsGrowth") or info.get("earningsQuarterlyGrowth")
+    eg_pct = None
+    try:
+        if eg_raw is not None:
+            eg_pct = round(float(eg_raw) * 100.0, 1)
+            if peg_val is None and pe_val is not None and float(eg_raw) > 0.03:
+                calc_peg = pe_val / (float(eg_raw) * 100.0)
+                if 0.0 < calc_peg < 12.0:
+                    peg_val = round(calc_peg, 2)
+    except (ValueError, TypeError):
+        pass
+
     de_raw = info.get("debtToEquity")
     de_ratio = round(float(de_raw) / 100.0, 2) if de_raw is not None else None
 
@@ -164,7 +185,8 @@ def _evaluate_fundamental_quality(
 
     qualifies = bool(c_roe and c_de and c_val)
     summary = (
-        f"ROE {roe_pct}% | D/E {de_ratio if de_ratio is not None else 'BFSI'} | P/E {pe_val or pb_val or '--'}"
+        f"ROE {roe_pct}% | D/E {'BFSI' if is_bfsi else (de_ratio if de_ratio is not None else '--')} | P/E {pe_val or pb_val or '--'}"
+        + (f" | PEG {peg_val}" if peg_val is not None else "")
         if qualifies
         else "; ".join(fails)
     )
@@ -174,9 +196,13 @@ def _evaluate_fundamental_quality(
         "deRatio": de_ratio,
         "peRatio": pe_val,
         "pbRatio": pb_val,
+        "pegRatio": peg_val,
+        "earningsGrowthPct": eg_pct,
+        "isBfsi": bool(is_bfsi),
         "mcapCr": mcap_cr,
         "qualifiesCore": qualifies,
         "fundReason": summary,
+        "fundSchema": 2,
     }
 
 
@@ -184,25 +210,29 @@ def fetch_stage2_fundamentals(
     candidates: List[dict],
     cache_path: str = FUNDAMENTALS_CACHE_PATH,
     ttl_days: int = FUND_TTL_DAYS,
-    max_live_fetches: int = 65,
+    max_live_fetches: int = 140,
     allow_network: bool = True,
 ) -> Dict[str, dict]:
     """
-    Fetches & caches live Yahoo Finance fundamentals ONLY for non-extended Stage-2 P1/P2/P3
-    and Curated candidates (<= 65 tickers per run) with a 7-day cache TTL.
+    Fetches & caches live Yahoo Finance fundamentals with a 7-day cache TTL
+    and incremental schema v2 backfill (adds PEG & BFSI flag cleanly).
     """
     cache = load_fundamentals_cache(cache_path)
     today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date()
     today_str = today.strftime("%Y-%m-%d")
 
     to_fetch = []
-    for st in candidates[:max_live_fetches]:
+    seen_fetch = set()
+    for st in candidates:
+        if len(to_fetch) >= max_live_fetches:
+            break
         tk = st.get("ticker", "")
-        if not tk or tk == "NSE":
+        if not tk or tk == "NSE" or tk in seen_fetch:
             continue
+        seen_fetch.add(tk)
         entry = cache.get(tk)
         stale = True
-        if entry and entry.get("fetched_at"):
+        if entry and entry.get("fetched_at") and int(entry.get("fundSchema") or 0) >= 2:
             try:
                 f_dt = datetime.datetime.strptime(entry["fetched_at"], "%Y-%m-%d").date()
                 stale = (today - f_dt).days >= ttl_days
@@ -682,6 +712,38 @@ def evaluate_open_trades(
     }
 
 
+def _compute_sector_peer_medians(fund_cache: dict, merged_map: dict) -> Dict[str, dict]:
+    """Computes real sector-level median P/E and P/B from verified Yahoo fundamental entries."""
+    import statistics
+
+    sec_pes: Dict[str, List[float]] = {}
+    sec_pbs: Dict[str, List[float]] = {}
+    for tk, info in (fund_cache or {}).items():
+        if not isinstance(info, dict):
+            continue
+        sec = (merged_map.get(tk) or {}).get("sector")
+        if not sec:
+            continue
+        pe = info.get("peRatio")
+        pb = info.get("pbRatio")
+        if isinstance(pe, (int, float)) and 0 < float(pe) < 120:
+            sec_pes.setdefault(sec, []).append(float(pe))
+        if isinstance(pb, (int, float)) and 0 < float(pb) < 25:
+            sec_pbs.setdefault(sec, []).append(float(pb))
+
+    medians: Dict[str, dict] = {}
+    for sec in set(sec_pes) | set(sec_pbs):
+        pes = sec_pes.get(sec, [])
+        pbs = sec_pbs.get(sec, [])
+        medians[sec] = {
+            "peMed": round(statistics.median(pes), 1) if len(pes) >= 3 else None,
+            "peCount": len(pes),
+            "pbMed": round(statistics.median(pbs), 2) if len(pbs) >= 3 else None,
+            "pbCount": len(pbs),
+        }
+    return medians
+
+
 def _enrich_candidate_ticket(
     st: dict,
     curated: Optional[dict],
@@ -692,6 +754,10 @@ def _enrich_candidate_ticket(
     swing_slot_inr: float,
     core_slot_inr: float,
     sector_router: Optional[Dict[str, str]] = None,
+    peer_stats: Optional[dict] = None,
+    deliv_info: Optional[dict] = None,
+    deals_info: Optional[list] = None,
+    shp_info: Optional[dict] = None,
 ) -> dict:
     """Computes complete live ticket with 40/45/15 Swing pyramiding and Yahoo-checked Core sizing."""
     price = float(st.get("price") or (curated or {}).get("price") or 0.0)
@@ -722,36 +788,77 @@ def _enrich_candidate_ticket(
     sw_t2_sh = int(round(swing_shares * 0.45))
     sw_t3_sh = max(0, swing_shares - sw_t1_sh - sw_t2_sh)
 
-    # Live Yahoo Finance Quality & Fair Value Check (uniform across full 750 NSE universe)
+    # Live Yahoo Finance Quality & Sector-Relative Valuation (zero fake targets when unverified)
+    sector = st.get("sector") or "Equities"
+    is_bfsi = bool((fund_info or {}).get("isBfsi")) if (fund_info and "isBfsi" in fund_info) else (_sector_de_cap(sector)[0] is None)
     f_qualifies = bool((fund_info or {}).get("qualifiesCore", False))
     roe_val = (fund_info or {}).get("roePct")
     de_val = (fund_info or {}).get("deRatio")
     pe_val = (fund_info or {}).get("peRatio")
     pb_val = (fund_info or {}).get("pbRatio")
+    peg_val = (fund_info or {}).get("pegRatio")
     fund_reason = (fund_info or {}).get("fundReason") or "Pending Yahoo Q-Check"
 
     d150 = float(st.get("dma150") or price * 0.9)
     core_band = f"{round(min(price, d150)):.0f}-{round(price * 0.99):.0f}"
-    if f_qualifies and roe_val is not None and pe_val is not None:
-        if roe_val >= 18.0 and pe_val <= 28.0:
-            upside_mult, val_verdict = 1.30, "UNDERVALUED"
-        elif pe_val <= 42.0:
-            upside_mult, val_verdict = 1.24, "GROWTH PREMIUM / GARP" if roe_val >= 18.0 else "FAIRLY VALUED"
-        else:
-            upside_mult, val_verdict = 1.16, "RICH / STAGGERED BUY"
-        val_model = f"Yahoo Q-Check (P/E {pe_val} | ROE {roe_val}%)"
-    elif f_qualifies and roe_val is not None and pb_val is not None:
-        upside_mult = 1.26 if pb_val <= 3.0 else 1.20
-        val_verdict = "UNDERVALUED" if pb_val <= 2.8 else "FAIRLY VALUED"
-        val_model = f"P/B-ROE Model (P/B {pb_val} | ROE {roe_val}%)"
-    else:
-        upside_mult = 1.22 if st.get("stage2Pass") else 1.15
-        val_verdict = "FAIRLY VALUED" if st.get("stage2Pass") else "WATCHLIST COIL"
-        val_model = "Stage-2 + Sector Alpha"
 
-    core_base = round(price * upside_mult, 0)
-    core_bull = round(price * (upside_mult + 0.16), 0)
-    core_upside = round(((core_base - price) / price) * 100.0, 1)
+    has_verified_fund = (
+        fund_info is not None
+        and roe_val is not None
+        and (pe_val is not None or (is_bfsi and pb_val is not None))
+    )
+
+    if not has_verified_fund:
+        val_verdict = "UNVERIFIED"
+        val_model = "Unverified (Pending Yahoo Q-Check)"
+        core_base = None
+        core_bull = None
+        core_upside = None
+    elif is_bfsi and pb_val is not None:
+        peer_pb = (peer_stats or {}).get("pbMed") or 2.20
+        peer_tag = f"Sec P/B {peer_pb}x" if (peer_stats or {}).get("pbMed") else "BFSI Ref P/B 2.2x"
+        roe_adj = min(1.35, max(0.80, float(roe_val) / 14.0))
+        fair_pb = max(0.7, peer_pb * roe_adj)
+        rel_ratio = float(pb_val) / fair_pb
+        if float(roe_val) >= 12.0 and rel_ratio <= 0.88:
+            val_verdict = "UNDERVALUED"
+            mult = min(1.35, max(1.12, 1.0 / max(0.72, rel_ratio)))
+        elif float(roe_val) < 10.0 or rel_ratio >= 1.25:
+            val_verdict = "OVERVALUED"
+            mult = min(0.98, max(0.80, 1.0 / max(1.02, rel_ratio)))
+        else:
+            val_verdict = "FAIRLY VALUED"
+            mult = min(1.15, max(0.95, 1.0 / max(0.85, rel_ratio)))
+        core_base = round(price * mult, 0)
+        core_bull = round(core_base * 1.15, 0)
+        core_upside = round(((core_base - price) / price) * 100.0, 1)
+        val_model = f"P/B-ROE ({peer_tag})"
+    elif pe_val is not None:
+        peer_pe = (peer_stats or {}).get("peMed") or 26.0
+        peer_tag = f"Sec P/E {peer_pe}x" if (peer_stats or {}).get("peMed") else "Mkt Ref P/E 26x"
+        roe_adj = min(1.28, max(0.80, float(roe_val) / 16.0))
+        fair_pe = max(10.0, peer_pe * roe_adj)
+        rel_ratio = float(pe_val) / fair_pe
+        if float(roe_val) >= 12.0 and (rel_ratio <= 0.88 or (peg_val is not None and peg_val <= 0.95)):
+            val_verdict = "UNDERVALUED"
+            mult = min(1.35, max(1.12, 1.0 / max(0.72, rel_ratio)))
+        elif (float(roe_val) < 12.0 and float(pe_val) > 22.0) or rel_ratio >= 1.30 or float(pe_val) > 60.0 or (peg_val is not None and peg_val > 2.2 and rel_ratio > 1.05):
+            val_verdict = "OVERVALUED"
+            mult = min(0.98, max(0.80, 1.0 / max(1.02, rel_ratio)))
+        else:
+            val_verdict = "FAIRLY VALUED"
+            mult = min(1.15, max(0.95, 1.0 / max(0.85, rel_ratio)))
+        core_base = round(price * mult, 0)
+        core_bull = round(core_base * 1.15, 0)
+        core_upside = round(((core_base - price) / price) * 100.0, 1)
+        val_model = f"P/E-PEG ({peer_tag})"
+    else:
+        val_verdict = "UNVERIFIED"
+        val_model = "Unverified (Insufficient Multiples)"
+        core_base = None
+        core_bull = None
+        core_upside = None
+
     kpi_stop = f"Weekly Close < ₹{stops['coreStructSl']:.0f} (150DMA−1×ATR)"
 
     core_shares = max(0, int(core_slot_inr // price))
@@ -759,8 +866,33 @@ def _enrich_candidate_ticket(
     cr_t2_sh = int(round(core_shares * 0.35))
     cr_t3_sh = max(0, core_shares - cr_t1_sh - cr_t2_sh)
 
-    sector = st.get("sector") or "Equities"
     assigned = (sector_router or SECTOR_ACCOUNT_ROUTER).get(sector, "Kritika")
+    d20 = float(st.get("dma20") or price)
+    atr14_v = max(0.5, float(st.get("atr14") or price * 0.025))
+    atr_ext = round((price - d20) / atr14_v, 2)
+
+    deliv_block = {
+        "status": (deliv_info or {}).get("delivStatus") or "Unverified",
+        "pct": (deliv_info or {}).get("delivPct"),
+        "cr": (deliv_info or {}).get("delivCr"),
+        "avg5dPct": (deliv_info or {}).get("avg5dDelivPct"),
+        "avg20dPct": (deliv_info or {}).get("avg20dDelivPct"),
+        "surgePct": (deliv_info or {}).get("delivSurgePct"),
+        "days": (deliv_info or {}).get("delivDays", 0),
+        "asOf": (deliv_info or {}).get("delivAsOf"),
+        "bulkDeals": deals_info or [],
+    }
+    inst_block = {
+        "status": (shp_info or {}).get("shpStatus") or "Unverified",
+        "quarterDate": (shp_info or {}).get("quarterDate"),
+        "promoterPct": (shp_info or {}).get("promoterPct"),
+        "fiiPct": (shp_info or {}).get("fiiPct"),
+        "diiPct": (shp_info or {}).get("diiPct"),
+        "mfPct": (shp_info or {}).get("mfPct"),
+        "fiiQoq": (shp_info or {}).get("fiiQoq"),
+        "diiQoq": (shp_info or {}).get("diiQoq"),
+        "mfQoq": (shp_info or {}).get("mfQoq"),
+    }
 
     return {
         "ticker": st["ticker"],
@@ -790,6 +922,7 @@ def _enrich_candidate_ticket(
         "reasons": st.get("preExplodeReasons", []),
         "account": assigned,
         "atr14": st.get("atr14", 0.0),
+        "atrExt": atr_ext,
         "dma20": st.get("dma20", 0.0),
         "ema20": st.get("ema20", st.get("dma20", 0.0)),
         "dma150": st.get("dma150", 0.0),
@@ -798,7 +931,11 @@ def _enrich_candidate_ticket(
         "roePct": roe_val,
         "deRatio": de_val,
         "peRatio": pe_val,
+        "pegRatio": peg_val,
+        "isBfsi": is_bfsi,
         "fundReason": fund_reason,
+        "deliv": deliv_block,
+        "inst": inst_block,
         "swing": {
             "entryRef": stops["entryRef"],
             "entryBand": stops["entryBand"],
@@ -828,7 +965,9 @@ def _enrich_candidate_ticket(
             "roe": roe_val if roe_val is not None else "--",
             "pe": pe_val if pe_val is not None else "--",
             "pb": pb_val if pb_val is not None else "--",
-            "de": de_val if de_val is not None else "--",
+            "peg": peg_val if peg_val is not None else "--",
+            "de": "N/A (BFSI)" if is_bfsi else (de_val if de_val is not None else "--"),
+            "isBfsi": is_bfsi,
             "shares": core_shares,
             "tranche1Shares": cr_t1_sh,
             "tranche2Shares": cr_t2_sh,
@@ -955,6 +1094,7 @@ def build_trade_plan_payload(
     risk_pct: float = DEFAULT_SWING_RISK_PCT,
     fetch_live_fundamentals: bool = True,
     prev_trade_plan: Optional[dict] = None,
+    nse_session: Optional[Any] = None,
 ) -> dict:
     """
     Produces complete Trade Plan payload consumed by Tab 4 [F5], Mon-Thu Delta / Friday Brief Telegram, and CLI.
@@ -1001,29 +1141,46 @@ def build_trade_plan_payload(
         if t.get("status") in ("ACTIVE", "T1_HIT", "RUNNER_ACTIVE", "PENDING_TRIGGER")
     }
 
-    # Fetch live Yahoo fundamentals ONLY for live non-extended Stage-2 P1/P2/P3, Track A/B & Open Positions (<= 80 stocks, 7D TTL)
-    fund_candidates = [
-        st for st in merged_map.values()
-        if st.get("preExplodeTier") != "EXTENDED"
-        and (
-            st.get("ticker") in open_syms_hint
-            or st.get("signalTag") in ("TRACK A", "TRACK B")
-            or (st.get("stage2Pass") and st.get("preExplodeTier") in ("PHASE_3", "PHASE_2", "PHASE_1"))
-        )
-    ]
-    fund_candidates.sort(
+    # Prioritize Open Positions, Track A/B, and Stage-2 candidates first, then broader universe up to 140/run
+    fund_candidates = sorted(
+        [st for st in merged_map.values() if st.get("preExplodeTier") != "EXTENDED"],
         key=lambda x: (
             1 if x.get("ticker") in open_syms_hint else 0,
             1 if x.get("signalTag") else 0,
-            1 if x.get("preExplodeTier") == "PHASE_3" else 0,
+            1 if (x.get("stage2Pass") and x.get("preExplodeTier") in ("PHASE_3", "PHASE_2", "PHASE_1")) else 0,
+            1 if x.get("stage2Pass") else 0,
             x.get("preExplodeScore", 0) + (x.get("sectorScore", 0) * 0.4),
         ),
         reverse=True,
     )
     fund_cache = fetch_stage2_fundamentals(
         fund_candidates,
-        max_live_fetches=80,
+        max_live_fetches=140,
         allow_network=fetch_live_fundamentals,
+    )
+    peer_medians = _compute_sector_peer_medians(fund_cache, merged_map)
+
+    from institutional_flow import (
+        fetch_quarterly_institutional_shp,
+        update_delivery_and_deals,
+        update_fii_dii_history,
+    )
+
+    fii_dii_rolling = tape.get("fii_dii_rolling")
+    if not fii_dii_rolling:
+        fii_dii_rolling = update_fii_dii_history(nse_session=nse_session, fii_dii_live=None)
+
+    deliv_map, deals_map = update_delivery_and_deals(
+        list(merged_map.keys()),
+        nse_session=nse_session,
+        allow_network=fetch_live_fundamentals,
+    )
+    priority_shp_syms = [x["ticker"] for x in fund_candidates[:120]]
+    shp_map = fetch_quarterly_institutional_shp(
+        priority_shp_syms,
+        nse_session=nse_session,
+        allow_network=fetch_live_fundamentals,
+        max_live_fetches=30,
     )
 
     from astro_engine import build_astro_quant_snapshot
@@ -1052,18 +1209,24 @@ def build_trade_plan_payload(
             swing_slot_inr=swing_slot_inr,
             core_slot_inr=core_slot_inr,
             sector_router=live_router,
+            peer_stats=peer_medians.get(st.get("sector")),
+            deliv_info=deliv_map.get(tk),
+            deals_info=deals_map.get(tk),
+            shp_info=shp_map.get(tk),
         )
         if tkt:
             tickets.append(tkt)
 
-    # 1. Determine Confirm 8-12M FIRST (Strictly live Stage-2 P1/P2/P3 with Yahoo ROE >= 12% & clean D/E & Valuation)
+    # 1. Determine Confirm 8-12M FIRST (Strictly Yahoo-verified Stage-2 P1/P2/P3, ROE >= 12%, not OVERVALUED)
     core_candidates = [
         t for t in tickets
         if t["sectorTier"] != "EXTENDED"
         and t["stockTier"] != "EXTENDED"
-        and (t.get("roePct") is None or float(t["roePct"]) >= MIN_CORE_ROE)
+        and t.get("roePct") is not None
+        and float(t["roePct"]) >= MIN_CORE_ROE
         and t["stage2Pass"]
         and t["qualifiesCore"]
+        and (t.get("core") or {}).get("verdict") in ("UNDERVALUED", "FAIRLY VALUED")
         and t["sectorTier"] in ("PHASE_2", "PHASE_1", "PHASE_3")
         and t["stockTier"] in ("PHASE_2", "PHASE_1", "PHASE_3")
     ]
@@ -1071,7 +1234,7 @@ def build_trade_plan_payload(
         key=lambda t: (
             1 if t["sectorTier"] in ("PHASE_2", "PHASE_3") else 0,
             1 if t["stockTier"] == "PHASE_3" else 0,
-            t["core"]["upsidePct"] * 0.4 + t["stockScore"] + t["sectorScore"] * 0.5,
+            (t["core"].get("upsidePct") or 0.0) * 0.4 + t["stockScore"] + t["sectorScore"] * 0.5,
         ),
         reverse=True,
     )
@@ -1242,6 +1405,7 @@ def build_trade_plan_payload(
         "capital": capital,
         "risk_pct": risk_pct,
         "astro_quant": astro_quant,
+        "fii_dii_rolling": fii_dii_rolling,
         "regime": regime,
         "portfolio_audit": {
             "open_heat_pct": audit["open_heat_pct"],
@@ -1538,8 +1702,10 @@ def build_daily_trade_plan_telegram(
         lines.append(f"🏛 *WEEKLY CONFIRM 8–12M CORE ({len(cores)} | ROE ≥12%)*")
         for c in cores[:10]:
             cr = c["core"]
+            bt_str = f"₹{cr['baseTarget']:.0f}" if cr.get("baseTarget") is not None else "Unverified"
+            act_str = _md_label(c.get("coreAction", "PILOT_ACCUM"))
             lines.append(
-                f"• `{c['ticker']}` (ROE `{cr.get('roe', '--')}%` · P/E `{cr.get('pe', '--')}`): *{_md_label(c['coreAction'])}* @ `₹{cr['accumBand']}` · 150D `₹{cr['structSl']}` · Base `₹{cr['baseTarget']:.0f}`"
+                f"• `{c['ticker']}` (ROE `{cr.get('roe', '--')}%` · P/E `{cr.get('pe', '--')}`): *{act_str}* @ `₹{cr['accumBand']}` · 150D `₹{cr['structSl']}` · Base `{bt_str}`"
             )
         lines.append("")
 

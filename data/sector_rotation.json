@@ -29,7 +29,23 @@
     "fii_day_cr": 4985.56,
     "dii_day_cr": 3944.39,
     "fii_dii_date": "10-Dec-2026",
-    "date_label": "Dec 11, 2026 (09:40 AM IST)"
+    "date_label": "Dec 11, 2026 (09:40 AM IST)",
+    "fii_dii_rolling": {
+      "daysCount": 2,
+      "latestDate": "11-Dec-2026",
+      "fii1dCr": -444.45,
+      "dii1dCr": 1272.32,
+      "fii5dCr": 4541.1,
+      "dii5dCr": 5216.7,
+      "net5dCr": 9757.8,
+      "fii20dCr": 4541.1,
+      "dii20dCr": 5216.7,
+      "net20dCr": 9757.8,
+      "n5d": 2,
+      "n20d": 2,
+      "regime": "DUAL_INST_BUYING",
+      "regimeLabel": "FII + DII Buying"
+    }
   },
   "universe_nodes": [
     {

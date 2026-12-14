@@ -1124,6 +1124,10 @@ def compute_sector_rotation_payload(
             return {"last": r["last"], "chg": r["d1"]}
         return {"last": fallback_val, "chg": 0.0}
 
+    from institutional_flow import update_fii_dii_history
+
+    fii_dii_rolling = update_fii_dii_history(nse_session=nse_session, fii_dii_live=fii_dii_live)
+
     tape = {
         "nifty50": tape_quote("^NSEI", 25704.75),
         "sensex": tape_quote("^BSESN", 83894.22),
@@ -1132,9 +1136,10 @@ def compute_sector_rotation_payload(
         "usdinr": tape_quote("INR=X", 92.26),
         "adv": adv_count,
         "dec": dec_count,
-        "fii_day_cr": fii_dii_live.get("fii") if fii_dii_live else None,
-        "dii_day_cr": fii_dii_live.get("dii") if fii_dii_live else None,
-        "fii_dii_date": fii_dii_live.get("date") if fii_dii_live else None,
+        "fii_day_cr": fii_dii_live.get("fii") if fii_dii_live else (fii_dii_rolling.get("fii1dCr") if fii_dii_rolling else None),
+        "dii_day_cr": fii_dii_live.get("dii") if fii_dii_live else (fii_dii_rolling.get("dii1dCr") if fii_dii_rolling else None),
+        "fii_dii_date": fii_dii_live.get("date") if fii_dii_live else (fii_dii_rolling.get("latestDate") if fii_dii_rolling else None),
+        "fii_dii_rolling": fii_dii_rolling,
         "date_label": date_label,
     }
 

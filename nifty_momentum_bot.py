@@ -1365,6 +1365,7 @@ def main():
             trades=trades,
             active_breakouts=active_breakouts,
             pre_breakout_squeezes=pre_breakout_squeezes,
+            nse_session=LAST_RUN_CONTEXT.get("nse_session"),
         )
         save_trade_plan_cache(trade_plan_payload)
         logger.info(
