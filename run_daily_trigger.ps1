@@ -13,25 +13,28 @@ if (-not (Test-Path $LogDir)) {
     New-Item -ItemType Directory -Path $LogDir -Force | Out-Null
 }
 $LogFile = Join-Path $LogDir "daily_trigger.log"
+function Test-AllowedRunWindow {
+    param([string]$RunMode, [DateTime]$DtLocal)
+    if ($DtLocal.DayOfWeek -in @([DayOfWeek]::Saturday, [DayOfWeek]::Sunday)) {
+        return "Weekend ($($DtLocal.DayOfWeek)) catch-up ignored."
+    }
+    $mins = ($DtLocal.Hour * 60) + $DtLocal.Minute
+    if ($RunMode -eq "eod_5pm") {
+        if ($mins -lt (15 * 60 + 45)) {
+            return "Current time $($DtLocal.ToString('HH:mm')) is before 15:45 post-close EOD research window."
+        }
+    } elseif ($mins -lt (9 * 60 + 35) -or $mins -gt (15 * 60 + 15)) {
+        return "Current time $($DtLocal.ToString('HH:mm')) is outside 09:35-15:15 market confirmation window."
+    }
+    return $null
+}
+
 $Timestamp = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
 $nowLocal = Get-Date
-$minsOfDay = ($nowLocal.Hour * 60) + $nowLocal.Minute
-
-# Strict IST window guard prevents Task Scheduler wake-catchups from running the wrong job at the wrong hour
-if ($Mode -eq "eod_5pm") {
-    if ($minsOfDay -lt (15 * 60 + 45)) {
-        Add-Content -Path $LogFile -Value "[$Timestamp] SKIPPED [eod_5pm]: Current time $($nowLocal.ToString('HH:mm')) is before 15:45 post-close EOD research window."
-        exit 0
-    }
-    $WorkflowFile = "nifty_momentum_alert.yml"
-    $cutoffUtc = [DateTime]::Today.AddHours(15).AddMinutes(30).ToUniversalTime()
-} else {
-    if ($minsOfDay -lt (9 * 60 + 35) -or $minsOfDay -gt (15 * 60 + 15)) {
-        Add-Content -Path $LogFile -Value "[$Timestamp] SKIPPED [confirm_945]: Current time $($nowLocal.ToString('HH:mm')) is outside 09:35-15:15 market confirmation window."
-        exit 0
-    }
-    $WorkflowFile = "confirm_945_alert.yml"
-    $cutoffUtc = [DateTime]::Today.AddHours(9).AddMinutes(0).ToUniversalTime()
+$preSkip = Test-AllowedRunWindow -RunMode $Mode -DtLocal $nowLocal
+if ($preSkip) {
+    Add-Content -Path $LogFile -Value "[$Timestamp] SKIPPED [$Mode]: $preSkip"
+    exit 0
 }
 
 # Wait up to 45s after wake-from-sleep for Wi-Fi / DNS to reach api.github.com before invoking gh
@@ -53,6 +56,21 @@ $Timestamp = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
 if (-not $netReady) {
     Add-Content -Path $LogFile -Value "[$Timestamp] ERROR [$Mode]: Network/DNS unavailable after wake (45s timeout)."
     exit 1
+}
+
+# Re-check clock after Wi-Fi wakes (in case RTC lagged before NTP sync) and set cutoffUtc using fresh today
+$nowSynced = Get-Date
+$postSkip = Test-AllowedRunWindow -RunMode $Mode -DtLocal $nowSynced
+if ($postSkip) {
+    Add-Content -Path $LogFile -Value "[$($nowSynced.ToString('yyyy-MM-dd HH:mm:ss'))] SKIPPED [$Mode] (post-wake sync): $postSkip"
+    exit 0
+}
+if ($Mode -eq "eod_5pm") {
+    $WorkflowFile = "nifty_momentum_alert.yml"
+    $cutoffUtc = [DateTime]::Today.AddHours(15).AddMinutes(30).ToUniversalTime()
+} else {
+    $WorkflowFile = "confirm_945_alert.yml"
+    $cutoffUtc = [DateTime]::Today.AddHours(9).AddMinutes(0).ToUniversalTime()
 }
 
 Add-Content -Path $LogFile -Value "[$Timestamp] Triggering [$Mode] -> $WorkflowFile..."
