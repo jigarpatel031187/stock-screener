@@ -645,8 +645,8 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
             <div class="sr-panel-body" id="sr-f5-formula-drawer">
               <div class="sr-meth-grid">
                 <div class="sr-meth-card">
-                  <h4>⚡ Confirm 1–2M Logic (Top Sector P2/P3 + Stock P3)</h4>
-                  <div class="sr-formula-box">Gate: Stock P3 + Sector P2/P3 (&le;2/Sec, Max 10 Swings) · Track A/B in P1 = 0.5R Watch</div>
+                  <h4>⚡ Confirm 1–2M Logic (Sector P2/P3 + Stock P3 / Track A-B P2)</h4>
+                  <div class="sr-formula-box">Gate: (Stock P3 OR Track A/B P2) + Sector P2/P3 (&le;2/Sec, Max 10 Swings) · Track A/B in P1 = 0.5R Watch</div>
                   <div class="sr-formula-box">Size &amp; Pyramid: 1.25R Common+Dual+Track | 40% Pivot / 45% +1R EMA / 15% Sec RS&gt;100</div>
                   <div class="sr-formula-box">Exit &amp; Runner: 40% T1 (+2R &rarr; 0% Heat) | 35% T2 (+3.5R) | 25% Uncapped 20-EMA Runner | 18D Time-Stop</div>
                   <div class="sr-muted" style="font-size:10.5px;">Never chases &gt;2.5&times;ATR above 20-DMA. EOD 1R SL (3:15 PM) sits 4%–8% below entry; Hard GTT breaker sits 0.5&times;ATR deeper.</div>
@@ -2843,7 +2843,7 @@ def render_tab4_fragments(sector_rotation_data, trade_plan=None, confirm_945=Non
                 <td class="sr-num">${ui.fmtInr(sz.allocInr)}<div class="sr-muted" style="font-size:9.5px;">Risk: ${ui.fmtInr(sz.maxRiskInr)}</div></td>
                 <td><button class="sr-btn" style="padding:2px 7px; font-size:10px;" onclick="event.stopPropagation(); SR.inspectorModal.open('${safeTk}')">Ticket &rarr;</button></td>
               </tr>`;
-            }).join('') : '<tr><td colspan="11" class="sr-muted">No Stock P3 + Sector P2/P3 setups passing caps right now. Check Watchlist.</td></tr>';
+            }).join('') : '<tr><td colspan="11" class="sr-muted">No Stock P3 or Track A/B P2 setups in Sector P2/P3 right now. Check Watchlist.</td></tr>';
             execEngine.updateSummary(list);
             return;
           }

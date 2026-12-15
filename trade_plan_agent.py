@@ -3,7 +3,7 @@ Trade Plan Agent Engine for AntiGravity Smart Money Dual Track Radar.
 
 Combines:
   1. Market Regime & Cap-Tier Budget Allocator (Swing % / Core % / GTT Reserve %)
-  2. Exclusive Confirm 1-2M Gate (Stock P3 + Sector P2/P3, <=2/sector, max 10 active swings)
+  2. Exclusive Confirm 1-2M Gate ((Stock P3 OR Track A/B P2) + Sector P2/P3, <=2/sector, max 10 active swings)
      plus Track A/B in P1 sectors flagged explicitly as 0.5R PILOT WATCH
   3. Confirm 8-12M Gate with Live Yahoo Finance Fundamentals (ROE >= 12%, Sector D/E, Valuation)
      cached with 7-day TTL (data/fundamentals_cache.json) across Stage-2 candidates (~40-65 stocks)
@@ -1271,12 +1271,16 @@ def build_trade_plan_payload(
         confirm_core.append({**t, "coreAction": action})
         core_ticker_set.add(t["ticker"])
 
-    # 2. Confirm 1-2M (Exclusively Stock PHASE_3 + Sector PHASE_2/3, plus Track A/B in P1 Sector as 0.5R WATCH)
+    # 2. Confirm 1-2M ((Stock PHASE_3 OR Track A/B in PHASE_2) within Sector PHASE_2/3, plus Track A/B in P1 Sector as 0.5R WATCH)
     swing_candidates = []
     for t in tickets:
-        if t["stockTier"] == "EXTENDED":
+        if t["stockTier"] == "EXTENDED" or t["sectorTier"] == "EXTENDED":
             continue
-        is_confirmed = (t["stockTier"] == "PHASE_3" and t["sectorTier"] in ("PHASE_3", "PHASE_2"))
+        sec_strong = t["sectorTier"] in ("PHASE_3", "PHASE_2")
+        is_confirmed = sec_strong and (
+            t["stockTier"] == "PHASE_3"
+            or (t.get("signalTag") in ("TRACK A", "TRACK B") and t["stockTier"] == "PHASE_2")
+        )
         is_p1_exception = (
             not is_confirmed
             and t.get("signalTag") in ("TRACK A", "TRACK B")
@@ -1320,7 +1324,9 @@ def build_trade_plan_payload(
             remark = "Defensive Regime — 0.5R Half Size Only"
         else:
             size_mult = 1.0
-            remark = f"Sector {t['sectorTier']} ({t['sectorScore']}) -> Stock P3 ({t['stockScore']}) | RS {t['sectorRsRatio']}"
+            st_short = t["stockTier"].replace("PHASE_", "P")
+            sig_sfx = f" [{t['signalTag']}]" if t.get("signalTag") else ""
+            remark = f"Sector {t['sectorTier']} ({t['sectorScore']}) -> Stock {st_short} ({t['stockScore']}){sig_sfx} | RS {t['sectorRsRatio']}"
 
         if tk in audit["open_symbols"]:
             guard = "ALREADY_OPEN"
