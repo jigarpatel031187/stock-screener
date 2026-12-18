@@ -2,10 +2,12 @@ name: AntiGravity Smart Money Dual Track Radar (Daily 5 PM)
 
 on:
   schedule:
-    # Off-peak fallback cron (11:41 UTC = 5:11 PM IST Mon-Fri) if laptop & cloud webhook missed
-    - cron: '41 11 * * 1-5'
+    # Off-peak crons: primary 11:23 UTC (4:53 PM IST) + backup 11:53 UTC (5:23 PM IST) Mon-Fri;
+    # trade_plan.json's telegram_dispatched_market_date skips duplicate Telegram broadcasts cleanly.
+    - cron: '23 11 * * 1-5'
+    - cron: '53 11 * * 1-5'
   workflow_dispatch: # Triggered on-demand or via Windows 5:01 PM Task Scheduler
-  repository_dispatch: # Triggered via Cloud Scheduler webhook at 5:02 PM IST (works even when laptop is off)
+  repository_dispatch: # Triggered via Cloud Scheduler webhook at 5:01 PM IST (works even when laptop is off)
     types: [daily-alert]
 
 concurrency:
@@ -29,11 +31,13 @@ jobs:
           fi
           IST_MINS=$(TZ=Asia/Kolkata date +'%H %M' | awk '{print ($1 * 60) + $2}')
           echo "Current IST minutes since midnight: $IST_MINS"
-          if [ "$IST_MINS" -ge 935 ]; then
+          # Allow post-close EOD (>= 15:35 IST) AND delayed overnight catch-ups (< 09:00 IST);
+          # only block during live market hours (09:00-15:34 IST, mins 540-934).
+          if [ "$IST_MINS" -ge 935 ] || [ "$IST_MINS" -lt 540 ]; then
             echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
             echo "should_run=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping scheduled EOD run during live market hours (before 15:35 IST)."
+            echo "Skipping delayed scheduled EOD run during live market hours (09:00-15:34 IST)."
           fi
 
       - name: Checkout Code Repository

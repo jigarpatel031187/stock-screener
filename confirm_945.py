@@ -747,22 +747,22 @@ def build_confirm_945_telegram(payload: dict) -> str:
                 if x.get("entryExtPct", 0) > MAX_GAP_CHASE_PCT:
                     return f"`{x['ticker']}` (`{x['entryExtPct']:+.1f}%` >Ref)"
                 return f"`{x['ticker']}` (`{x.get('atrExt', 0):.1f}×ATR` ext)"
-            s_str = ", ".join(_skip_lbl(x) for x in skips[:6])
+            s_str = ", ".join(_skip_lbl(x) for x in skips)
             lines.append(f"⛔ *SKIP CHASE (>2.5% Gap/Ext):* {s_str}")
         if gtts:
-            g_str = ", ".join(f"`{x['ticker']}` (`₹{x['liveCmp']}`)" for x in gtts[:5])
+            g_str = ", ".join(f"`{x['ticker']}` (`₹{x['liveCmp']}`)" for x in gtts)
             lines.append(f"🛑 *WEAK / GTT WATCH:* {g_str}")
         lines.append("")
 
     if waits:
-        w_str = ", ".join(f"`{x['ticker']}` (`₹{x['liveCmp']}/{x['entryRef']}`)" for x in waits[:6])
-        extra_w = f" _(+{len(waits) - 6} more)_" if len(waits) > 6 else ""
+        w_str = ", ".join(f"`{x['ticker']}` (`₹{x['liveCmp']}/{x['entryRef']}`)" for x in waits[:12])
+        extra_w = " · " + ", ".join(f"`{x['ticker']}`" for x in waits[12:]) if len(waits) > 12 else ""
         lines.append(f"⏳ *WAIT PIVOT ({len(waits)}):* {w_str}{extra_w}")
 
     surges = conf.get("coilSurges") or []
     if surges:
-        sg_str = ", ".join(f"`{x['ticker']}` (`{x['dayChgPct']:+.1f}%` · `{x.get('volPace') or '--'}x`)" for x in surges[:4])
-        lines.append(f"🔥 *COIL BREAKOUT SURGES:* {sg_str}")
+        sg_str = ", ".join(f"`{x['ticker']}` (`{x['dayChgPct']:+.1f}%` · `{x.get('volPace') or '--'}x`)" for x in surges[:5])
+        lines.append(f"🔥 *WATCHLIST COIL SURGES (Non-Plan Alerts):* {sg_str}")
 
     lines.append(sep)
     lines.append(f"📌 _{conf.get('openHoldsCount', 0)} open trades holding cleanly · Full EOD Research runs 5:00 PM IST_")

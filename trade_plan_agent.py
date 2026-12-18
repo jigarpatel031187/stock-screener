@@ -1586,9 +1586,23 @@ def build_daily_trade_plan_telegram(
     lines.append(sep)
     if not diff.get("has_prev"):
         lines.append("🔔 *DAILY CHANGES:* _Baseline snapshot initialized today; daily change briefs start next run._")
+        if not is_friday:
+            if commons:
+                c_all = ", ".join(f"`{x['ticker']}`" for x in commons)
+                lines.append(f"🔥 *COMMON IN BOTH ({len(commons)}):* {c_all}")
+            if swings:
+                s_all = ", ".join(f"`{x['ticker']}` ({x.get('stockScore', '')})" for x in swings)
+                lines.append(f"⚡ *CONFIRM 1–2M FULL POOL ({len(swings)}):* {s_all}")
         lines.append("")
     elif diff.get("total_changes", 0) == 0:
         lines.append("🔔 *DAILY CHANGES:* _No additions or exits across any bucket today — stay anchored to current levels._")
+        if not is_friday:
+            if commons:
+                c_all = ", ".join(f"`{x['ticker']}`" for x in commons)
+                lines.append(f"🔥 *COMMON IN BOTH ({len(commons)} Active):* {c_all}")
+            if swings:
+                s_all = ", ".join(f"`{x['ticker']}` ({x.get('stockScore', '')})" for x in swings)
+                lines.append(f"⚡ *CONFIRM 1–2M FULL POOL ({len(swings)} Active):* {s_all}")
         lines.append("")
     else:
         promoted_all = {
@@ -1597,11 +1611,13 @@ def build_daily_trade_plan_telegram(
             for item in (diff.get(bk, {}).get("added") or [])
         }
 
-        # 2A. Common in Both Changes (Top 3 promoted with actionable Buy/SL/T1)
+        # 2A. Common in Both Changes (Top 3 promoted with Buy/SL/T1 + all remaining & carry-overs)
         dc = diff.get("common_dual", {})
         c_add = dc.get("added", [])
         c_rem = dc.get("removed", [])
-        if c_add or c_rem:
+        c_add_set = {x["ticker"] for x in c_add}
+        c_carry = [x for x in commons if x["ticker"] not in c_add_set]
+        if c_add or c_rem or (not is_friday and commons):
             lines.append(f"🔥 *COMMON IN BOTH* (`{len(commons)}` Live · `+{len(c_add)} / -{len(c_rem)}`)")
             if c_add:
                 scored_add = sorted(
@@ -1623,40 +1639,43 @@ def build_daily_trade_plan_telegram(
                     else:
                         lines.append(f"  ➕ `{tk}` · _{_md_safe(item['reason'])}_")
                 if len(scored_add) > 3:
-                    rest = ", ".join(f"`{x['ticker']}`" for x in scored_add[3:8])
-                    extra = f" (+{len(scored_add) - 8} more)" if len(scored_add) > 8 else ""
-                    lines.append(f"  _+{len(scored_add) - 3} more In:_ {rest}{extra}")
+                    rest = ", ".join(f"`{x['ticker']}`" for x in scored_add[3:])
+                    lines.append(f"  ➕ *More In ({len(scored_add) - 3}):* {rest}")
+            if c_carry and not is_friday:
+                carry_str = ", ".join(f"`{x['ticker']}`" for x in c_carry)
+                lines.append(f"  🔄 *Carry-Over:* {carry_str}")
             if c_rem:
                 rem_str = ", ".join(
                     f"`{x['ticker']}`" + (f" ({_compact_exit_tag(x['reason'])})" if _compact_exit_tag(x["reason"]) else "")
-                    for x in c_rem[:5]
+                    for x in c_rem
                 )
-                extra = f" _(+{len(c_rem) - 5} more)_" if len(c_rem) > 5 else ""
-                lines.append(f"  ➖ *Out:* {rem_str}{extra}")
+                lines.append(f"  ➖ *Out:* {rem_str}")
             lines.append("")
 
-        # 2B. Confirm 1-2M Changes (Compact scannable in/out)
+        # 2B. Confirm 1-2M Changes (Complete un-truncated In/Out + Carry-Over so 100% of 9:45 pool is visible)
         ds = diff.get("confirm_swing", {})
         s_add = ds.get("added", [])
         s_rem = ds.get("removed", [])
-        if s_add or s_rem:
+        s_add_set = {x["ticker"] for x in s_add}
+        s_carry = [x for x in swings if x["ticker"] not in s_add_set]
+        if s_add or s_rem or (not is_friday and swings):
             lines.append(f"⚡ *CONFIRM 1–2M* (`{len(swings)}` Live · `+{len(s_add)} / -{len(s_rem)}`)")
             if s_add:
-                # Highlight new setups not already printed in Common top 3
                 s_sorted = sorted(s_add, key=lambda x: (lookup.get(x["ticker"]) or {}).get("stockScore", 0), reverse=True)
                 in_str = ", ".join(
                     f"`{x['ticker']}` ({_short_sec((lookup.get(x['ticker']) or {}).get('sector', ''))} {(lookup.get(x['ticker']) or {}).get('stockScore', '')})"
-                    for x in s_sorted[:5]
+                    for x in s_sorted
                 )
-                extra = f" _(+{len(s_sorted) - 5} more)_" if len(s_sorted) > 5 else ""
-                lines.append(f"  ➕ *In:* {in_str}{extra}")
+                lines.append(f"  ➕ *In ({len(s_sorted)}):* {in_str}")
+            if s_carry and not is_friday:
+                carry_str = ", ".join(f"`{x['ticker']}` ({x.get('stockScore', '')})" for x in s_carry)
+                lines.append(f"  🔄 *Carry-Over ({len(s_carry)}):* {carry_str}")
             if s_rem:
                 out_str = ", ".join(
                     f"`{x['ticker']}`" + (f" ({_compact_exit_tag(x['reason'])})" if _compact_exit_tag(x["reason"]) else "")
-                    for x in s_rem[:5]
+                    for x in s_rem
                 )
-                extra = f" _(+{len(s_rem) - 5} more)_" if len(s_rem) > 5 else ""
-                lines.append(f"  ➖ *Out:* {out_str}{extra}")
+                lines.append(f"  ➖ *Out ({len(s_rem)}):* {out_str}")
             lines.append("")
 
         # 2C. Confirm 8-12M Changes
@@ -1707,7 +1726,7 @@ def build_daily_trade_plan_telegram(
         if not commons:
             lines.append("• _None currently passing both gates simultaneously._")
         else:
-            for s in commons[:8]:
+            for s in commons:
                 sw = s["swing"]
                 lines.append(
                     f"• `{s['ticker']}` (`{s['sizeMult']}R` · SM `{s['stockScore']}` · ROE `{s.get('roePct', '--')}%`)\n"
@@ -1715,8 +1734,8 @@ def build_daily_trade_plan_telegram(
                 )
         lines.append("")
 
-        lines.append(f"⚡ *WEEKLY CONFIRM 1–2M ROSTER ({len(swings)} | Sector P2/P3 + Stock P3)*")
-        for s in swings[:10]:
+        lines.append(f"⚡ *WEEKLY CONFIRM 1–2M ROSTER ({len(swings)} | Sector P2/P3 + Stock P3 / Track A-B P2)*")
+        for s in swings:
             sw = s["swing"]
             w_tag = " `[0.5R WATCH]`" if s.get("isP1Watch") else f" `[{s['guard']}]`"
             lines.append(

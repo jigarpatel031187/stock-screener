@@ -17,23 +17,24 @@ $Settings = New-ScheduledTaskSettingsSet `
     -DontStopIfGoingOnBatteries `
     -StartWhenAvailable `
     -WakeToRun `
-    -ExecutionTimeLimit (New-TimeSpan -Minutes 5) `
+    -ExecutionTimeLimit (New-TimeSpan -Minutes 12) `
     -RestartCount 3 `
     -RestartInterval (New-TimeSpan -Minutes 1)
 
-# Task 1: 5:01 PM IST EOD Research
+# Task 1: 5:01 PM IST EOD Research (with 5:20 PM safety retry trigger)
 $Task5pm = "AntiGravity_Stock_Screener_Daily_5PM"
 $Action5pm = New-ScheduledTaskAction `
     -Execute "powershell.exe" `
     -Argument "-WindowStyle Hidden -ExecutionPolicy Bypass -File `"$RunnerScript`" -Mode eod_5pm" `
     -WorkingDirectory $ScriptDir
 $Trigger5pm = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At 5:01PM
+$Trigger520pm = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At 5:20PM
 Register-ScheduledTask `
     -TaskName $Task5pm `
     -Action $Action5pm `
-    -Trigger $Trigger5pm `
+    -Trigger @($Trigger5pm, $Trigger520pm) `
     -Settings $Settings `
-    -Description "Triggers 5:00 PM EOD Research Screener & Trade Plan silently Mon-Fri (>= 15:45 IST guard)" `
+    -Description "Triggers 5:00 PM EOD Research Screener & Trade Plan silently Mon-Fri (>= 15:45 IST or < 08:45 IST catch-up)" `
     -Force | Out-Null
 
 # Task 2: 9:45 AM IST Trade Confirmation & Money Rotation Check

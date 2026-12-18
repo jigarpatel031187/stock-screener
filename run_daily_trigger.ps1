@@ -15,21 +15,53 @@ if (-not (Test-Path $LogDir)) {
 $LogFile = Join-Path $LogDir "daily_trigger.log"
 function Test-AllowedRunWindow {
     param([string]$RunMode, [DateTime]$DtLocal)
-    if ($DtLocal.DayOfWeek -in @([DayOfWeek]::Saturday, [DayOfWeek]::Sunday)) {
-        return "Weekend ($($DtLocal.DayOfWeek)) catch-up ignored."
-    }
     $mins = ($DtLocal.Hour * 60) + $DtLocal.Minute
     if ($RunMode -eq "eod_5pm") {
-        if ($mins -lt (15 * 60 + 45)) {
-            return "Current time $($DtLocal.ToString('HH:mm')) is before 15:45 post-close EOD research window."
+        # Allow Mon-Fri >= 15:45 IST, plus Tue-Sat < 08:45 IST overnight catch-up for prior evening
+        if ($mins -ge (15 * 60 + 45)) {
+            if ($DtLocal.DayOfWeek -in @([DayOfWeek]::Saturday, [DayOfWeek]::Sunday)) {
+                return "Weekend ($($DtLocal.DayOfWeek)) evening catch-up ignored."
+            }
+            return $null
         }
-    } elseif ($mins -lt (9 * 60 + 35) -or $mins -gt (15 * 60 + 15)) {
-        return "Current time $($DtLocal.ToString('HH:mm')) is outside 09:35-15:15 market confirmation window."
+        if ($mins -lt (8 * 60 + 45)) {
+            if ($DtLocal.DayOfWeek -in @([DayOfWeek]::Sunday, [DayOfWeek]::Monday)) {
+                return "No prior trading evening on $($DtLocal.DayOfWeek) morning."
+            }
+            return $null
+        }
+        return "Current time $($DtLocal.ToString('HH:mm')) is inside market/pre-close window (08:45-15:44)."
+    } else {
+        if ($DtLocal.DayOfWeek -in @([DayOfWeek]::Saturday, [DayOfWeek]::Sunday)) {
+            return "Weekend ($($DtLocal.DayOfWeek)) catch-up ignored."
+        }
+        if ($mins -lt (9 * 60 + 35) -or $mins -gt (15 * 60 + 15)) {
+            return "Current time $($DtLocal.ToString('HH:mm')) is outside 09:35-15:15 market confirmation window."
+        }
+        return $null
     }
-    return $null
+}
+
+function Invoke-GhWithTimeout {
+    param([string]$ExePath, [string[]]$ArgList, [int]$TimeoutSec = 30)
+    $job = Start-Job -ScriptBlock {
+        param($p, $a)
+        $out = (& $p @a 2>&1) | Out-String
+        [PSCustomObject]@{ ExitCode = $LASTEXITCODE; Output = $out }
+    } -ArgumentList $ExePath, $ArgList
+    $done = Wait-Job -Job $job -Timeout $TimeoutSec
+    if (-not $done) {
+        Stop-Job -Job $job -ErrorAction SilentlyContinue
+        Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
+        return [PSCustomObject]@{ ExitCode = 124; Output = "Timed out after ${TimeoutSec}s calling gh." }
+    }
+    $res = Receive-Job -Job $job
+    Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
+    return $res
 }
 
 $Timestamp = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+Add-Content -Path $LogFile -Value "[$Timestamp] STARTED [$Mode] (Host wake/schedule)"
 $nowLocal = Get-Date
 $preSkip = Test-AllowedRunWindow -RunMode $Mode -DtLocal $nowLocal
 if ($preSkip) {
@@ -58,7 +90,7 @@ if (-not $netReady) {
     exit 1
 }
 
-# Re-check clock after Wi-Fi wakes (in case RTC lagged before NTP sync) and set cutoffUtc using fresh today
+# Re-check clock after Wi-Fi wakes (in case RTC lagged before NTP sync) and set cutoffUtc using fresh IST date
 $nowSynced = Get-Date
 $postSkip = Test-AllowedRunWindow -RunMode $Mode -DtLocal $nowSynced
 if ($postSkip) {
@@ -67,7 +99,8 @@ if ($postSkip) {
 }
 if ($Mode -eq "eod_5pm") {
     $WorkflowFile = "nifty_momentum_alert.yml"
-    $cutoffUtc = [DateTime]::Today.AddHours(15).AddMinutes(30).ToUniversalTime()
+    $baseDay = if ($nowSynced.Hour -lt 9) { [DateTime]::Today.AddDays(-1) } else { [DateTime]::Today }
+    $cutoffUtc = $baseDay.AddHours(15).AddMinutes(30).ToUniversalTime()
 } else {
     $WorkflowFile = "confirm_945_alert.yml"
     $cutoffUtc = [DateTime]::Today.AddHours(9).AddMinutes(0).ToUniversalTime()
@@ -83,8 +116,9 @@ if (-not $GhPath) {
 $dispatched = $false
 for ($attempt = 1; $attempt -le 3; $attempt++) {
     try {
-        $recentRaw = (& $GhPath run list --workflow $WorkflowFile -R jigarpatel031187/stock-screener --limit 3 --json createdAt,event,status,conclusion 2>&1) | Out-String
-        if ($LASTEXITCODE -eq 0 -and $recentRaw.Trim().StartsWith("[")) {
+        $listRes = Invoke-GhWithTimeout -ExePath $GhPath -ArgList @("run", "list", "--workflow", $WorkflowFile, "-R", "jigarpatel031187/stock-screener", "--limit", "3", "--json", "createdAt,event,status,conclusion") -TimeoutSec 25
+        $recentRaw = $listRes.Output
+        if ($listRes.ExitCode -eq 0 -and $recentRaw.Trim().StartsWith("[")) {
             $runs = $recentRaw | ConvertFrom-Json
             $alreadyRan = $runs | Where-Object {
                 ([DateTime]::Parse($_.createdAt).ToUniversalTime() -ge $cutoffUtc) -and (
@@ -98,8 +132,9 @@ for ($attempt = 1; $attempt -le 3; $attempt++) {
             }
         }
 
-        $output = (& $GhPath workflow run $WorkflowFile -R jigarpatel031187/stock-screener 2>&1) | Out-String
-        $code = $LASTEXITCODE
+        $runRes = Invoke-GhWithTimeout -ExePath $GhPath -ArgList @("workflow", "run", $WorkflowFile, "-R", "jigarpatel031187/stock-screener") -TimeoutSec 25
+        $output = $runRes.Output
+        $code = $runRes.ExitCode
         $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
         if ($code -eq 0) {
             Add-Content -Path $LogFile -Value "[$ts] SUCCESS [$Mode] (attempt $attempt): Dispatch sent! ($($output.Trim()))"
