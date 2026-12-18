@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 18, 2026 (10:22 PM IST)",
+  "generated_at": "Dec 18, 2026 (10:28 PM IST)",
   "market_date": "2026-12-18",
   "market_weekday": 4,
   "telegram_dispatched_market_date": "2026-12-18",
@@ -14,7 +14,7 @@
       "bodies": [
         {
           "body": "Sun",
-          "lon": 242.549,
+          "lon": 242.553,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
@@ -25,7 +25,7 @@
         },
         {
           "body": "Mars",
-          "lon": 133.218,
+          "lon": 133.219,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
@@ -47,25 +47,25 @@
         },
         {
           "body": "Mercury",
-          "lon": 234.739,
+          "lon": 234.746,
           "signIdx": 7,
           "sign": "Sco",
           "rashi": "Vrishchika",
-          "pos": "24\u00b044' Sco",
+          "pos": "24\u00b045' Sco",
           "nak": "Jyeshtha",
           "motion": "Direct",
           "spd": 1.5542
         },
         {
           "body": "Venus",
-          "lon": 196.751,
+          "lon": 196.755,
           "signIdx": 6,
           "sign": "Lib",
           "rashi": "Tula",
           "pos": "16\u00b045' Lib",
           "nak": "Swati",
           "motion": "Direct",
-          "spd": 0.8777
+          "spd": 0.8778
         },
         {
           "body": "Saturn",
@@ -102,7 +102,7 @@
         }
       ],
       "satDirectEst": null,
-      "regimeNote": "Jupiter (2\u00b044' Leo) & Mars (13\u00b013' Leo) energize BSE fiery growth trines while Mercury (24\u00b044' Sco, Jyeshtha) drives NIFTY rotational flow. Saturn in Meena (13\u00b046' Pis, Direct) & Rahu in Makara (29\u00b019' Cap) enforce quality Stage-2 selectivity."
+      "regimeNote": "Jupiter (2\u00b044' Leo) & Mars (13\u00b013' Leo) energize BSE fiery growth trines while Mercury (24\u00b045' Sco, Jyeshtha) drives NIFTY rotational flow. Saturn in Meena (13\u00b046' Pis, Direct) & Rahu in Makara (29\u00b019' Cap) enforce quality Stage-2 selectivity."
     },
     "seg3": {
       "asOfDate": "2026-12-18",
@@ -115,7 +115,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (24\u00b044' Sco) & Venus (16\u00b045' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (24\u00b045' Sco) & Venus (16\u00b045' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         {
           "key": "Vina",
@@ -153,7 +153,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (24\u00b044' Sco) & Venus (16\u00b045' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (24\u00b045' Sco) & Venus (16\u00b045' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         "Vina": {
           "key": "Vina",
@@ -285,29 +285,6 @@
         "sectorTier": "PHASE_2",
         "stockTier": "PHASE_3",
         "note": "Stale 30d (< +0.5R while Consumer Durables rose) \u2014 exit at market & rotate slot to Confirm 1-2M"
-      },
-      {
-        "symbol": "PGIL",
-        "name": "Pearl Global Industries Ltd.",
-        "track": "Track A",
-        "sector": "Textiles",
-        "status": "T1_HIT",
-        "action": "FREE_ROLL_HOLD",
-        "freeRoll": true,
-        "timeStop": false,
-        "daysHeld": 29,
-        "cmp": 1697.5,
-        "entry": 1338.8,
-        "sl": 1343.5,
-        "t1": 1685.6,
-        "t2": 1859.0,
-        "pnlPct": 26.44,
-        "pnlR": 2.04,
-        "oneRInr": 7500.0,
-        "pnlInr": 15300.0,
-        "sectorTier": "NEUTRAL",
-        "stockTier": "EXTENDED",
-        "note": "Free-Roll (0% Heat, Slot Freed): 40% booked @ T1; hold 35% to T2 \u20b91859, keep 25% uncapped runner"
       },
       {
         "symbol": "TANLA",
@@ -640,19 +617,19 @@
         "action": "HOLD_MONITOR_EOD",
         "freeRoll": false,
         "timeStop": false,
-        "daysHeld": 0,
+        "daysHeld": 1,
         "cmp": 1596.2,
         "entry": 1596.2,
         "sl": 1468.5,
         "t1": 1851.6,
         "t2": 2043.1,
-        "pnlPct": 0.0,
+        "pnlPct": -0.0,
         "pnlR": 0.0,
         "oneRInr": 7500.0,
         "pnlInr": 0.0,
         "sectorTier": "PHASE_2",
         "stockTier": "PHASE_2",
-        "note": "Day 0/18 | Obey 3:15 PM Closing SL < \u20b91468.5"
+        "note": "Day 1/18 | Obey 3:15 PM Closing SL < \u20b91468.5"
       }
     ],
     "closed_actions": [
@@ -899,6 +876,28 @@
         "notes": "Consolidating tightly 5.27% under 20D pivot with volatility contraction (BBW: 19.2th percentile) and extreme dry-up (5D Vol: 0.51x SMA). Mac"
       },
       {
+        "symbol": "PGIL",
+        "name": "Pearl Global Industries Ltd.",
+        "track": "Track A",
+        "sector": "Textiles",
+        "status": "STOPPED_OUT_BE",
+        "detectedDate": "2026-11-06",
+        "exitDate": "2026-11-06",
+        "daysHeld": 29,
+        "cmp": 1697.5,
+        "entry": 1338.8,
+        "sl": 1165.4,
+        "exitPrice": 1333.93,
+        "pnlPct": 10.14,
+        "pnlR": 0.78,
+        "oneRInr": 7500.0,
+        "pnlInr": 5850.0,
+        "isSplitAnomaly": false,
+        "sectorTier": "NEUTRAL",
+        "stockTier": "EXTENDED",
+        "notes": "Cleared 20D pivot \u20b91351.4 with 2.48x volume and strong institutional volume. Strong close in top 10% of day range; outperforming Nifty 500 b"
+      },
+      {
         "symbol": "KMEW",
         "name": "Knowledge Marine & Engineering Works Ltd.",
         "track": "Track B",
@@ -1063,41 +1062,41 @@
       ],
       "raw": {
         "total_signals": 35,
-        "resolved_count": 15,
-        "win_count": 4,
+        "resolved_count": 16,
+        "win_count": 5,
         "loss_count": 11,
-        "win_rate_pct": 26.7,
-        "gross_gains_r": 5.85,
+        "win_rate_pct": 31.2,
+        "gross_gains_r": 6.63,
         "gross_losses_r": 24.57,
-        "realized_net_r": -18.72,
-        "profit_factor": 0.24,
-        "avg_win_pct": 7.83,
+        "realized_net_r": -17.94,
+        "profit_factor": 0.27,
+        "avg_win_pct": 8.29,
         "avg_loss_pct": 9.91,
-        "edge_ratio_pct": 0.79,
-        "avg_win_r": 1.46,
+        "edge_ratio_pct": 0.84,
+        "avg_win_r": 1.33,
         "avg_loss_r": 2.23,
-        "edge_ratio_r": 0.65,
-        "expectancy_r": -1.25,
-        "open_active_count": 15,
-        "open_green_count": 9,
+        "edge_ratio_r": 0.6,
+        "expectancy_r": -1.12,
+        "open_active_count": 14,
+        "open_green_count": 8,
         "open_mtm_r": 2.41,
-        "combined_net_r": -16.31,
-        "realized_return_pct": -14.04,
-        "combined_return_pct": -12.23,
-        "realized_gross_win_inr": 43875.0,
+        "combined_net_r": -15.53,
+        "realized_return_pct": -13.46,
+        "combined_return_pct": -11.65,
+        "realized_gross_win_inr": 49725.0,
         "realized_gross_loss_inr": 184275.0,
-        "realized_pnl_inr": -140400.0,
+        "realized_pnl_inr": -134550.0,
         "open_mtm_pnl_inr": 18075.0,
-        "combined_pnl_inr": -122325.0,
+        "combined_pnl_inr": -116475.0,
         "lifecycle": {
           "active": 14,
-          "t1_hit": 1,
+          "t1_hit": 0,
           "runner_active": 0,
           "pending_trigger": 2,
           "spring_reclaim": 0,
           "t2_hit": 2,
           "runner_exited": 0,
-          "stopped_be": 1,
+          "stopped_be": 2,
           "time_stop_exited": 2,
           "stopped_out": 10,
           "expired": 3
@@ -1105,41 +1104,41 @@
       },
       "clean": {
         "total_signals": 34,
-        "resolved_count": 14,
-        "win_count": 4,
+        "resolved_count": 15,
+        "win_count": 5,
         "loss_count": 10,
-        "win_rate_pct": 28.6,
-        "gross_gains_r": 5.85,
+        "win_rate_pct": 33.3,
+        "gross_gains_r": 6.63,
         "gross_losses_r": 10.08,
-        "realized_net_r": -4.23,
-        "profit_factor": 0.58,
-        "avg_win_pct": 7.83,
+        "realized_net_r": -3.45,
+        "profit_factor": 0.66,
+        "avg_win_pct": 8.29,
         "avg_loss_pct": 5.77,
-        "edge_ratio_pct": 1.36,
-        "avg_win_r": 1.46,
+        "edge_ratio_pct": 1.44,
+        "avg_win_r": 1.33,
         "avg_loss_r": 1.01,
-        "edge_ratio_r": 1.45,
-        "expectancy_r": -0.3,
-        "open_active_count": 15,
-        "open_green_count": 9,
+        "edge_ratio_r": 1.32,
+        "expectancy_r": -0.23,
+        "open_active_count": 14,
+        "open_green_count": 8,
         "open_mtm_r": 2.41,
-        "combined_net_r": -1.82,
-        "realized_return_pct": -3.17,
-        "combined_return_pct": -1.36,
-        "realized_gross_win_inr": 43875.0,
+        "combined_net_r": -1.04,
+        "realized_return_pct": -2.59,
+        "combined_return_pct": -0.78,
+        "realized_gross_win_inr": 49725.0,
         "realized_gross_loss_inr": 75600.0,
-        "realized_pnl_inr": -31725.0,
+        "realized_pnl_inr": -25875.0,
         "open_mtm_pnl_inr": 18075.0,
-        "combined_pnl_inr": -13650.0,
+        "combined_pnl_inr": -7800.0,
         "lifecycle": {
           "active": 14,
-          "t1_hit": 1,
+          "t1_hit": 0,
           "runner_active": 0,
           "pending_trigger": 2,
           "spring_reclaim": 0,
           "t2_hit": 2,
           "runner_exited": 0,
-          "stopped_be": 1,
+          "stopped_be": 2,
           "time_stop_exited": 2,
           "stopped_out": 9,
           "expired": 3
@@ -95390,14 +95389,13 @@
         {
           "ticker": "IGIL",
           "reason": "Closed / Exited ledger watch (was SPRING_RECLAIM)"
-        }
-      ],
-      "status_changed": [
+        },
         {
           "ticker": "PGIL",
-          "reason": "ACTIVE/PYRAMID_+45%_EMA -> T1_HIT/FREE_ROLL_HOLD (Free-Roll (0% Heat, Slot Freed): 40% booked @ T1; hold 35% to T2 \u20b91859, keep 25% uncapped runner)"
+          "reason": "Closed / Exited ledger watch (was ACTIVE)"
         }
-      ]
+      ],
+      "status_changed": []
     },
     "watchlist": {
       "added": [

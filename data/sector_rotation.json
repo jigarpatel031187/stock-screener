@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 18, 2026 (10:22 PM IST)",
+  "generated_at": "Dec 18, 2026 (10:28 PM IST)",
   "market_date": "2026-12-18",
   "market_weekday": 4,
   "benchmark_name": "NIFTY 500",
@@ -45,7 +45,7 @@
       "regime": "DUAL_INST_BUYING",
       "regimeLabel": "FII + DII Buying"
     },
-    "date_label": "Dec 18, 2026 (10:22 PM IST)"
+    "date_label": "Dec 18, 2026 (10:28 PM IST)"
   },
   "universe_nodes": [
     {
