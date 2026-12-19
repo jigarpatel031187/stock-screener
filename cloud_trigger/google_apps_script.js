@@ -37,20 +37,55 @@ function getIstParts_() {
   return { dateStr, dow, hour, minute, mins: hour * 60 + minute };
 }
 
+function fetchWithRetry_(url, options, maxRetries) {
+  const retries = maxRetries || 3;
+  let delayMs = 2000;
+  for (let i = 0; i < retries; i++) {
+    try {
+      return UrlFetchApp.fetch(url, options);
+    } catch (e) {
+      const msg = String(e && e.message ? e.message : e);
+      const transient = /Address unavailable|DNS|Timeout|timed out|Service invoked too many|Unexpected error/i.test(msg);
+      if (transient && i < retries - 1) {
+        Logger.log(`Retry ${i + 1}/${retries - 1} after "${msg}" (${delayMs / 1000}s)...`);
+        Utilities.sleep(delayMs);
+        delayMs *= 2;
+        continue;
+      }
+      throw e;
+    }
+  }
+}
+
+function ghHeaders_(token) {
+  return {
+    "Authorization": "Bearer " + token,
+    "Accept": "application/vnd.github+json",
+    "User-Agent": "AntiGravity-Stock-Screener-AppsScript",
+    "X-GitHub-Api-Version": "2022-11-28"
+  };
+}
+
 function hasRecentActiveOrSuccessRun_(workflowFile, cutoffMs, token) {
   const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${workflowFile}/runs?per_page=5`;
-  const resp = UrlFetchApp.fetch(url, {
-    method: "get",
-    headers: {
-      "Authorization": "Bearer " + token,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28"
-    },
-    muteHttpExceptions: true
-  });
+  let resp;
+  try {
+    resp = fetchWithRetry_(url, {
+      method: "get",
+      headers: ghHeaders_(token),
+      muteHttpExceptions: true
+    }, 3);
+  } catch (e) {
+    Logger.log(`WARN: Could not check recent runs (${e.message}); proceeding to dispatch.`);
+    return false;
+  }
   const code = resp.getResponseCode();
-  if (code !== 200) {
+  if (code === 401 || code === 403 || code === 404) {
     throw new Error(`Check runs failed for ${workflowFile}: HTTP ${code} ${resp.getContentText()}`);
+  }
+  if (code !== 200) {
+    Logger.log(`WARN: Check runs returned HTTP ${code}; proceeding to dispatch.`);
+    return false;
   }
   const data = JSON.parse(resp.getContentText() || "{}");
   const runs = data.workflow_runs || [];
@@ -73,17 +108,13 @@ function dispatchWorkflow_(workflowFile, cutoffHourIst, cutoffMinIst, propKey, d
   }
 
   const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${workflowFile}/dispatches`;
-  const resp = UrlFetchApp.fetch(url, {
+  const resp = fetchWithRetry_(url, {
     method: "post",
     contentType: "application/json",
-    headers: {
-      "Authorization": "Bearer " + token,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28"
-    },
+    headers: ghHeaders_(token),
     payload: JSON.stringify({ ref: GITHUB_BRANCH }),
     muteHttpExceptions: true
-  });
+  }, 3);
   const code = resp.getResponseCode();
   if (code !== 204) {
     throw new Error(`Dispatch failed for ${workflowFile}: HTTP ${code} ${resp.getContentText()}`);
