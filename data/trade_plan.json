@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 22, 2026 (05:06 PM IST)",
+  "generated_at": "Dec 22, 2026 (11:34 PM IST)",
   "market_date": "2026-12-22",
   "market_weekday": 1,
   "telegram_dispatched_market_date": "2026-12-22",
@@ -14,95 +14,95 @@
       "bodies": [
         {
           "body": "Sun",
-          "lon": 246.398,
+          "lon": 246.673,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
-          "pos": "6\u00b024' Sag",
+          "pos": "6\u00b040' Sag",
           "nak": "Mula",
           "motion": "Direct",
           "spd": 1.0185
         },
         {
           "body": "Mars",
-          "lon": 134.078,
+          "lon": 134.135,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
-          "pos": "14\u00b005' Leo",
+          "pos": "14\u00b008' Leo",
           "nak": "P.Phalguni",
           "motion": "Direct",
-          "spd": 0.2059
+          "spd": 0.2034
         },
         {
           "body": "Jupiter",
-          "lon": 122.64,
+          "lon": 122.632,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
           "pos": "2\u00b038' Leo",
           "nak": "Magha",
           "motion": "Retrograde",
-          "spd": -0.0326
+          "spd": -0.0335
         },
         {
           "body": "Mercury",
-          "lon": 240.628,
+          "lon": 241.051,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
-          "pos": "0\u00b038' Sag",
+          "pos": "1\u00b003' Sag",
           "nak": "Mula",
           "motion": "Direct",
-          "spd": 1.565
+          "spd": 1.5659
         },
         {
           "body": "Venus",
-          "lon": 200.129,
+          "lon": 200.377,
           "signIdx": 6,
           "sign": "Lib",
           "rashi": "Tula",
-          "pos": "20\u00b008' Lib",
+          "pos": "20\u00b023' Lib",
           "nak": "Vishakha",
           "motion": "Direct",
-          "spd": 0.92
+          "spd": 0.9228
         },
         {
           "body": "Saturn",
-          "lon": 343.829,
+          "lon": 343.835,
           "signIdx": 11,
           "sign": "Pis",
           "rashi": "Meena",
           "pos": "13\u00b050' Pis",
           "nak": "U.Bhadra",
           "motion": "Direct",
-          "spd": 0.0219
+          "spd": 0.0224
         },
         {
           "body": "Rahu",
-          "lon": 299.112,
+          "lon": 299.097,
           "signIdx": 9,
           "sign": "Cap",
           "rashi": "Makara",
-          "pos": "29\u00b007' Cap",
+          "pos": "29\u00b006' Cap",
           "nak": "Dhanishta",
           "motion": "Mean",
           "spd": -0.053
         },
         {
           "body": "Ketu",
-          "lon": 119.112,
+          "lon": 119.097,
           "signIdx": 3,
           "sign": "Can",
           "rashi": "Karka",
-          "pos": "29\u00b007' Can",
+          "pos": "29\u00b006' Can",
           "nak": "Ashlesha",
           "motion": "Mean",
           "spd": -0.053
         }
       ],
       "satDirectEst": null,
-      "regimeNote": "Jupiter (2\u00b038' Leo) & Mars (14\u00b005' Leo) energize BSE fiery growth trines while Mercury (0\u00b038' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (13\u00b050' Pis, Direct) & Rahu in Makara (29\u00b007' Cap) enforce quality Stage-2 selectivity."
+      "regimeNote": "Jupiter (2\u00b038' Leo) & Mars (14\u00b008' Leo) energize BSE fiery growth trines while Mercury (1\u00b003' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (13\u00b050' Pis, Direct) & Rahu in Makara (29\u00b006' Cap) enforce quality Stage-2 selectivity."
     },
     "seg3": {
       "asOfDate": "2026-12-22",
@@ -115,7 +115,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (0\u00b038' Sag) & Venus (20\u00b008' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (1\u00b003' Sag) & Venus (20\u00b023' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         {
           "key": "Vina",
@@ -153,7 +153,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (0\u00b038' Sag) & Venus (20\u00b008' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (1\u00b003' Sag) & Venus (20\u00b023' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         "Vina": {
           "key": "Vina",
@@ -217,18 +217,18 @@
     }
   },
   "fii_dii_rolling": {
-    "daysCount": 6,
-    "latestDate": "21-Dec-2026",
-    "fii1dCr": -9429.67,
-    "dii1dCr": 7654.64,
-    "fii5dCr": -2533.3,
-    "dii5dCr": 10939.0,
-    "net5dCr": 8405.7,
-    "fii20dCr": 2452.3,
-    "dii20dCr": 14883.4,
-    "net20dCr": 17335.7,
+    "daysCount": 7,
+    "latestDate": "22-Dec-2026",
+    "fii1dCr": -2534.31,
+    "dii1dCr": 3331.44,
+    "fii5dCr": -4623.2,
+    "dii5dCr": 12998.1,
+    "net5dCr": 8374.9,
+    "fii20dCr": -82.0,
+    "dii20dCr": 18214.8,
+    "net20dCr": 18132.8,
     "n5d": 5,
-    "n20d": 6,
+    "n20d": 7,
     "regime": "DII_ABSORBING_FII",
     "regimeLabel": "DII Absorbing FII"
   },
@@ -331,29 +331,6 @@
         "sectorTier": "NEUTRAL",
         "stockTier": "PHASE_1",
         "note": "Day 24/18 | Obey 3:15 PM Closing SL < \u20b97416.5"
-      },
-      {
-        "symbol": "LTTS",
-        "name": "L&T Technology Services Ltd.",
-        "track": "Track B",
-        "sector": "IT",
-        "status": "T1_HIT",
-        "action": "FREE_ROLL_HOLD",
-        "freeRoll": true,
-        "timeStop": false,
-        "daysHeld": 17,
-        "cmp": 4709.8,
-        "entry": 4364.8,
-        "sl": 4364.8,
-        "t1": 4713.2,
-        "t2": 4907.9,
-        "pnlPct": 7.94,
-        "pnlR": 1.99,
-        "oneRInr": 7500.0,
-        "pnlInr": 14925.0,
-        "sectorTier": "PHASE_1",
-        "stockTier": "PHASE_2",
-        "note": "Free-Roll (0% Heat, Slot Freed): 40% booked @ T1; hold 35% to T2 \u20b94908, keep 25% uncapped runner"
       },
       {
         "symbol": "ACUTAAS",
@@ -686,7 +663,7 @@
         "action": "HOLD_MONITOR_EOD",
         "freeRoll": false,
         "timeStop": false,
-        "daysHeld": 0,
+        "daysHeld": 1,
         "cmp": 4443.5,
         "entry": 4443.5,
         "sl": 4088.0,
@@ -698,7 +675,7 @@
         "pnlInr": 0.0,
         "sectorTier": "PHASE_1",
         "stockTier": "PHASE_3",
-        "note": "Day 0/18 | Obey 3:15 PM Closing SL < \u20b94088.0"
+        "note": "Day 1/18 | Obey 3:15 PM Closing SL < \u20b94088.0"
       }
     ],
     "closed_actions": [
@@ -811,6 +788,28 @@
         "sectorTier": "PHASE_2",
         "stockTier": "NEUTRAL",
         "notes": "Cleared 20D pivot \u20b9175.51 with 2.56x volume and strong institutional volume. Strong close in top 44% of day range; outperforming Nifty 500 b"
+      },
+      {
+        "symbol": "LTTS",
+        "name": "L&T Technology Services Ltd.",
+        "track": "Track B",
+        "sector": "IT",
+        "status": "STOPPED_OUT_BE",
+        "detectedDate": "2026-11-25",
+        "exitDate": "2026-11-30",
+        "daysHeld": 17,
+        "cmp": 4709.8,
+        "entry": 4364.8,
+        "sl": 4190.6,
+        "exitPrice": 4321.15,
+        "pnlPct": 2.59,
+        "pnlR": 0.65,
+        "oneRInr": 7500.0,
+        "pnlInr": 4875.0,
+        "isSplitAnomaly": false,
+        "sectorTier": "PHASE_1",
+        "stockTier": "PHASE_2",
+        "notes": "Consolidating tightly 2.87% under 20D pivot with deep historical coil (BBW: 12.5th percentile) and extreme dry-up (5D Vol: 0.59x SMA). Macro"
       },
       {
         "symbol": "TIPSMUSIC",
@@ -1131,41 +1130,41 @@
       ],
       "raw": {
         "total_signals": 37,
-        "resolved_count": 16,
-        "win_count": 5,
+        "resolved_count": 17,
+        "win_count": 6,
         "loss_count": 11,
-        "win_rate_pct": 31.2,
-        "gross_gains_r": 6.63,
+        "win_rate_pct": 35.3,
+        "gross_gains_r": 7.28,
         "gross_losses_r": 24.57,
-        "realized_net_r": -17.94,
-        "profit_factor": 0.27,
-        "avg_win_pct": 8.29,
+        "realized_net_r": -17.29,
+        "profit_factor": 0.3,
+        "avg_win_pct": 7.34,
         "avg_loss_pct": 9.91,
-        "edge_ratio_pct": 0.84,
-        "avg_win_r": 1.33,
+        "edge_ratio_pct": 0.74,
+        "avg_win_r": 1.21,
         "avg_loss_r": 2.23,
-        "edge_ratio_r": 0.6,
-        "expectancy_r": -1.12,
-        "open_active_count": 16,
-        "open_green_count": 8,
+        "edge_ratio_r": 0.54,
+        "expectancy_r": -1.02,
+        "open_active_count": 15,
+        "open_green_count": 7,
         "open_mtm_r": 0.36,
-        "combined_net_r": -17.58,
-        "realized_return_pct": -13.46,
-        "combined_return_pct": -13.18,
-        "realized_gross_win_inr": 49725.0,
+        "combined_net_r": -16.93,
+        "realized_return_pct": -12.97,
+        "combined_return_pct": -12.7,
+        "realized_gross_win_inr": 54600.0,
         "realized_gross_loss_inr": 184275.0,
-        "realized_pnl_inr": -134550.0,
+        "realized_pnl_inr": -129675.0,
         "open_mtm_pnl_inr": 2700.0,
-        "combined_pnl_inr": -131850.0,
+        "combined_pnl_inr": -126975.0,
         "lifecycle": {
           "active": 15,
-          "t1_hit": 1,
+          "t1_hit": 0,
           "runner_active": 0,
           "pending_trigger": 2,
           "spring_reclaim": 1,
           "t2_hit": 2,
           "runner_exited": 0,
-          "stopped_be": 2,
+          "stopped_be": 3,
           "time_stop_exited": 2,
           "stopped_out": 10,
           "expired": 3
@@ -1173,41 +1172,41 @@
       },
       "clean": {
         "total_signals": 36,
-        "resolved_count": 15,
-        "win_count": 5,
+        "resolved_count": 16,
+        "win_count": 6,
         "loss_count": 10,
-        "win_rate_pct": 33.3,
-        "gross_gains_r": 6.63,
+        "win_rate_pct": 37.5,
+        "gross_gains_r": 7.28,
         "gross_losses_r": 10.08,
-        "realized_net_r": -3.45,
-        "profit_factor": 0.66,
-        "avg_win_pct": 8.29,
+        "realized_net_r": -2.8,
+        "profit_factor": 0.72,
+        "avg_win_pct": 7.34,
         "avg_loss_pct": 5.77,
-        "edge_ratio_pct": 1.44,
-        "avg_win_r": 1.33,
+        "edge_ratio_pct": 1.27,
+        "avg_win_r": 1.21,
         "avg_loss_r": 1.01,
-        "edge_ratio_r": 1.32,
-        "expectancy_r": -0.23,
-        "open_active_count": 16,
-        "open_green_count": 8,
+        "edge_ratio_r": 1.2,
+        "expectancy_r": -0.17,
+        "open_active_count": 15,
+        "open_green_count": 7,
         "open_mtm_r": 0.36,
-        "combined_net_r": -3.09,
-        "realized_return_pct": -2.59,
-        "combined_return_pct": -2.32,
-        "realized_gross_win_inr": 49725.0,
+        "combined_net_r": -2.44,
+        "realized_return_pct": -2.1,
+        "combined_return_pct": -1.83,
+        "realized_gross_win_inr": 54600.0,
         "realized_gross_loss_inr": 75600.0,
-        "realized_pnl_inr": -25875.0,
+        "realized_pnl_inr": -21000.0,
         "open_mtm_pnl_inr": 2700.0,
-        "combined_pnl_inr": -23175.0,
+        "combined_pnl_inr": -18300.0,
         "lifecycle": {
           "active": 15,
-          "t1_hit": 1,
+          "t1_hit": 0,
           "runner_active": 0,
           "pending_trigger": 2,
           "spring_reclaim": 1,
           "t2_hit": 2,
           "runner_exited": 0,
-          "stopped_be": 2,
+          "stopped_be": 3,
           "time_stop_exited": 2,
           "stopped_out": 9,
           "expired": 3
@@ -21091,24 +21090,7 @@
         "surgePct": -4.0,
         "days": 25,
         "asOf": "2026-12-22",
-        "bulkDeals": [
-          {
-            "type": "BULK",
-            "side": "BUY",
-            "client": "THAKKAR NILESHKUMAR FARSHURAM HUF",
-            "qty": "842057",
-            "watp": "395.79",
-            "date": "21-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "THAKKAR NILESHKUMAR FARSHURAM HUF",
-            "qty": "2170000",
-            "watp": "376.24",
-            "date": "21-Dec-2026"
-          }
-        ]
+        "bulkDeals": []
       },
       "inst": {
         "status": "Verified",
@@ -30741,152 +30723,7 @@
         "surgePct": -2.2,
         "days": 25,
         "asOf": "2026-12-22",
-        "bulkDeals": [
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "ADITYA BIRLA SUN LIFE MUTUAL FUND",
-            "qty": "210023",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "UTI MUTUAL FUND",
-            "qty": "381824",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "UTI MUTUAL FUND",
-            "qty": "318176",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "SOCIETE GENERALE",
-            "qty": "2000000",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "ADITYA BIRLA SUN LIFE MUTUAL FUND",
-            "qty": "489977",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "AXIS MUTUAL FUND",
-            "qty": "1300000",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "BAJAJ ALLIANZ LIFE INSURANCE COMPANY LIMITED",
-            "qty": "800000",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "EDELWEISS MUTUAL FUND",
-            "qty": "660000",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "GOLDMAN SACHS BANK EUROPE SE",
-            "qty": "500000",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "HDFC MUTUAL FUND",
-            "qty": "700000",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "KOTAK MAHINDRA MUTUAL FUND",
-            "qty": "950000",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "MAX LIFE INSURANCE COMPANY LIMITED",
-            "qty": "1300000",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
-            "qty": "1100000",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
-            "qty": "1147702",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "SBI MUTUAL FUND",
-            "qty": "280000",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "SBI MUTUAL FUND",
-            "qty": "560000",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "LTR FOCUS FUND",
-            "qty": "1177480",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "STEADVIEW CAPITAL MAURITIUS LIMITED",
-            "qty": "11520222",
-            "watp": "710",
-            "date": "18-Dec-2026"
-          }
-        ]
+        "bulkDeals": []
       },
       "inst": {
         "status": "Verified",
@@ -34096,7 +33933,72 @@
         "surgePct": -1.2,
         "days": 25,
         "asOf": "2026-12-22",
-        "bulkDeals": []
+        "bulkDeals": [
+          {
+            "type": "BULK",
+            "side": "BUY",
+            "client": "SBI MUTUAL FUND",
+            "qty": "4403000",
+            "watp": "1614",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "MODERN DIE CASTING LLP",
+            "qty": "1887000",
+            "watp": "1614",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BLOCK",
+            "side": "BUY",
+            "client": "SBI MUTUAL FUND",
+            "qty": "4403000",
+            "watp": "1614",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BLOCK",
+            "side": "SELL",
+            "client": "KRISHNA KUMAR PANT",
+            "qty": "629000",
+            "watp": "1614",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BLOCK",
+            "side": "SELL",
+            "client": "RANJEET SINGH LONIAL",
+            "qty": "629000",
+            "watp": "1614",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BLOCK",
+            "side": "SELL",
+            "client": "SANJIV NARAYAN",
+            "qty": "629000",
+            "watp": "1614",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BLOCK",
+            "side": "SELL",
+            "client": "JASBIR SINGH GUJRAL",
+            "qty": "629000",
+            "watp": "1614",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BLOCK",
+            "side": "SELL",
+            "client": "MODERN DIE CASTING LLP",
+            "qty": "1887000",
+            "watp": "1614",
+            "date": "22-Dec-2026"
+          }
+        ]
       },
       "inst": {
         "status": "Verified",
@@ -39809,16 +39711,7 @@
         "surgePct": 4.5,
         "days": 25,
         "asOf": "2026-12-22",
-        "bulkDeals": [
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "JAINAM BROKING LIMITED",
-            "qty": "633563",
-            "watp": "1441.31",
-            "date": "21-Dec-2026"
-          }
-        ]
+        "bulkDeals": []
       },
       "inst": {
         "status": "Verified",
@@ -43875,24 +43768,7 @@
         "surgePct": -1.2,
         "days": 25,
         "asOf": "2026-12-22",
-        "bulkDeals": [
-          {
-            "type": "BULK",
-            "side": "BUY",
-            "client": "GRAVITON RESEARCH CAPITAL LLP",
-            "qty": "3957162",
-            "watp": "223.4",
-            "date": "21-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "GRAVITON RESEARCH CAPITAL LLP",
-            "qty": "3968962",
-            "watp": "222.9",
-            "date": "21-Dec-2026"
-          }
-        ]
+        "bulkDeals": []
       },
       "inst": {
         "status": "Unverified",
@@ -64516,7 +64392,72 @@
         "surgePct": -7.4,
         "days": 25,
         "asOf": "2026-12-22",
-        "bulkDeals": []
+        "bulkDeals": [
+          {
+            "type": "BULK",
+            "side": "BUY",
+            "client": "QE SECURITIES LLP",
+            "qty": "3463992",
+            "watp": "225.92",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "BUY",
+            "client": "JUMP TRADING FINANCIAL INDIA PRIVATE LIMITED",
+            "qty": "3423528",
+            "watp": "226.75",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "BUY",
+            "client": "MICROCURVES TRADING PRIVATE LIMITED",
+            "qty": "3757380",
+            "watp": "227.36",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "BUY",
+            "client": "ALGOCORE TRADING LLP",
+            "qty": "2933037",
+            "watp": "226.31",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "JUMP TRADING FINANCIAL INDIA PRIVATE LIMITED",
+            "qty": "3423527",
+            "watp": "227.15",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "MICROCURVES TRADING PRIVATE LIMITED",
+            "qty": "3757380",
+            "watp": "227.52",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "ALGOCORE TRADING LLP",
+            "qty": "2933037",
+            "watp": "226.44",
+            "date": "22-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "QE SECURITIES LLP",
+            "qty": "3538488",
+            "watp": "225.94",
+            "date": "22-Dec-2026"
+          }
+        ]
       },
       "inst": {
         "status": "Verified",
@@ -93056,24 +92997,7 @@
         "surgePct": 3.6,
         "days": 25,
         "asOf": "2026-12-22",
-        "bulkDeals": [
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "GQG PARTNERS EMERGING MARKETS EQUITY FUND",
-            "qty": "8539255",
-            "watp": "2183.57",
-            "date": "21-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "GOLDMAN SACHS TRUST II GOLDMAN SACHS GQG PARTNER",
-            "qty": "22154316",
-            "watp": "2183.57",
-            "date": "21-Dec-2026"
-          }
-        ]
+        "bulkDeals": []
       },
       "inst": {
         "status": "Unverified",

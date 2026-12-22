@@ -586,12 +586,12 @@
     "risk_per_share": 174.2,
     "risk_pct": 3.99,
     "be_retest_anchor": 4338.7,
-    "status": "T1_HIT",
-    "exit_date": null,
-    "exit_price": null,
+    "status": "STOPPED_OUT_BE",
+    "exit_date": "2026-11-30",
+    "exit_price": 4321.15,
     "current_price": 4709.8,
-    "pnl_pct": 7.94,
-    "pnl_r": 1.99,
+    "pnl_pct": 2.59,
+    "pnl_r": 0.65,
     "max_price_seen": 4739.4,
     "days_held": 17,
     "notes": "Consolidating tightly 2.87% under 20D pivot with deep historical coil (BBW: 12.5th percentile) and extreme dry-up (5D Vol: 0.59x SMA). Macro trend supported by rising 30W SMA; institutional quality confirmed.",
@@ -1194,8 +1194,10 @@
     "current_price": 4443.5,
     "pnl_pct": 0.0,
     "pnl_r": 0.0,
-    "max_price_seen": 4443.5,
-    "days_held": 0,
-    "notes": "Cleared 20D pivot \u20b94394.8 with 2.02x volume and strong institutional volume. Strong close in top 10% of day range; outperforming Nifty 500 by +29.0% over 3M."
+    "max_price_seen": 4467.6,
+    "days_held": 1,
+    "notes": "Cleared 20D pivot \u20b94394.8 with 2.02x volume and strong institutional volume. Strong close in top 10% of day range; outperforming Nifty 500 by +29.0% over 3M.",
+    "latest_ema20": 4197.84,
+    "latest_dma50": 3868.09
   }
 ]
