@@ -1227,8 +1227,10 @@
     "current_price": 2580.5,
     "pnl_pct": 0.0,
     "pnl_r": 0.0,
-    "max_price_seen": 2580.5,
-    "days_held": 0,
-    "notes": "Cleared 20D pivot \u20b92537.8 with 2.46x volume and strong institutional volume. Strong close in top 10% of day range; outperforming Nifty 500 by +17.3% over 3M."
+    "max_price_seen": 2598.0,
+    "days_held": 1,
+    "notes": "Cleared 20D pivot \u20b92537.8 with 2.46x volume and strong institutional volume. Strong close in top 10% of day range; outperforming Nifty 500 by +17.3% over 3M.",
+    "latest_ema20": 2404.03,
+    "latest_dma50": 2221.83
   }
 ]

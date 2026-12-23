@@ -1,2935 +1,5 @@
 {
   "by_date": {
-    "2026-11-18": {
-      "360ONE": {
-        "deliv_pct": 61.58,
-        "deliv_cr": 108.97
-      },
-      "AADHARHFC": {
-        "deliv_pct": 61.63,
-        "deliv_cr": 2.72
-      },
-      "AARTIIND": {
-        "deliv_pct": 49.26,
-        "deliv_cr": 6.34
-      },
-      "AARTIPHARM": {
-        "deliv_pct": 44.73,
-        "deliv_cr": 26.14
-      },
-      "AAVAS": {
-        "deliv_pct": 64.54,
-        "deliv_cr": 15.2
-      },
-      "ABB": {
-        "deliv_pct": 50.09,
-        "deliv_cr": 148.76
-      },
-      "ABBOTINDIA": {
-        "deliv_pct": 60.37,
-        "deliv_cr": 10.15
-      },
-      "ABCAPITAL": {
-        "deliv_pct": 37.5,
-        "deliv_cr": 37.62
-      },
-      "ABDL": {
-        "deliv_pct": 46.11,
-        "deliv_cr": 22.23
-      },
-      "ABFRL": {
-        "deliv_pct": 57.58,
-        "deliv_cr": 12.37
-      },
-      "ABLBL": {
-        "deliv_pct": 57.08,
-        "deliv_cr": 1.91
-      },
-      "ABREL": {
-        "deliv_pct": 38.69,
-        "deliv_cr": 8.7
-      },
-      "ABSLAMC": {
-        "deliv_pct": 47.94,
-        "deliv_cr": 5.15
-      },
-      "ACC": {
-        "deliv_pct": 39.58,
-        "deliv_cr": 6.32
-      },
-      "ACE": {
-        "deliv_pct": 51.01,
-        "deliv_cr": 14.27
-      },
-      "ACI": {
-        "deliv_pct": 55.25,
-        "deliv_cr": 1.94
-      },
-      "ACMESOLAR": {
-        "deliv_pct": 29.83,
-        "deliv_cr": 13.22
-      },
-      "ACUTAAS": {
-        "deliv_pct": 53.82,
-        "deliv_cr": 52.42
-      },
-      "ADANIENSOL": {
-        "deliv_pct": 44.17,
-        "deliv_cr": 218.12
-      },
-      "ADANIENT": {
-        "deliv_pct": 29.79,
-        "deliv_cr": 111.53
-      },
-      "ADANIGREEN": {
-        "deliv_pct": 43.74,
-        "deliv_cr": 143.34
-      },
-      "ADANIPORTS": {
-        "deliv_pct": 50.63,
-        "deliv_cr": 80.36
-      },
-      "ADANIPOWER": {
-        "deliv_pct": 37.28,
-        "deliv_cr": 100.0
-      },
-      "ADVENZYMES": {
-        "deliv_pct": 59.65,
-        "deliv_cr": 2.86
-      },
-      "AEGISLOG": {
-        "deliv_pct": 45.87,
-        "deliv_cr": 22.61
-      },
-      "AEGISVOPAK": {
-        "deliv_pct": 44.7,
-        "deliv_cr": 3.24
-      },
-      "AEQUS": {
-        "deliv_pct": 39.11,
-        "deliv_cr": 20.77
-      },
-      "AEROFLEX": {
-        "deliv_pct": 23.62,
-        "deliv_cr": 18.05
-      },
-      "AETHER": {
-        "deliv_pct": 37.29,
-        "deliv_cr": 10.98
-      },
-      "AFCONS": {
-        "deliv_pct": 39.32,
-        "deliv_cr": 4.6
-      },
-      "AFFLE": {
-        "deliv_pct": 43.46,
-        "deliv_cr": 5.24
-      },
-      "AIAENG": {
-        "deliv_pct": 73.51,
-        "deliv_cr": 49.35
-      },
-      "AIIL": {
-        "deliv_pct": 40.82,
-        "deliv_cr": 1.15
-      },
-      "AJANTPHARM": {
-        "deliv_pct": 55.9,
-        "deliv_cr": 15.77
-      },
-      "AKUMS": {
-        "deliv_pct": 47.57,
-        "deliv_cr": 4.8
-      },
-      "ALKEM": {
-        "deliv_pct": 49.82,
-        "deliv_cr": 21.39
-      },
-      "ALKYLAMINE": {
-        "deliv_pct": 47.96,
-        "deliv_cr": 1.94
-      },
-      "AMAGI": {
-        "deliv_pct": 48.53,
-        "deliv_cr": 4.08
-      },
-      "AMBER": {
-        "deliv_pct": 32.92,
-        "deliv_cr": 47.25
-      },
-      "AMBUJACEM": {
-        "deliv_pct": 50.06,
-        "deliv_cr": 34.28
-      },
-      "ANANDRATHI": {
-        "deliv_pct": 53.59,
-        "deliv_cr": 19.1
-      },
-      "ANANTRAJ": {
-        "deliv_pct": 40.9,
-        "deliv_cr": 14.32
-      },
-      "ANGELONE": {
-        "deliv_pct": 12.11,
-        "deliv_cr": 108.26
-      },
-      "ANTHEM": {
-        "deliv_pct": 62.03,
-        "deliv_cr": 16.58
-      },
-      "ANURAS": {
-        "deliv_pct": 35.04,
-        "deliv_cr": 18.7
-      },
-      "APARINDS": {
-        "deliv_pct": 38.67,
-        "deliv_cr": 40.38
-      },
-      "APLAPOLLO": {
-        "deliv_pct": 46.28,
-        "deliv_cr": 26.79
-      },
-      "APOLLO": {
-        "deliv_pct": 28.8,
-        "deliv_cr": 118.19
-      },
-      "APOLLOHOSP": {
-        "deliv_pct": 44.46,
-        "deliv_cr": 200.33
-      },
-      "APOLLOTYRE": {
-        "deliv_pct": 52.51,
-        "deliv_cr": 13.77
-      },
-      "APTUS": {
-        "deliv_pct": 41.98,
-        "deliv_cr": 23.06
-      },
-      "ARE&M": {
-        "deliv_pct": 31.26,
-        "deliv_cr": 5.91
-      },
-      "ARVIND": {
-        "deliv_pct": 52.44,
-        "deliv_cr": 13.9
-      },
-      "ARVINDFASN": {
-        "deliv_pct": 42.7,
-        "deliv_cr": 3.47
-      },
-      "ASAHIINDIA": {
-        "deliv_pct": 49.64,
-        "deliv_cr": 11.16
-      },
-      "ASHAPURMIN": {
-        "deliv_pct": 57.26,
-        "deliv_cr": 6.44
-      },
-      "ASHOKA": {
-        "deliv_pct": 3.9,
-        "deliv_cr": 17.06
-      },
-      "ASHOKLEY": {
-        "deliv_pct": 26.74,
-        "deliv_cr": 140.37
-      },
-      "ASIANPAINT": {
-        "deliv_pct": 54.5,
-        "deliv_cr": 104.45
-      },
-      "ASTERDM": {
-        "deliv_pct": 61.98,
-        "deliv_cr": 39.24
-      },
-      "ASTRAL": {
-        "deliv_pct": 45.63,
-        "deliv_cr": 14.21
-      },
-      "ASTRAMICRO": {
-        "deliv_pct": 44.46,
-        "deliv_cr": 16.67
-      },
-      "ATGL": {
-        "deliv_pct": 40.96,
-        "deliv_cr": 9.87
-      },
-      "ATHERENERG": {
-        "deliv_pct": 25.98,
-        "deliv_cr": 68.09
-      },
-      "ATLANTAELE": {
-        "deliv_pct": 46.08,
-        "deliv_cr": 2.66
-      },
-      "ATUL": {
-        "deliv_pct": 48.4,
-        "deliv_cr": 6.61
-      },
-      "AUBANK": {
-        "deliv_pct": 59.47,
-        "deliv_cr": 84.1
-      },
-      "AURIONPRO": {
-        "deliv_pct": 48.5,
-        "deliv_cr": 2.16
-      },
-      "AUROPHARMA": {
-        "deliv_pct": 59.67,
-        "deliv_cr": 127.78
-      },
-      "AVALON": {
-        "deliv_pct": 50.78,
-        "deliv_cr": 37.58
-      },
-      "AVANTIFEED": {
-        "deliv_pct": 40.02,
-        "deliv_cr": 4.74
-      },
-      "AVL": {
-        "deliv_pct": 45.41,
-        "deliv_cr": 1.57
-      },
-      "AWL": {
-        "deliv_pct": 40.54,
-        "deliv_cr": 17.94
-      },
-      "AXISBANK": {
-        "deliv_pct": 65.4,
-        "deliv_cr": 587.03
-      },
-      "AXISCADES": {
-        "deliv_pct": 57.12,
-        "deliv_cr": 22.7
-      },
-      "AZAD": {
-        "deliv_pct": 60.7,
-        "deliv_cr": 842.4
-      },
-      "BAJAJ-AUTO": {
-        "deliv_pct": 59.14,
-        "deliv_cr": 238.79
-      },
-      "BAJAJCON": {
-        "deliv_pct": 48.77,
-        "deliv_cr": 9.46
-      },
-      "BAJAJFINSV": {
-        "deliv_pct": 58.16,
-        "deliv_cr": 117.91
-      },
-      "BAJAJHFL": {
-        "deliv_pct": 53.75,
-        "deliv_cr": 11.26
-      },
-      "BAJAJHLDNG": {
-        "deliv_pct": 47.7,
-        "deliv_cr": 8.65
-      },
-      "BAJFINANCE": {
-        "deliv_pct": 63.45,
-        "deliv_cr": 633.59
-      },
-      "BALAMINES": {
-        "deliv_pct": 35.5,
-        "deliv_cr": 4.98
-      },
-      "BALKRISIND": {
-        "deliv_pct": 58.07,
-        "deliv_cr": 8.66
-      },
-      "BALRAMCHIN": {
-        "deliv_pct": 42.15,
-        "deliv_cr": 6.73
-      },
-      "BALUFORGE": {
-        "deliv_pct": 46.36,
-        "deliv_cr": 54.15
-      },
-      "BANCOINDIA": {
-        "deliv_pct": 37.83,
-        "deliv_cr": 10.39
-      },
-      "BANDHANBNK": {
-        "deliv_pct": 44.42,
-        "deliv_cr": 37.06
-      },
-      "BANKBARODA": {
-        "deliv_pct": 55.25,
-        "deliv_cr": 142.32
-      },
-      "BANKINDIA": {
-        "deliv_pct": 50.6,
-        "deliv_cr": 100.15
-      },
-      "BATAINDIA": {
-        "deliv_pct": 45.68,
-        "deliv_cr": 1.83
-      },
-      "BBOX": {
-        "deliv_pct": 33.47,
-        "deliv_cr": 19.89
-      },
-      "BDL": {
-        "deliv_pct": 28.73,
-        "deliv_cr": 23.81
-      },
-      "BECTORFOOD": {
-        "deliv_pct": 41.59,
-        "deliv_cr": 5.12
-      },
-      "BEL": {
-        "deliv_pct": 53.11,
-        "deliv_cr": 139.66
-      },
-      "BELRISE": {
-        "deliv_pct": 30.05,
-        "deliv_cr": 32.72
-      },
-      "BEML": {
-        "deliv_pct": 40.9,
-        "deliv_cr": 10.39
-      },
-      "BERGEPAINT": {
-        "deliv_pct": 74.47,
-        "deliv_cr": 20.88
-      },
-      "BHARATCOAL": {
-        "deliv_pct": 38.88,
-        "deliv_cr": 2.7
-      },
-      "BHARATFORG": {
-        "deliv_pct": 48.61,
-        "deliv_cr": 58.61
-      },
-      "BHARTIARTL": {
-        "deliv_pct": 66.77,
-        "deliv_cr": 567.28
-      },
-      "BHARTIHEXA": {
-        "deliv_pct": 52.08,
-        "deliv_cr": 5.06
-      },
-      "BHEL": {
-        "deliv_pct": 45.05,
-        "deliv_cr": 124.15
-      },
-      "BIOCON": {
-        "deliv_pct": 38.18,
-        "deliv_cr": 47.61
-      },
-      "BIRLACORPN": {
-        "deliv_pct": 62.91,
-        "deliv_cr": 1.52
-      },
-      "BLACKBUCK": {
-        "deliv_pct": 66.2,
-        "deliv_cr": 28.8
-      },
-      "BLS": {
-        "deliv_pct": 43.68,
-        "deliv_cr": 4.63
-      },
-      "BLUEJET": {
-        "deliv_pct": 54.17,
-        "deliv_cr": 7.11
-      },
-      "BLUESTARCO": {
-        "deliv_pct": 48.13,
-        "deliv_cr": 30.66
-      },
-      "BLUESTONE": {
-        "deliv_pct": 51.16,
-        "deliv_cr": 10.65
-      },
-      "BORORENEW": {
-        "deliv_pct": 51.41,
-        "deliv_cr": 10.67
-      },
-      "BOSCHLTD": {
-        "deliv_pct": 50.77,
-        "deliv_cr": 38.39
-      },
-      "BPCL": {
-        "deliv_pct": 51.28,
-        "deliv_cr": 87.04
-      },
-      "BRIGADE": {
-        "deliv_pct": 33.38,
-        "deliv_cr": 5.58
-      },
-      "BRITANNIA": {
-        "deliv_pct": 55.4,
-        "deliv_cr": 56.69
-      },
-      "BSE": {
-        "deliv_pct": 22.23,
-        "deliv_cr": 369.14
-      },
-      "BSOFT": {
-        "deliv_pct": 37.44,
-        "deliv_cr": 13.9
-      },
-      "CAMPUS": {
-        "deliv_pct": 43.51,
-        "deliv_cr": 0.64
-      },
-      "CAMS": {
-        "deliv_pct": 50.61,
-        "deliv_cr": 55.04
-      },
-      "CANBK": {
-        "deliv_pct": 47.56,
-        "deliv_cr": 144.14
-      },
-      "CANFINHOME": {
-        "deliv_pct": 39.61,
-        "deliv_cr": 2.34
-      },
-      "CANHLIFE": {
-        "deliv_pct": 43.93,
-        "deliv_cr": 1.61
-      },
-      "CAPILLARY": {
-        "deliv_pct": 48.08,
-        "deliv_cr": 3.7
-      },
-      "CAPLIPOINT": {
-        "deliv_pct": 26.18,
-        "deliv_cr": 38.77
-      },
-      "CARBORUNIV": {
-        "deliv_pct": 54.28,
-        "deliv_cr": 18.84
-      },
-      "CARTRADE": {
-        "deliv_pct": 29.06,
-        "deliv_cr": 9.02
-      },
-      "CASTROLIND": {
-        "deliv_pct": 67.11,
-        "deliv_cr": 22.3
-      },
-      "CCL": {
-        "deliv_pct": 57.58,
-        "deliv_cr": 19.78
-      },
-      "CDSL": {
-        "deliv_pct": 28.03,
-        "deliv_cr": 86.99
-      },
-      "CEATLTD": {
-        "deliv_pct": 46.86,
-        "deliv_cr": 4.44
-      },
-      "CEIGALL": {
-        "deliv_pct": 59.22,
-        "deliv_cr": 2.15
-      },
-      "CELLO": {
-        "deliv_pct": 31.82,
-        "deliv_cr": 0.94
-      },
-      "CEMPRO": {
-        "deliv_pct": 59.83,
-        "deliv_cr": 54.28
-      },
-      "CENTRALBK": {
-        "deliv_pct": 41.49,
-        "deliv_cr": 10.25
-      },
-      "CENTUM": {
-        "deliv_pct": 39.81,
-        "deliv_cr": 11.18
-      },
-      "CERA": {
-        "deliv_pct": 44.6,
-        "deliv_cr": 1.94
-      },
-      "CESC": {
-        "deliv_pct": 52.61,
-        "deliv_cr": 14.31
-      },
-      "CGCL": {
-        "deliv_pct": 13.36,
-        "deliv_cr": 14.21
-      },
-      "CGPOWER": {
-        "deliv_pct": 54.83,
-        "deliv_cr": 144.51
-      },
-      "CHALET": {
-        "deliv_pct": 51.13,
-        "deliv_cr": 1.15
-      },
-      "CHAMBLFERT": {
-        "deliv_pct": 41.64,
-        "deliv_cr": 3.32
-      },
-      "CHENNPETRO": {
-        "deliv_pct": 26.32,
-        "deliv_cr": 35.5
-      },
-      "CHOICEIN": {
-        "deliv_pct": 25.84,
-        "deliv_cr": 8.11
-      },
-      "CHOLAFIN": {
-        "deliv_pct": 53.55,
-        "deliv_cr": 124.46
-      },
-      "CHOLAHLDNG": {
-        "deliv_pct": 48.21,
-        "deliv_cr": 9.05
-      },
-      "CIEINDIA": {
-        "deliv_pct": 47.19,
-        "deliv_cr": 3.32
-      },
-      "CIPLA": {
-        "deliv_pct": 33.26,
-        "deliv_cr": 137.11
-      },
-      "CLEAN": {
-        "deliv_pct": 47.93,
-        "deliv_cr": 4.19
-      },
-      "CMSINFO": {
-        "deliv_pct": 59.28,
-        "deliv_cr": 6.76
-      },
-      "COALINDIA": {
-        "deliv_pct": 59.67,
-        "deliv_cr": 138.15
-      },
-      "COCHINSHIP": {
-        "deliv_pct": 32.4,
-        "deliv_cr": 32.39
-      },
-      "COFORGE": {
-        "deliv_pct": 66.84,
-        "deliv_cr": 353.39
-      },
-      "COHANCE": {
-        "deliv_pct": 32.91,
-        "deliv_cr": 3.75
-      },
-      "COLPAL": {
-        "deliv_pct": 37.99,
-        "deliv_cr": 14.64
-      },
-      "CONCOR": {
-        "deliv_pct": 45.85,
-        "deliv_cr": 11.13
-      },
-      "CONCORDBIO": {
-        "deliv_pct": 62.28,
-        "deliv_cr": 19.93
-      },
-      "COROMANDEL": {
-        "deliv_pct": 60.9,
-        "deliv_cr": 8.75
-      },
-      "CPPLUS": {
-        "deliv_pct": 51.3,
-        "deliv_cr": 28.23
-      },
-      "CRAFTSMAN": {
-        "deliv_pct": 50.33,
-        "deliv_cr": 20.52
-      },
-      "CRAMC": {
-        "deliv_pct": 44.61,
-        "deliv_cr": 1.32
-      },
-      "CREDITACC": {
-        "deliv_pct": 39.69,
-        "deliv_cr": 23.23
-      },
-      "CRISIL": {
-        "deliv_pct": 61.55,
-        "deliv_cr": 5.56
-      },
-      "CROMPTON": {
-        "deliv_pct": 38.99,
-        "deliv_cr": 16.64
-      },
-      "CSBBANK": {
-        "deliv_pct": 36.36,
-        "deliv_cr": 15.02
-      },
-      "CUB": {
-        "deliv_pct": 47.37,
-        "deliv_cr": 30.22
-      },
-      "CUMMINSIND": {
-        "deliv_pct": 66.21,
-        "deliv_cr": 347.14
-      },
-      "CUPID": {
-        "deliv_pct": 30.04,
-        "deliv_cr": 75.35
-      },
-      "CYIENT": {
-        "deliv_pct": 52.99,
-        "deliv_cr": 15.28
-      },
-      "DABUR": {
-        "deliv_pct": 52.05,
-        "deliv_cr": 15.74
-      },
-      "DALBHARAT": {
-        "deliv_pct": 51.96,
-        "deliv_cr": 2.56
-      },
-      "DATAMATICS": {
-        "deliv_pct": 57.06,
-        "deliv_cr": 0.71
-      },
-      "DATAPATTNS": {
-        "deliv_pct": 22.37,
-        "deliv_cr": 23.35
-      },
-      "DBL": {
-        "deliv_pct": 55.56,
-        "deliv_cr": 2.83
-      },
-      "DBREALTY": {
-        "deliv_pct": 52.8,
-        "deliv_cr": 2.58
-      },
-      "DCBBANK": {
-        "deliv_pct": 35.97,
-        "deliv_cr": 7.48
-      },
-      "DEEPAKFERT": {
-        "deliv_pct": 22.92,
-        "deliv_cr": 40.28
-      },
-      "DEEPAKNTR": {
-        "deliv_pct": 43.89,
-        "deliv_cr": 19.11
-      },
-      "DELHIVERY": {
-        "deliv_pct": 56.73,
-        "deliv_cr": 86.21
-      },
-      "DEVYANI": {
-        "deliv_pct": 64.39,
-        "deliv_cr": 6.02
-      },
-      "DIACABS": {
-        "deliv_pct": 54.44,
-        "deliv_cr": 16.71
-      },
-      "DIVISLAB": {
-        "deliv_pct": 54.92,
-        "deliv_cr": 286.98
-      },
-      "DIXON": {
-        "deliv_pct": 35.07,
-        "deliv_cr": 114.16
-      },
-      "DLF": {
-        "deliv_pct": 41.09,
-        "deliv_cr": 50.9
-      },
-      "DMART": {
-        "deliv_pct": 56.36,
-        "deliv_cr": 35.65
-      },
-      "DOMS": {
-        "deliv_pct": 53.13,
-        "deliv_cr": 1.05
-      },
-      "DRREDDY": {
-        "deliv_pct": 44.96,
-        "deliv_cr": 79.9
-      },
-      "DYNAMATECH": {
-        "deliv_pct": 31.94,
-        "deliv_cr": 9.45
-      },
-      "E2E": {
-        "deliv_pct": 43.39,
-        "deliv_cr": 43.75
-      },
-      "EBGNG": {
-        "deliv_pct": 43.33,
-        "deliv_cr": 9.38
-      },
-      "ECLERX": {
-        "deliv_pct": 54.05,
-        "deliv_cr": 14.54
-      },
-      "EDELWEISS": {
-        "deliv_pct": 37.3,
-        "deliv_cr": 11.46
-      },
-      "EICHERMOT": {
-        "deliv_pct": 57.39,
-        "deliv_cr": 231.4
-      },
-      "EIDPARRY": {
-        "deliv_pct": 51.12,
-        "deliv_cr": 6.3
-      },
-      "EIEL": {
-        "deliv_pct": 47.26,
-        "deliv_cr": 2.29
-      },
-      "EIHOTEL": {
-        "deliv_pct": 31.4,
-        "deliv_cr": 5.43
-      },
-      "ELECON": {
-        "deliv_pct": 56.58,
-        "deliv_cr": 13.04
-      },
-      "ELECTCAST": {
-        "deliv_pct": 51.65,
-        "deliv_cr": 3.82
-      },
-      "ELGIEQUIP": {
-        "deliv_pct": 40.87,
-        "deliv_cr": 4.9
-      },
-      "ELLEN": {
-        "deliv_pct": 49.13,
-        "deliv_cr": 2.69
-      },
-      "EMAMILTD": {
-        "deliv_pct": 58.8,
-        "deliv_cr": 5.84
-      },
-      "EMBDL": {
-        "deliv_pct": 40.06,
-        "deliv_cr": 4.44
-      },
-      "EMCURE": {
-        "deliv_pct": 45.8,
-        "deliv_cr": 27.38
-      },
-      "EMIL": {
-        "deliv_pct": 34.95,
-        "deliv_cr": 5.57
-      },
-      "EMMVEE": {
-        "deliv_pct": 42.05,
-        "deliv_cr": 11.46
-      },
-      "ENDURANCE": {
-        "deliv_pct": 52.44,
-        "deliv_cr": 4.1
-      },
-      "ENGINERSIN": {
-        "deliv_pct": 38.5,
-        "deliv_cr": 38.62
-      },
-      "ENRIN": {
-        "deliv_pct": 34.23,
-        "deliv_cr": 45.89
-      },
-      "ENTERO": {
-        "deliv_pct": 38.95,
-        "deliv_cr": 6.42
-      },
-      "EPL": {
-        "deliv_pct": 46.29,
-        "deliv_cr": 6.19
-      },
-      "EQUITASBNK": {
-        "deliv_pct": 55.04,
-        "deliv_cr": 17.76
-      },
-      "ERIS": {
-        "deliv_pct": 40.45,
-        "deliv_cr": 11.09
-      },
-      "ESCORTS": {
-        "deliv_pct": 48.67,
-        "deliv_cr": 8.05
-      },
-      "ETERNAL": {
-        "deliv_pct": 50.89,
-        "deliv_cr": 271.34
-      },
-      "EXIDEIND": {
-        "deliv_pct": 43.66,
-        "deliv_cr": 82.98
-      },
-      "FACT": {
-        "deliv_pct": 31.98,
-        "deliv_cr": 1.8
-      },
-      "FEDERALBNK": {
-        "deliv_pct": 53.51,
-        "deliv_cr": 110.54
-      },
-      "FEDFINA": {
-        "deliv_pct": 59.42,
-        "deliv_cr": 12.12
-      },
-      "FIEMIND": {
-        "deliv_pct": 43.46,
-        "deliv_cr": 6.63
-      },
-      "FINCABLES": {
-        "deliv_pct": 45.91,
-        "deliv_cr": 42.42
-      },
-      "FINPIPE": {
-        "deliv_pct": 50.58,
-        "deliv_cr": 3.68
-      },
-      "FIRSTCRY": {
-        "deliv_pct": 5.2,
-        "deliv_cr": 23.35
-      },
-      "FIVESTAR": {
-        "deliv_pct": 38.28,
-        "deliv_cr": 10.38
-      },
-      "FLUOROCHEM": {
-        "deliv_pct": 58.66,
-        "deliv_cr": 30.13
-      },
-      "FORCEMOT": {
-        "deliv_pct": 31.23,
-        "deliv_cr": 37.02
-      },
-      "FORTIS": {
-        "deliv_pct": 61.64,
-        "deliv_cr": 70.78
-      },
-      "FRACTAL": {
-        "deliv_pct": 45.99,
-        "deliv_cr": 8.6
-      },
-      "FSL": {
-        "deliv_pct": 53.24,
-        "deliv_cr": 12.3
-      },
-      "GABRIEL": {
-        "deliv_pct": 35.9,
-        "deliv_cr": 7.0
-      },
-      "GAEL": {
-        "deliv_pct": 51.2,
-        "deliv_cr": 1.89
-      },
-      "GAIL": {
-        "deliv_pct": 46.86,
-        "deliv_cr": 128.38
-      },
-      "GALLANTT": {
-        "deliv_pct": 33.83,
-        "deliv_cr": 3.25
-      },
-      "GENUSPOWER": {
-        "deliv_pct": 56.2,
-        "deliv_cr": 21.17
-      },
-      "GESHIP": {
-        "deliv_pct": 52.27,
-        "deliv_cr": 52.35
-      },
-      "GICRE": {
-        "deliv_pct": 55.56,
-        "deliv_cr": 7.62
-      },
-      "GILLETTE": {
-        "deliv_pct": 49.92,
-        "deliv_cr": 6.91
-      },
-      "GLAND": {
-        "deliv_pct": 52.86,
-        "deliv_cr": 42.01
-      },
-      "GLAXO": {
-        "deliv_pct": 58.87,
-        "deliv_cr": 13.64
-      },
-      "GLENMARK": {
-        "deliv_pct": 28.61,
-        "deliv_cr": 82.4
-      },
-      "GMDCLTD": {
-        "deliv_pct": 38.76,
-        "deliv_cr": 7.4
-      },
-      "GMRAIRPORT": {
-        "deliv_pct": 56.38,
-        "deliv_cr": 113.12
-      },
-      "GMRP&UI": {
-        "deliv_pct": 52.42,
-        "deliv_cr": 2.72
-      },
-      "GNFC": {
-        "deliv_pct": 56.8,
-        "deliv_cr": 7.25
-      },
-      "GODFRYPHLP": {
-        "deliv_pct": 30.08,
-        "deliv_cr": 10.0
-      },
-      "GODREJAGRO": {
-        "deliv_pct": 36.2,
-        "deliv_cr": 2.87
-      },
-      "GODREJCP": {
-        "deliv_pct": 65.7,
-        "deliv_cr": 71.15
-      },
-      "GODREJIND": {
-        "deliv_pct": 14.86,
-        "deliv_cr": 4.31
-      },
-      "GODREJPROP": {
-        "deliv_pct": 49.06,
-        "deliv_cr": 76.15
-      },
-      "GOKEX": {
-        "deliv_pct": 44.7,
-        "deliv_cr": 8.94
-      },
-      "GOKULAGRO": {
-        "deliv_pct": 49.87,
-        "deliv_cr": 1.69
-      },
-      "GOLDIAM": {
-        "deliv_pct": 59.82,
-        "deliv_cr": 5.96
-      },
-      "GPIL": {
-        "deliv_pct": 42.96,
-        "deliv_cr": 10.7
-      },
-      "GPPL": {
-        "deliv_pct": 43.04,
-        "deliv_cr": 15.2
-      },
-      "GRANULES": {
-        "deliv_pct": 48.56,
-        "deliv_cr": 46.39
-      },
-      "GRAPHITE": {
-        "deliv_pct": 38.89,
-        "deliv_cr": 10.93
-      },
-      "GRASIM": {
-        "deliv_pct": 61.26,
-        "deliv_cr": 125.74
-      },
-      "GRAVITA": {
-        "deliv_pct": 46.26,
-        "deliv_cr": 6.2
-      },
-      "GREAVESCOT": {
-        "deliv_pct": 9.29,
-        "deliv_cr": 89.94
-      },
-      "GRINDWELL": {
-        "deliv_pct": 40.6,
-        "deliv_cr": 2.58
-      },
-      "GROWW": {
-        "deliv_pct": 52.74,
-        "deliv_cr": 399.85
-      },
-      "GRSE": {
-        "deliv_pct": 29.45,
-        "deliv_cr": 16.13
-      },
-      "GRWRHITECH": {
-        "deliv_pct": 38.91,
-        "deliv_cr": 10.14
-      },
-      "GSFC": {
-        "deliv_pct": 49.09,
-        "deliv_cr": 2.26
-      },
-      "GUJALKALI": {
-        "deliv_pct": 41.04,
-        "deliv_cr": 0.99
-      },
-      "GVT&D": {
-        "deliv_pct": 43.77,
-        "deliv_cr": 91.04
-      },
-      "HAL": {
-        "deliv_pct": 39.57,
-        "deliv_cr": 95.71
-      },
-      "HAPPSTMNDS": {
-        "deliv_pct": 44.79,
-        "deliv_cr": 3.59
-      },
-      "HAPPYFORGE": {
-        "deliv_pct": 55.06,
-        "deliv_cr": 57.09
-      },
-      "HAVELLS": {
-        "deliv_pct": 51.04,
-        "deliv_cr": 57.11
-      },
-      "HBLENGINE": {
-        "deliv_pct": 33.94,
-        "deliv_cr": 12.16
-      },
-      "HCC": {
-        "deliv_pct": 50.37,
-        "deliv_cr": 11.83
-      },
-      "HCG": {
-        "deliv_pct": 45.5,
-        "deliv_cr": 4.88
-      },
-      "HCLTECH": {
-        "deliv_pct": 41.14,
-        "deliv_cr": 92.79
-      },
-      "HDBFS": {
-        "deliv_pct": 55.49,
-        "deliv_cr": 8.39
-      },
-      "HDFCAMC": {
-        "deliv_pct": 51.32,
-        "deliv_cr": 50.55
-      },
-      "HDFCBANK": {
-        "deliv_pct": 58.23,
-        "deliv_cr": 1015.6
-      },
-      "HDFCLIFE": {
-        "deliv_pct": 49.29,
-        "deliv_cr": 60.15
-      },
-      "HEGAM": {
-        "deliv_pct": 45.53,
-        "deliv_cr": 9.19
-      },
-      "HERITGFOOD": {
-        "deliv_pct": 54.32,
-        "deliv_cr": 1.42
-      },
-      "HEROMOTOCO": {
-        "deliv_pct": 54.52,
-        "deliv_cr": 153.25
-      },
-      "HEXT": {
-        "deliv_pct": 46.29,
-        "deliv_cr": 4.06
-      },
-      "HGINFRA": {
-        "deliv_pct": 66.04,
-        "deliv_cr": 1.28
-      },
-      "HINDALCO": {
-        "deliv_pct": 57.64,
-        "deliv_cr": 402.11
-      },
-      "HINDCOPPER": {
-        "deliv_pct": 42.13,
-        "deliv_cr": 73.39
-      },
-      "HINDPETRO": {
-        "deliv_pct": 51.65,
-        "deliv_cr": 67.31
-      },
-      "HINDUNILVR": {
-        "deliv_pct": 59.2,
-        "deliv_cr": 83.46
-      },
-      "HINDZINC": {
-        "deliv_pct": 38.59,
-        "deliv_cr": 116.98
-      },
-      "HOMEFIRST": {
-        "deliv_pct": 74.54,
-        "deliv_cr": 11.18
-      },
-      "HONASA": {
-        "deliv_pct": 55.31,
-        "deliv_cr": 116.96
-      },
-      "HONAUT": {
-        "deliv_pct": 47.3,
-        "deliv_cr": 5.23
-      },
-      "HSCL": {
-        "deliv_pct": 44.8,
-        "deliv_cr": 12.09
-      },
-      "HUDCO": {
-        "deliv_pct": 50.02,
-        "deliv_cr": 25.96
-      },
-      "HYUNDAI": {
-        "deliv_pct": 48.65,
-        "deliv_cr": 25.98
-      },
-      "ICICIAMC": {
-        "deliv_pct": 70.71,
-        "deliv_cr": 70.63
-      },
-      "ICICIBANK": {
-        "deliv_pct": 66.15,
-        "deliv_cr": 1141.64
-      },
-      "ICICIGI": {
-        "deliv_pct": 63.07,
-        "deliv_cr": 55.09
-      },
-      "ICICILIFE": {
-        "deliv_pct": 76.23,
-        "deliv_cr": 173.54
-      },
-      "ICIL": {
-        "deliv_pct": 39.57,
-        "deliv_cr": 29.54
-      },
-      "IDBI": {
-        "deliv_pct": 45.81,
-        "deliv_cr": 9.41
-      },
-      "IDEA": {
-        "deliv_pct": 21.52,
-        "deliv_cr": 67.75
-      },
-      "IDFCFIRSTB": {
-        "deliv_pct": 48.39,
-        "deliv_cr": 69.31
-      },
-      "IEX": {
-        "deliv_pct": 54.0,
-        "deliv_cr": 88.7
-      },
-      "IFBIND": {
-        "deliv_pct": 58.68,
-        "deliv_cr": 0.84
-      },
-      "IFCI": {
-        "deliv_pct": 25.05,
-        "deliv_cr": 14.73
-      },
-      "IGIL": {
-        "deliv_pct": 48.49,
-        "deliv_cr": 12.06
-      },
-      "IGL": {
-        "deliv_pct": 48.02,
-        "deliv_cr": 10.16
-      },
-      "IIFL": {
-        "deliv_pct": 18.79,
-        "deliv_cr": 489.66
-      },
-      "IIFLCAPS": {
-        "deliv_pct": 58.38,
-        "deliv_cr": 61.32
-      },
-      "IKS": {
-        "deliv_pct": 60.0,
-        "deliv_cr": 7.66
-      },
-      "IMFA": {
-        "deliv_pct": 51.84,
-        "deliv_cr": 3.19
-      },
-      "INDGN": {
-        "deliv_pct": 48.78,
-        "deliv_cr": 9.99
-      },
-      "INDHOTEL": {
-        "deliv_pct": 63.76,
-        "deliv_cr": 169.19
-      },
-      "INDIACEM": {
-        "deliv_pct": 44.9,
-        "deliv_cr": 7.13
-      },
-      "INDIAGLYCO": {
-        "deliv_pct": 33.89,
-        "deliv_cr": 3.81
-      },
-      "INDIAMART": {
-        "deliv_pct": 63.34,
-        "deliv_cr": 5.97
-      },
-      "INDIANB": {
-        "deliv_pct": 47.27,
-        "deliv_cr": 34.26
-      },
-      "INDIGO": {
-        "deliv_pct": 65.58,
-        "deliv_cr": 256.13
-      },
-      "INDIGOPNTS": {
-        "deliv_pct": 44.94,
-        "deliv_cr": 2.44
-      },
-      "INDUSINDBK": {
-        "deliv_pct": 46.62,
-        "deliv_cr": 103.29
-      },
-      "INDUSTOWER": {
-        "deliv_pct": 57.16,
-        "deliv_cr": 55.25
-      },
-      "INFY": {
-        "deliv_pct": 54.2,
-        "deliv_cr": 356.53
-      },
-      "INOXINDIA": {
-        "deliv_pct": 11.83,
-        "deliv_cr": 79.14
-      },
-      "INOXWIND": {
-        "deliv_pct": 34.44,
-        "deliv_cr": 29.58
-      },
-      "INTELLECT": {
-        "deliv_pct": 45.14,
-        "deliv_cr": 13.1
-      },
-      "IOB": {
-        "deliv_pct": 44.77,
-        "deliv_cr": 7.64
-      },
-      "IOC": {
-        "deliv_pct": 56.79,
-        "deliv_cr": 70.19
-      },
-      "IONEXCHANG": {
-        "deliv_pct": 50.63,
-        "deliv_cr": 2.25
-      },
-      "IPCALAB": {
-        "deliv_pct": 49.06,
-        "deliv_cr": 22.12
-      },
-      "IRB": {
-        "deliv_pct": 42.32,
-        "deliv_cr": 3.26
-      },
-      "IRCON": {
-        "deliv_pct": 37.66,
-        "deliv_cr": 7.04
-      },
-      "IRCTC": {
-        "deliv_pct": 54.54,
-        "deliv_cr": 15.49
-      },
-      "IREDA": {
-        "deliv_pct": 18.4,
-        "deliv_cr": 44.33
-      },
-      "IRFC": {
-        "deliv_pct": 28.03,
-        "deliv_cr": 18.08
-      },
-      "ITC": {
-        "deliv_pct": 46.29,
-        "deliv_cr": 233.83
-      },
-      "ITCHOTELS": {
-        "deliv_pct": 55.23,
-        "deliv_cr": 16.9
-      },
-      "ITI": {
-        "deliv_pct": 15.52,
-        "deliv_cr": 1.34
-      },
-      "IXIGO": {
-        "deliv_pct": 37.65,
-        "deliv_cr": 11.81
-      },
-      "J&KBANK": {
-        "deliv_pct": 34.2,
-        "deliv_cr": 10.56
-      },
-      "JAIBALAJI": {
-        "deliv_pct": 54.8,
-        "deliv_cr": 0.96
-      },
-      "JAINREC": {
-        "deliv_pct": 54.13,
-        "deliv_cr": 31.68
-      },
-      "JAMNAAUTO": {
-        "deliv_pct": 47.32,
-        "deliv_cr": 11.23
-      },
-      "JAYNECOIND": {
-        "deliv_pct": 48.54,
-        "deliv_cr": 7.26
-      },
-      "JBMA": {
-        "deliv_pct": 50.17,
-        "deliv_cr": 3.47
-      },
-      "JINDALSAW": {
-        "deliv_pct": 44.84,
-        "deliv_cr": 13.34
-      },
-      "JINDALSTEL": {
-        "deliv_pct": 44.8,
-        "deliv_cr": 29.57
-      },
-      "JIOFIN": {
-        "deliv_pct": 41.23,
-        "deliv_cr": 106.31
-      },
-      "JKCEMENT": {
-        "deliv_pct": 56.69,
-        "deliv_cr": 7.33
-      },
-      "JKPAPER": {
-        "deliv_pct": 54.89,
-        "deliv_cr": 6.59
-      },
-      "JKTYRE": {
-        "deliv_pct": 30.44,
-        "deliv_cr": 5.79
-      },
-      "JMFINANCIL": {
-        "deliv_pct": 56.19,
-        "deliv_cr": 4.7
-      },
-      "JPPOWER": {
-        "deliv_pct": 41.67,
-        "deliv_cr": 18.52
-      },
-      "JSFB": {
-        "deliv_pct": 34.76,
-        "deliv_cr": 4.64
-      },
-      "JSL": {
-        "deliv_pct": 51.83,
-        "deliv_cr": 11.65
-      },
-      "JSLL": {
-        "deliv_pct": 47.95,
-        "deliv_cr": 12.97
-      },
-      "JSWCEMENT": {
-        "deliv_pct": 48.96,
-        "deliv_cr": 4.06
-      },
-      "JSWENERGY": {
-        "deliv_pct": 42.48,
-        "deliv_cr": 29.88
-      },
-      "JSWINFRA": {
-        "deliv_pct": 50.98,
-        "deliv_cr": 21.2
-      },
-      "JSWSTEEL": {
-        "deliv_pct": 55.95,
-        "deliv_cr": 91.7
-      },
-      "JUBLFOOD": {
-        "deliv_pct": 41.15,
-        "deliv_cr": 11.63
-      },
-      "JUBLINGREA": {
-        "deliv_pct": 45.79,
-        "deliv_cr": 2.87
-      },
-      "JUBLPHARMA": {
-        "deliv_pct": 56.92,
-        "deliv_cr": 7.19
-      },
-      "JUSTDIAL": {
-        "deliv_pct": 47.21,
-        "deliv_cr": 2.43
-      },
-      "JWL": {
-        "deliv_pct": 38.03,
-        "deliv_cr": 4.03
-      },
-      "JYOTHYLAB": {
-        "deliv_pct": 39.57,
-        "deliv_cr": 2.17
-      },
-      "JYOTICNC": {
-        "deliv_pct": 43.0,
-        "deliv_cr": 11.12
-      },
-      "KAJARIACER": {
-        "deliv_pct": 54.46,
-        "deliv_cr": 6.29
-      },
-      "KALYANKJIL": {
-        "deliv_pct": 24.54,
-        "deliv_cr": 207.65
-      },
-      "KANSAINER": {
-        "deliv_pct": 61.93,
-        "deliv_cr": 0.87
-      },
-      "KARURVYSYA": {
-        "deliv_pct": 59.45,
-        "deliv_cr": 74.27
-      },
-      "KAYNES": {
-        "deliv_pct": 15.65,
-        "deliv_cr": 104.54
-      },
-      "KEC": {
-        "deliv_pct": 51.2,
-        "deliv_cr": 16.09
-      },
-      "KEI": {
-        "deliv_pct": 42.61,
-        "deliv_cr": 97.07
-      },
-      "KFINTECH": {
-        "deliv_pct": 39.74,
-        "deliv_cr": 30.6
-      },
-      "KIMS": {
-        "deliv_pct": 48.02,
-        "deliv_cr": 10.04
-      },
-      "KIRLOSBROS": {
-        "deliv_pct": 38.4,
-        "deliv_cr": 1.15
-      },
-      "KIRLOSENG": {
-        "deliv_pct": 44.17,
-        "deliv_cr": 16.84
-      },
-      "KIRLPNU": {
-        "deliv_pct": 49.81,
-        "deliv_cr": 4.13
-      },
-      "KITEX": {
-        "deliv_pct": 43.98,
-        "deliv_cr": 4.41
-      },
-      "KMEW": {
-        "deliv_pct": 42.86,
-        "deliv_cr": 18.6
-      },
-      "KNRCON": {
-        "deliv_pct": 53.62,
-        "deliv_cr": 2.69
-      },
-      "KOTAKBANK": {
-        "deliv_pct": 69.65,
-        "deliv_cr": 935.79
-      },
-      "KPIGREEN": {
-        "deliv_pct": 17.79,
-        "deliv_cr": 18.84
-      },
-      "KPIL": {
-        "deliv_pct": 62.3,
-        "deliv_cr": 12.03
-      },
-      "KPITTECH": {
-        "deliv_pct": 38.5,
-        "deliv_cr": 27.01
-      },
-      "KPRMILL": {
-        "deliv_pct": 46.11,
-        "deliv_cr": 22.65
-      },
-      "KRBL": {
-        "deliv_pct": 43.53,
-        "deliv_cr": 3.16
-      },
-      "KRN": {
-        "deliv_pct": 43.42,
-        "deliv_cr": 11.51
-      },
-      "KSB": {
-        "deliv_pct": 45.21,
-        "deliv_cr": 2.46
-      },
-      "KSCL": {
-        "deliv_pct": 41.98,
-        "deliv_cr": 3.41
-      },
-      "KTKBANK": {
-        "deliv_pct": 44.05,
-        "deliv_cr": 55.63
-      },
-      "KWIL": {
-        "deliv_pct": 34.03,
-        "deliv_cr": 12.64
-      },
-      "LALPATHLAB": {
-        "deliv_pct": 68.73,
-        "deliv_cr": 25.11
-      },
-      "LATENTVIEW": {
-        "deliv_pct": 51.39,
-        "deliv_cr": 5.79
-      },
-      "LAURUSLABS": {
-        "deliv_pct": 36.79,
-        "deliv_cr": 137.81
-      },
-      "LEMONTREE": {
-        "deliv_pct": 59.62,
-        "deliv_cr": 37.74
-      },
-      "LENSKART": {
-        "deliv_pct": 64.53,
-        "deliv_cr": 110.15
-      },
-      "LGEINDIA": {
-        "deliv_pct": 62.93,
-        "deliv_cr": 49.16
-      },
-      "LICHSGFIN": {
-        "deliv_pct": 52.21,
-        "deliv_cr": 127.66
-      },
-      "LICI": {
-        "deliv_pct": 67.43,
-        "deliv_cr": 270.88
-      },
-      "LINDEINDIA": {
-        "deliv_pct": 48.43,
-        "deliv_cr": 5.79
-      },
-      "LLOYDSENGG": {
-        "deliv_pct": 43.13,
-        "deliv_cr": 16.14
-      },
-      "LLOYDSENT": {
-        "deliv_pct": 52.39,
-        "deliv_cr": 6.71
-      },
-      "LLOYDSME": {
-        "deliv_pct": 42.84,
-        "deliv_cr": 11.21
-      },
-      "LODHA": {
-        "deliv_pct": 40.52,
-        "deliv_cr": 53.8
-      },
-      "LOTUSDEV": {
-        "deliv_pct": 74.74,
-        "deliv_cr": 31.46
-      },
-      "LT": {
-        "deliv_pct": 56.44,
-        "deliv_cr": 269.59
-      },
-      "LTF": {
-        "deliv_pct": 46.92,
-        "deliv_cr": 32.03
-      },
-      "LTFOODS": {
-        "deliv_pct": 58.86,
-        "deliv_cr": 3.46
-      },
-      "LTM": {
-        "deliv_pct": 26.42,
-        "deliv_cr": 18.04
-      },
-      "LTTS": {
-        "deliv_pct": 42.52,
-        "deliv_cr": 13.52
-      },
-      "LUMAXIND": {
-        "deliv_pct": 54.47,
-        "deliv_cr": 1.82
-      },
-      "LUMAXTECH": {
-        "deliv_pct": 42.66,
-        "deliv_cr": 13.25
-      },
-      "LUPIN": {
-        "deliv_pct": 50.59,
-        "deliv_cr": 88.51
-      },
-      "LXCHEM": {
-        "deliv_pct": 46.82,
-        "deliv_cr": 3.9
-      },
-      "M&M": {
-        "deliv_pct": 45.18,
-        "deliv_cr": 231.32
-      },
-      "M&MFIN": {
-        "deliv_pct": 57.64,
-        "deliv_cr": 38.22
-      },
-      "MAHABANK": {
-        "deliv_pct": 34.28,
-        "deliv_cr": 99.42
-      },
-      "MANAPPURAM": {
-        "deliv_pct": 36.64,
-        "deliv_cr": 164.74
-      },
-      "MANKIND": {
-        "deliv_pct": 52.41,
-        "deliv_cr": 47.04
-      },
-      "MANORAMA": {
-        "deliv_pct": 49.63,
-        "deliv_cr": 6.93
-      },
-      "MANYAVAR": {
-        "deliv_pct": 45.13,
-        "deliv_cr": 2.72
-      },
-      "MAPMYINDIA": {
-        "deliv_pct": 51.02,
-        "deliv_cr": 2.09
-      },
-      "MARICO": {
-        "deliv_pct": 66.36,
-        "deliv_cr": 102.42
-      },
-      "MARKSANS": {
-        "deliv_pct": 47.03,
-        "deliv_cr": 19.61
-      },
-      "MARUTI": {
-        "deliv_pct": 56.16,
-        "deliv_cr": 409.19
-      },
-      "MASTEK": {
-        "deliv_pct": 50.68,
-        "deliv_cr": 3.24
-      },
-      "MAXHEALTH": {
-        "deliv_pct": 49.77,
-        "deliv_cr": 101.25
-      },
-      "MAZDOCK": {
-        "deliv_pct": 31.52,
-        "deliv_cr": 26.98
-      },
-      "MBAPL": {
-        "deliv_pct": 38.77,
-        "deliv_cr": 7.01
-      },
-      "MCX": {
-        "deliv_pct": 39.1,
-        "deliv_cr": 356.33
-      },
-      "MEDANTA": {
-        "deliv_pct": 61.16,
-        "deliv_cr": 11.19
-      },
-      "MEDPLUS": {
-        "deliv_pct": 53.88,
-        "deliv_cr": 4.87
-      },
-      "MEESHO": {
-        "deliv_pct": 62.28,
-        "deliv_cr": 324.71
-      },
-      "METROPOLIS": {
-        "deliv_pct": 57.9,
-        "deliv_cr": 5.5
-      },
-      "MFSL": {
-        "deliv_pct": 59.57,
-        "deliv_cr": 87.4
-      },
-      "MGL": {
-        "deliv_pct": 48.24,
-        "deliv_cr": 17.92
-      },
-      "MIDHANI": {
-        "deliv_pct": 41.78,
-        "deliv_cr": 4.65
-      },
-      "MINDACORP": {
-        "deliv_pct": 42.81,
-        "deliv_cr": 3.9
-      },
-      "MMTC": {
-        "deliv_pct": 48.72,
-        "deliv_cr": 2.66
-      },
-      "MOIL": {
-        "deliv_pct": 45.7,
-        "deliv_cr": 2.06
-      },
-      "MOTHERSON": {
-        "deliv_pct": 49.91,
-        "deliv_cr": 140.66
-      },
-      "MOTILALOFS": {
-        "deliv_pct": 24.78,
-        "deliv_cr": 46.5
-      },
-      "MPHASIS": {
-        "deliv_pct": 43.27,
-        "deliv_cr": 28.92
-      },
-      "MRF": {
-        "deliv_pct": 46.75,
-        "deliv_cr": 12.06
-      },
-      "MRPL": {
-        "deliv_pct": 26.33,
-        "deliv_cr": 22.61
-      },
-      "MSTCLTD": {
-        "deliv_pct": 43.33,
-        "deliv_cr": 17.67
-      },
-      "MSUMI": {
-        "deliv_pct": 59.07,
-        "deliv_cr": 16.23
-      },
-      "MTARTECH": {
-        "deliv_pct": 49.19,
-        "deliv_cr": 58.09
-      },
-      "MUTHOOTFIN": {
-        "deliv_pct": 33.41,
-        "deliv_cr": 127.54
-      },
-      "NAM-INDIA": {
-        "deliv_pct": 58.68,
-        "deliv_cr": 122.44
-      },
-      "NATCOPHARM": {
-        "deliv_pct": 60.14,
-        "deliv_cr": 55.03
-      },
-      "NATIONALUM": {
-        "deliv_pct": 46.2,
-        "deliv_cr": 106.01
-      },
-      "NAUKRI": {
-        "deliv_pct": 46.39,
-        "deliv_cr": 62.03
-      },
-      "NAVA": {
-        "deliv_pct": 47.29,
-        "deliv_cr": 3.38
-      },
-      "NAVINFLUOR": {
-        "deliv_pct": 35.35,
-        "deliv_cr": 132.62
-      },
-      "NAZARA": {
-        "deliv_pct": 62.8,
-        "deliv_cr": 14.25
-      },
-      "NBCC": {
-        "deliv_pct": 25.58,
-        "deliv_cr": 17.26
-      },
-      "NCC": {
-        "deliv_pct": 47.53,
-        "deliv_cr": 7.62
-      },
-      "NEOGEN": {
-        "deliv_pct": 91.64,
-        "deliv_cr": 189.76
-      },
-      "NEPHROPLUS": {
-        "deliv_pct": 36.02,
-        "deliv_cr": 7.96
-      },
-      "NESTLEIND": {
-        "deliv_pct": 51.61,
-        "deliv_cr": 59.06
-      },
-      "NETWEB": {
-        "deliv_pct": 14.99,
-        "deliv_cr": 54.03
-      },
-      "NETWORK18": {
-        "deliv_pct": 42.01,
-        "deliv_cr": 2.43
-      },
-      "NEULANDLAB": {
-        "deliv_pct": 50.19,
-        "deliv_cr": 49.18
-      },
-      "NEWGEN": {
-        "deliv_pct": 46.98,
-        "deliv_cr": 9.69
-      },
-      "NFL": {
-        "deliv_pct": 39.51,
-        "deliv_cr": 0.63
-      },
-      "NH": {
-        "deliv_pct": 47.75,
-        "deliv_cr": 6.97
-      },
-      "NHPC": {
-        "deliv_pct": 51.6,
-        "deliv_cr": 40.46
-      },
-      "NIACL": {
-        "deliv_pct": 53.68,
-        "deliv_cr": 6.03
-      },
-      "NIVABUPA": {
-        "deliv_pct": 62.2,
-        "deliv_cr": 9.45
-      },
-      "NLCINDIA": {
-        "deliv_pct": 54.71,
-        "deliv_cr": 19.22
-      },
-      "NMDC": {
-        "deliv_pct": 51.02,
-        "deliv_cr": 38.77
-      },
-      "NORTHARC": {
-        "deliv_pct": 57.35,
-        "deliv_cr": 4.5
-      },
-      "NSLNISP": {
-        "deliv_pct": 45.28,
-        "deliv_cr": 3.71
-      },
-      "NTPC": {
-        "deliv_pct": 58.56,
-        "deliv_cr": 174.24
-      },
-      "NTPCGREEN": {
-        "deliv_pct": 50.17,
-        "deliv_cr": 8.45
-      },
-      "NUVAMA": {
-        "deliv_pct": 37.94,
-        "deliv_cr": 18.41
-      },
-      "NUVOCO": {
-        "deliv_pct": 52.53,
-        "deliv_cr": 3.08
-      },
-      "NYKAA": {
-        "deliv_pct": 62.12,
-        "deliv_cr": 51.59
-      },
-      "OBEROIRLTY": {
-        "deliv_pct": 51.66,
-        "deliv_cr": 23.4
-      },
-      "OFSS": {
-        "deliv_pct": 41.87,
-        "deliv_cr": 50.69
-      },
-      "OIL": {
-        "deliv_pct": 56.33,
-        "deliv_cr": 64.86
-      },
-      "OLAELEC": {
-        "deliv_pct": 21.32,
-        "deliv_cr": 30.4
-      },
-      "OLECTRA": {
-        "deliv_pct": 38.71,
-        "deliv_cr": 15.96
-      },
-      "ONESOURCE": {
-        "deliv_pct": 49.62,
-        "deliv_cr": 12.55
-      },
-      "ONGC": {
-        "deliv_pct": 54.22,
-        "deliv_cr": 100.75
-      },
-      "OSWALPUMPS": {
-        "deliv_pct": 43.71,
-        "deliv_cr": 2.27
-      },
-      "PAGEIND": {
-        "deliv_pct": 44.02,
-        "deliv_cr": 55.27
-      },
-      "PAISALO": {
-        "deliv_pct": 28.54,
-        "deliv_cr": 15.19
-      },
-      "PARADEEP": {
-        "deliv_pct": 37.72,
-        "deliv_cr": 4.87
-      },
-      "PARAS": {
-        "deliv_pct": 35.85,
-        "deliv_cr": 12.45
-      },
-      "PARKHOSPS": {
-        "deliv_pct": 46.27,
-        "deliv_cr": 5.32
-      },
-      "PATANJALI": {
-        "deliv_pct": 57.82,
-        "deliv_cr": 45.65
-      },
-      "PAYTM": {
-        "deliv_pct": 43.69,
-        "deliv_cr": 180.27
-      },
-      "PCBL": {
-        "deliv_pct": 44.29,
-        "deliv_cr": 3.71
-      },
-      "PCJEWELLER": {
-        "deliv_pct": 32.52,
-        "deliv_cr": 125.84
-      },
-      "PDSL": {
-        "deliv_pct": 46.07,
-        "deliv_cr": 2.22
-      },
-      "PERSISTENT": {
-        "deliv_pct": 45.91,
-        "deliv_cr": 71.54
-      },
-      "PETRONET": {
-        "deliv_pct": 62.71,
-        "deliv_cr": 47.86
-      },
-      "PFC": {
-        "deliv_pct": 56.35,
-        "deliv_cr": 172.54
-      },
-      "PFIZER": {
-        "deliv_pct": 43.06,
-        "deliv_cr": 2.18
-      },
-      "PFOCUS": {
-        "deliv_pct": 8.08,
-        "deliv_cr": 8.7
-      },
-      "PGEL": {
-        "deliv_pct": 24.33,
-        "deliv_cr": 9.84
-      },
-      "PGHL": {
-        "deliv_pct": 59.96,
-        "deliv_cr": 7.12
-      },
-      "PGIL": {
-        "deliv_pct": 70.34,
-        "deliv_cr": 68.08
-      },
-      "PHOENIXLTD": {
-        "deliv_pct": 70.2,
-        "deliv_cr": 114.19
-      },
-      "PICCADIL": {
-        "deliv_pct": 40.17,
-        "deliv_cr": 3.29
-      },
-      "PIDILITIND": {
-        "deliv_pct": 56.05,
-        "deliv_cr": 50.94
-      },
-      "PIIND": {
-        "deliv_pct": 34.34,
-        "deliv_cr": 50.21
-      },
-      "PINELABS": {
-        "deliv_pct": 36.34,
-        "deliv_cr": 22.62
-      },
-      "PIRAMALFIN": {
-        "deliv_pct": 64.04,
-        "deliv_cr": 26.68
-      },
-      "PNB": {
-        "deliv_pct": 27.11,
-        "deliv_cr": 145.16
-      },
-      "PNBHOUSING": {
-        "deliv_pct": 44.02,
-        "deliv_cr": 11.42
-      },
-      "PNCINFRA": {
-        "deliv_pct": 45.04,
-        "deliv_cr": 2.47
-      },
-      "PNGJL": {
-        "deliv_pct": 43.92,
-        "deliv_cr": 14.41
-      },
-      "POLICYBZR": {
-        "deliv_pct": 46.7,
-        "deliv_cr": 95.8
-      },
-      "POLYCAB": {
-        "deliv_pct": 38.35,
-        "deliv_cr": 242.23
-      },
-      "POLYMED": {
-        "deliv_pct": 33.13,
-        "deliv_cr": 3.05
-      },
-      "POONAWALLA": {
-        "deliv_pct": 50.39,
-        "deliv_cr": 31.54
-      },
-      "POWERGRID": {
-        "deliv_pct": 56.42,
-        "deliv_cr": 127.18
-      },
-      "POWERINDIA": {
-        "deliv_pct": 33.04,
-        "deliv_cr": 180.48
-      },
-      "POWERMECH": {
-        "deliv_pct": 52.97,
-        "deliv_cr": 2.2
-      },
-      "PPLPHARMA": {
-        "deliv_pct": 35.25,
-        "deliv_cr": 23.88
-      },
-      "PRAJIND": {
-        "deliv_pct": 47.55,
-        "deliv_cr": 6.94
-      },
-      "PRECWIRE": {
-        "deliv_pct": 40.77,
-        "deliv_cr": 3.16
-      },
-      "PREMIERENE": {
-        "deliv_pct": 38.03,
-        "deliv_cr": 28.0
-      },
-      "PRESTIGE": {
-        "deliv_pct": 47.67,
-        "deliv_cr": 38.89
-      },
-      "PRICOLLTD": {
-        "deliv_pct": 43.83,
-        "deliv_cr": 34.92
-      },
-      "PRIVISCL": {
-        "deliv_pct": 50.29,
-        "deliv_cr": 8.53
-      },
-      "PTC": {
-        "deliv_pct": 59.66,
-        "deliv_cr": 8.15
-      },
-      "PTCIL": {
-        "deliv_pct": 37.35,
-        "deliv_cr": 11.03
-      },
-      "PURVA": {
-        "deliv_pct": 13.34,
-        "deliv_cr": 0.54
-      },
-      "PVRINOX": {
-        "deliv_pct": 39.16,
-        "deliv_cr": 83.79
-      },
-      "PWL": {
-        "deliv_pct": 26.16,
-        "deliv_cr": 43.32
-      },
-      "QPOWER": {
-        "deliv_pct": 39.39,
-        "deliv_cr": 10.11
-      },
-      "QUESS": {
-        "deliv_pct": 43.46,
-        "deliv_cr": 1.73
-      },
-      "RADICO": {
-        "deliv_pct": 56.79,
-        "deliv_cr": 74.84
-      },
-      "RAILTEL": {
-        "deliv_pct": 29.92,
-        "deliv_cr": 2.68
-      },
-      "RAIN": {
-        "deliv_pct": 46.84,
-        "deliv_cr": 15.11
-      },
-      "RAINBOW": {
-        "deliv_pct": 54.64,
-        "deliv_cr": 5.3
-      },
-      "RALLIS": {
-        "deliv_pct": 47.69,
-        "deliv_cr": 3.36
-      },
-      "RAMCOCEM": {
-        "deliv_pct": 61.49,
-        "deliv_cr": 3.25
-      },
-      "RATEGAIN": {
-        "deliv_pct": 43.24,
-        "deliv_cr": 6.66
-      },
-      "RATNAMANI": {
-        "deliv_pct": 55.41,
-        "deliv_cr": 1.53
-      },
-      "RAYMONDLSL": {
-        "deliv_pct": 48.88,
-        "deliv_cr": 2.36
-      },
-      "RBA": {
-        "deliv_pct": 43.07,
-        "deliv_cr": 4.68
-      },
-      "RBLBANK": {
-        "deliv_pct": 44.33,
-        "deliv_cr": 38.47
-      },
-      "RCF": {
-        "deliv_pct": 37.24,
-        "deliv_cr": 3.21
-      },
-      "RECLTD": {
-        "deliv_pct": 49.1,
-        "deliv_cr": 50.68
-      },
-      "REDINGTON": {
-        "deliv_pct": 43.71,
-        "deliv_cr": 23.67
-      },
-      "REFEX": {
-        "deliv_pct": 56.28,
-        "deliv_cr": 1.47
-      },
-      "RELAXO": {
-        "deliv_pct": 44.17,
-        "deliv_cr": 6.1
-      },
-      "RELIANCE": {
-        "deliv_pct": 57.47,
-        "deliv_cr": 1427.9
-      },
-      "RELIGARE": {
-        "deliv_pct": 47.94,
-        "deliv_cr": 14.09
-      },
-      "RENUKA": {
-        "deliv_pct": 41.75,
-        "deliv_cr": 3.2
-      },
-      "RESPONIND": {
-        "deliv_pct": 36.94,
-        "deliv_cr": 2.39
-      },
-      "RHIM": {
-        "deliv_pct": 46.15,
-        "deliv_cr": 5.79
-      },
-      "RITES": {
-        "deliv_pct": 46.31,
-        "deliv_cr": 3.72
-      },
-      "RKFORGE": {
-        "deliv_pct": 46.83,
-        "deliv_cr": 19.51
-      },
-      "ROUTE": {
-        "deliv_pct": 53.95,
-        "deliv_cr": 2.9
-      },
-      "RPOWER": {
-        "deliv_pct": 23.81,
-        "deliv_cr": 6.0
-      },
-      "RRKABEL": {
-        "deliv_pct": 40.1,
-        "deliv_cr": 43.96
-      },
-      "RTNPOWER": {
-        "deliv_pct": 46.69,
-        "deliv_cr": 3.36
-      },
-      "RUBICON": {
-        "deliv_pct": 52.09,
-        "deliv_cr": 5.32
-      },
-      "RVNL": {
-        "deliv_pct": 29.36,
-        "deliv_cr": 38.35
-      },
-      "SAFARI": {
-        "deliv_pct": 72.37,
-        "deliv_cr": 10.65
-      },
-      "SAGILITY": {
-        "deliv_pct": 44.5,
-        "deliv_cr": 151.27
-      },
-      "SAIL": {
-        "deliv_pct": 37.16,
-        "deliv_cr": 141.93
-      },
-      "SAILIFE": {
-        "deliv_pct": 24.98,
-        "deliv_cr": 53.02
-      },
-      "SAMHI": {
-        "deliv_pct": 57.05,
-        "deliv_cr": 7.43
-      },
-      "SAMMAANCAP": {
-        "deliv_pct": 42.83,
-        "deliv_cr": 26.0
-      },
-      "SANDUMA": {
-        "deliv_pct": 46.02,
-        "deliv_cr": 5.79
-      },
-      "SANSERA": {
-        "deliv_pct": 52.02,
-        "deliv_cr": 25.42
-      },
-      "SAPPHIRE": {
-        "deliv_pct": 53.81,
-        "deliv_cr": 3.07
-      },
-      "SARDAEN": {
-        "deliv_pct": 56.36,
-        "deliv_cr": 5.11
-      },
-      "SAREGAMA": {
-        "deliv_pct": 39.33,
-        "deliv_cr": 27.4
-      },
-      "SBFC": {
-        "deliv_pct": 44.3,
-        "deliv_cr": 3.06
-      },
-      "SBICARD": {
-        "deliv_pct": 48.4,
-        "deliv_cr": 22.19
-      },
-      "SBILIFE": {
-        "deliv_pct": 54.29,
-        "deliv_cr": 67.63
-      },
-      "SBIN": {
-        "deliv_pct": 63.82,
-        "deliv_cr": 2565.79
-      },
-      "SCHAEFFLER": {
-        "deliv_pct": 48.88,
-        "deliv_cr": 6.63
-      },
-      "SCHNEIDER": {
-        "deliv_pct": 49.57,
-        "deliv_cr": 7.69
-      },
-      "SCI": {
-        "deliv_pct": 40.27,
-        "deliv_cr": 11.34
-      },
-      "SENCO": {
-        "deliv_pct": 30.42,
-        "deliv_cr": 10.0
-      },
-      "SENORES": {
-        "deliv_pct": 48.82,
-        "deliv_cr": 21.7
-      },
-      "SFL": {
-        "deliv_pct": 43.38,
-        "deliv_cr": 2.23
-      },
-      "SGMART": {
-        "deliv_pct": 41.33,
-        "deliv_cr": 15.24
-      },
-      "SHADOWFAX": {
-        "deliv_pct": 57.79,
-        "deliv_cr": 79.25
-      },
-      "SHAILY": {
-        "deliv_pct": 57.73,
-        "deliv_cr": 4.7
-      },
-      "SHAKTIPUMP": {
-        "deliv_pct": 36.27,
-        "deliv_cr": 9.86
-      },
-      "SHARDACROP": {
-        "deliv_pct": 43.98,
-        "deliv_cr": 3.08
-      },
-      "SHAREINDIA": {
-        "deliv_pct": 28.3,
-        "deliv_cr": 2.52
-      },
-      "SHILCTECH": {
-        "deliv_pct": 64.71,
-        "deliv_cr": 2.85
-      },
-      "SHILPAMED": {
-        "deliv_pct": 46.23,
-        "deliv_cr": 16.72
-      },
-      "SHREECEM": {
-        "deliv_pct": 42.34,
-        "deliv_cr": 10.33
-      },
-      "SHREEJISPG": {
-        "deliv_pct": 26.97,
-        "deliv_cr": 17.44
-      },
-      "SHRIPISTON": {
-        "deliv_pct": 67.42,
-        "deliv_cr": 10.61
-      },
-      "SHRIRAMFIN": {
-        "deliv_pct": 61.94,
-        "deliv_cr": 237.13
-      },
-      "SHYAMMETL": {
-        "deliv_pct": 37.53,
-        "deliv_cr": 16.67
-      },
-      "SIEMENS": {
-        "deliv_pct": 24.76,
-        "deliv_cr": 13.83
-      },
-      "SIGNATURE": {
-        "deliv_pct": 9.38,
-        "deliv_cr": 10.64
-      },
-      "SJS": {
-        "deliv_pct": 76.8,
-        "deliv_cr": 20.48
-      },
-      "SJVN": {
-        "deliv_pct": 43.59,
-        "deliv_cr": 3.81
-      },
-      "SKIPPER": {
-        "deliv_pct": 49.4,
-        "deliv_cr": 7.0
-      },
-      "SKYGOLD": {
-        "deliv_pct": 42.16,
-        "deliv_cr": 49.17
-      },
-      "SMLMAH": {
-        "deliv_pct": 49.47,
-        "deliv_cr": 29.31
-      },
-      "SOBHA": {
-        "deliv_pct": 43.7,
-        "deliv_cr": 11.36
-      },
-      "SOLARINDS": {
-        "deliv_pct": 37.44,
-        "deliv_cr": 53.17
-      },
-      "SONACOMS": {
-        "deliv_pct": 50.82,
-        "deliv_cr": 59.88
-      },
-      "SONATSOFTW": {
-        "deliv_pct": 48.14,
-        "deliv_cr": 3.87
-      },
-      "SOUTHBANK": {
-        "deliv_pct": 48.93,
-        "deliv_cr": 28.31
-      },
-      "SPARC": {
-        "deliv_pct": 35.99,
-        "deliv_cr": 4.18
-      },
-      "SPLPETRO": {
-        "deliv_pct": 37.52,
-        "deliv_cr": 4.44
-      },
-      "SRF": {
-        "deliv_pct": 50.09,
-        "deliv_cr": 21.82
-      },
-      "STAR": {
-        "deliv_pct": 55.31,
-        "deliv_cr": 14.91
-      },
-      "STARHEALTH": {
-        "deliv_pct": 53.6,
-        "deliv_cr": 9.23
-      },
-      "STYLAMIND": {
-        "deliv_pct": 53.2,
-        "deliv_cr": 4.47
-      },
-      "SUBROS": {
-        "deliv_pct": 5.52,
-        "deliv_cr": 22.87
-      },
-      "SUDARSCHEM": {
-        "deliv_pct": 49.33,
-        "deliv_cr": 8.17
-      },
-      "SUDEEPPHRM": {
-        "deliv_pct": 34.53,
-        "deliv_cr": 4.26
-      },
-      "SUMICHEM": {
-        "deliv_pct": 57.67,
-        "deliv_cr": 4.87
-      },
-      "SUNDARMFIN": {
-        "deliv_pct": 70.55,
-        "deliv_cr": 8.44
-      },
-      "SUNDRMFAST": {
-        "deliv_pct": 62.39,
-        "deliv_cr": 2.98
-      },
-      "SUNFLAG": {
-        "deliv_pct": 64.65,
-        "deliv_cr": 3.14
-      },
-      "SUNPHARMA": {
-        "deliv_pct": 53.67,
-        "deliv_cr": 168.33
-      },
-      "SUNTECK": {
-        "deliv_pct": 64.51,
-        "deliv_cr": 3.15
-      },
-      "SUNTV": {
-        "deliv_pct": 13.0,
-        "deliv_cr": 27.06
-      },
-      "SUPREMEIND": {
-        "deliv_pct": 54.87,
-        "deliv_cr": 21.87
-      },
-      "SUPRIYA": {
-        "deliv_pct": 51.18,
-        "deliv_cr": 6.08
-      },
-      "SURYAROSNI": {
-        "deliv_pct": 49.62,
-        "deliv_cr": 5.05
-      },
-      "SUVEN": {
-        "deliv_pct": 44.25,
-        "deliv_cr": 1.66
-      },
-      "SUZLON": {
-        "deliv_pct": 43.97,
-        "deliv_cr": 74.54
-      },
-      "SWANCORP": {
-        "deliv_pct": 12.05,
-        "deliv_cr": 16.56
-      },
-      "SWIGGY": {
-        "deliv_pct": 33.57,
-        "deliv_cr": 100.09
-      },
-      "SWSOLAR": {
-        "deliv_pct": 23.84,
-        "deliv_cr": 2.6
-      },
-      "SYNGENE": {
-        "deliv_pct": 39.28,
-        "deliv_cr": 9.36
-      },
-      "SYRMA": {
-        "deliv_pct": 23.43,
-        "deliv_cr": 48.88
-      },
-      "TANLA": {
-        "deliv_pct": 40.09,
-        "deliv_cr": 7.25
-      },
-      "TARC": {
-        "deliv_pct": 46.05,
-        "deliv_cr": 1.36
-      },
-      "TARIL": {
-        "deliv_pct": 43.64,
-        "deliv_cr": 8.17
-      },
-      "TATACAP": {
-        "deliv_pct": 53.69,
-        "deliv_cr": 5.72
-      },
-      "TATACHEM": {
-        "deliv_pct": 25.85,
-        "deliv_cr": 20.17
-      },
-      "TATACOMM": {
-        "deliv_pct": 52.37,
-        "deliv_cr": 14.01
-      },
-      "TATACONSUM": {
-        "deliv_pct": 62.38,
-        "deliv_cr": 91.66
-      },
-      "TATAELXSI": {
-        "deliv_pct": 38.47,
-        "deliv_cr": 14.68
-      },
-      "TATAINVEST": {
-        "deliv_pct": 27.68,
-        "deliv_cr": 5.75
-      },
-      "TATAPOWER": {
-        "deliv_pct": 51.74,
-        "deliv_cr": 120.93
-      },
-      "TATASTEEL": {
-        "deliv_pct": 45.74,
-        "deliv_cr": 141.99
-      },
-      "TATATECH": {
-        "deliv_pct": 43.93,
-        "deliv_cr": 7.19
-      },
-      "TBOTEK": {
-        "deliv_pct": 67.32,
-        "deliv_cr": 7.79
-      },
-      "TCS": {
-        "deliv_pct": 44.54,
-        "deliv_cr": 145.69
-      },
-      "TDPOWERSYS": {
-        "deliv_pct": 32.15,
-        "deliv_cr": 115.88
-      },
-      "TECHM": {
-        "deliv_pct": 54.53,
-        "deliv_cr": 100.05
-      },
-      "TECHNOE": {
-        "deliv_pct": 42.23,
-        "deliv_cr": 2.59
-      },
-      "TEGA": {
-        "deliv_pct": 42.29,
-        "deliv_cr": 11.49
-      },
-      "TEJASNET": {
-        "deliv_pct": 26.48,
-        "deliv_cr": 9.03
-      },
-      "TENNIND": {
-        "deliv_pct": 71.38,
-        "deliv_cr": 7.97
-      },
-      "TEXRAIL": {
-        "deliv_pct": 41.81,
-        "deliv_cr": 3.9
-      },
-      "THANGAMAYL": {
-        "deliv_pct": 52.74,
-        "deliv_cr": 34.78
-      },
-      "THELEELA": {
-        "deliv_pct": 65.33,
-        "deliv_cr": 14.01
-      },
-      "THERMAX": {
-        "deliv_pct": 55.04,
-        "deliv_cr": 35.43
-      },
-      "THOMASCOOK": {
-        "deliv_pct": 41.72,
-        "deliv_cr": 4.25
-      },
-      "THYROCARE": {
-        "deliv_pct": 45.62,
-        "deliv_cr": 4.71
-      },
-      "TI": {
-        "deliv_pct": 42.17,
-        "deliv_cr": 14.27
-      },
-      "TIINDIA": {
-        "deliv_pct": 57.56,
-        "deliv_cr": 26.2
-      },
-      "TIMETECHNO": {
-        "deliv_pct": 31.78,
-        "deliv_cr": 10.44
-      },
-      "TIMKEN": {
-        "deliv_pct": 72.03,
-        "deliv_cr": 5.95
-      },
-      "TIPSMUSIC": {
-        "deliv_pct": 44.89,
-        "deliv_cr": 13.7
-      },
-      "TITAGARH": {
-        "deliv_pct": 30.56,
-        "deliv_cr": 9.52
-      },
-      "TITAN": {
-        "deliv_pct": 48.15,
-        "deliv_cr": 296.83
-      },
-      "TMB": {
-        "deliv_pct": 47.81,
-        "deliv_cr": 3.64
-      },
-      "TMCV": {
-        "deliv_pct": 50.19,
-        "deliv_cr": 139.02
-      },
-      "TMPV": {
-        "deliv_pct": 46.33,
-        "deliv_cr": 163.03
-      },
-      "TORNTPHARM": {
-        "deliv_pct": 63.6,
-        "deliv_cr": 73.23
-      },
-      "TORNTPOWER": {
-        "deliv_pct": 84.9,
-        "deliv_cr": 73.33
-      },
-      "TRANSRAILL": {
-        "deliv_pct": 43.0,
-        "deliv_cr": 4.25
-      },
-      "TRENT": {
-        "deliv_pct": 45.56,
-        "deliv_cr": 189.89
-      },
-      "TRIDENT": {
-        "deliv_pct": 42.6,
-        "deliv_cr": 2.29
-      },
-      "TRITURBINE": {
-        "deliv_pct": 38.24,
-        "deliv_cr": 5.46
-      },
-      "TTKPRESTIG": {
-        "deliv_pct": 39.16,
-        "deliv_cr": 2.72
-      },
-      "TTML": {
-        "deliv_pct": 10.13,
-        "deliv_cr": 13.68
-      },
-      "TVSMOTOR": {
-        "deliv_pct": 66.42,
-        "deliv_cr": 341.24
-      },
-      "TVSSCS": {
-        "deliv_pct": 23.48,
-        "deliv_cr": 6.79
-      },
-      "UBL": {
-        "deliv_pct": 59.1,
-        "deliv_cr": 9.88
-      },
-      "UCOBANK": {
-        "deliv_pct": 37.81,
-        "deliv_cr": 2.65
-      },
-      "UJJIVANSFB": {
-        "deliv_pct": 45.76,
-        "deliv_cr": 48.36
-      },
-      "ULTRACEMCO": {
-        "deliv_pct": 54.72,
-        "deliv_cr": 142.01
-      },
-      "UNIMECH": {
-        "deliv_pct": 42.96,
-        "deliv_cr": 14.84
-      },
-      "UNIONBANK": {
-        "deliv_pct": 52.95,
-        "deliv_cr": 109.04
-      },
-      "UNITDSPR": {
-        "deliv_pct": 49.34,
-        "deliv_cr": 22.89
-      },
-      "UNOMINDA": {
-        "deliv_pct": 51.81,
-        "deliv_cr": 77.47
-      },
-      "UPL": {
-        "deliv_pct": 35.69,
-        "deliv_cr": 80.84
-      },
-      "URBANCO": {
-        "deliv_pct": 23.76,
-        "deliv_cr": 210.65
-      },
-      "USHAMART": {
-        "deliv_pct": 45.14,
-        "deliv_cr": 4.83
-      },
-      "UTIAMC": {
-        "deliv_pct": 52.04,
-        "deliv_cr": 1.93
-      },
-      "UTLSOLAR": {
-        "deliv_pct": 48.88,
-        "deliv_cr": 4.26
-      },
-      "V2RETAIL": {
-        "deliv_pct": 9.55,
-        "deliv_cr": 136.69
-      },
-      "VAIBHAVGBL": {
-        "deliv_pct": 57.02,
-        "deliv_cr": 1.2
-      },
-      "VBL": {
-        "deliv_pct": 56.4,
-        "deliv_cr": 71.82
-      },
-      "VEDL": {
-        "deliv_pct": 48.87,
-        "deliv_cr": 118.0
-      },
-      "VESUVIUS": {
-        "deliv_pct": 3.17,
-        "deliv_cr": 23.79
-      },
-      "VGUARD": {
-        "deliv_pct": 50.8,
-        "deliv_cr": 4.2
-      },
-      "VIJAYA": {
-        "deliv_pct": 20.32,
-        "deliv_cr": 17.23
-      },
-      "VIKRAMSOLR": {
-        "deliv_pct": 42.28,
-        "deliv_cr": 12.25
-      },
-      "VIPIND": {
-        "deliv_pct": 42.76,
-        "deliv_cr": 6.41
-      },
-      "VIYASH": {
-        "deliv_pct": 50.89,
-        "deliv_cr": 26.6
-      },
-      "VMART": {
-        "deliv_pct": 82.72,
-        "deliv_cr": 8.62
-      },
-      "VMM": {
-        "deliv_pct": 45.98,
-        "deliv_cr": 18.2
-      },
-      "VOLTAMP": {
-        "deliv_pct": 44.6,
-        "deliv_cr": 5.05
-      },
-      "VOLTAS": {
-        "deliv_pct": 30.42,
-        "deliv_cr": 9.9
-      },
-      "VTL": {
-        "deliv_pct": 53.47,
-        "deliv_cr": 4.14
-      },
-      "WAAREEENER": {
-        "deliv_pct": 29.66,
-        "deliv_cr": 29.49
-      },
-      "WAAREERTL": {
-        "deliv_pct": 42.3,
-        "deliv_cr": 3.11
-      },
-      "WABAG": {
-        "deliv_pct": 33.76,
-        "deliv_cr": 25.89
-      },
-      "WAKEFIT": {
-        "deliv_pct": 70.59,
-        "deliv_cr": 0.95
-      },
-      "WEBELSOLAR": {
-        "deliv_pct": 57.89,
-        "deliv_cr": 4.21
-      },
-      "WELCORP": {
-        "deliv_pct": 44.57,
-        "deliv_cr": 40.87
-      },
-      "WELENT": {
-        "deliv_pct": 50.94,
-        "deliv_cr": 5.74
-      },
-      "WELSPUNLIV": {
-        "deliv_pct": 27.25,
-        "deliv_cr": 23.87
-      },
-      "WESTLIFE": {
-        "deliv_pct": 55.84,
-        "deliv_cr": 7.62
-      },
-      "WEWORK": {
-        "deliv_pct": 44.08,
-        "deliv_cr": 1.49
-      },
-      "WHIRLPOOL": {
-        "deliv_pct": 65.12,
-        "deliv_cr": 13.81
-      },
-      "WIPRO": {
-        "deliv_pct": 57.71,
-        "deliv_cr": 95.47
-      },
-      "WOCKPHARMA": {
-        "deliv_pct": 31.71,
-        "deliv_cr": 46.66
-      },
-      "YATHARTH": {
-        "deliv_pct": 31.8,
-        "deliv_cr": 9.1
-      },
-      "YESBANK": {
-        "deliv_pct": 39.71,
-        "deliv_cr": 61.79
-      },
-      "ZAGGLE": {
-        "deliv_pct": 43.33,
-        "deliv_cr": 3.0
-      },
-      "ZEEL": {
-        "deliv_pct": 39.41,
-        "deliv_cr": 26.53
-      },
-      "ZENSARTECH": {
-        "deliv_pct": 37.38,
-        "deliv_cr": 6.44
-      },
-      "ZENTEC": {
-        "deliv_pct": 46.74,
-        "deliv_cr": 13.74
-      },
-      "ZFCVINDIA": {
-        "deliv_pct": 38.24,
-        "deliv_cr": 11.12
-      },
-      "ZYDUSLIFE": {
-        "deliv_pct": 46.22,
-        "deliv_cr": 44.28
-      },
-      "ZYDUSWELL": {
-        "deliv_pct": 46.37,
-        "deliv_cr": 1.19
-      }
-    },
     "2026-11-19": {
       "360ONE": {
         "deliv_pct": 44.94,
@@ -73332,6 +70402,2944 @@
       "ZYDUSWELL": {
         "deliv_pct": 36.19,
         "deliv_cr": 4.8
+      }
+    },
+    "2026-12-23": {
+      "360ONE": {
+        "deliv_pct": 47.93,
+        "deliv_cr": 54.4
+      },
+      "AADHARHFC": {
+        "deliv_pct": 58.63,
+        "deliv_cr": 4.72
+      },
+      "AARTIIND": {
+        "deliv_pct": 41.42,
+        "deliv_cr": 6.9
+      },
+      "AARTIPHARM": {
+        "deliv_pct": 38.13,
+        "deliv_cr": 8.96
+      },
+      "AAVAS": {
+        "deliv_pct": 62.77,
+        "deliv_cr": 12.56
+      },
+      "ABB": {
+        "deliv_pct": 41.0,
+        "deliv_cr": 29.66
+      },
+      "ABBOTINDIA": {
+        "deliv_pct": 54.85,
+        "deliv_cr": 4.52
+      },
+      "ABCAPITAL": {
+        "deliv_pct": 57.6,
+        "deliv_cr": 56.54
+      },
+      "ABDL": {
+        "deliv_pct": 41.79,
+        "deliv_cr": 17.97
+      },
+      "ABFRL": {
+        "deliv_pct": 43.58,
+        "deliv_cr": 1.84
+      },
+      "ABLBL": {
+        "deliv_pct": 70.51,
+        "deliv_cr": 5.67
+      },
+      "ABREL": {
+        "deliv_pct": 38.49,
+        "deliv_cr": 3.68
+      },
+      "ABSLAMC": {
+        "deliv_pct": 60.12,
+        "deliv_cr": 2.28
+      },
+      "ACC": {
+        "deliv_pct": 57.22,
+        "deliv_cr": 50.57
+      },
+      "ACE": {
+        "deliv_pct": 44.98,
+        "deliv_cr": 9.91
+      },
+      "ACI": {
+        "deliv_pct": 16.7,
+        "deliv_cr": 10.39
+      },
+      "ACMESOLAR": {
+        "deliv_pct": 55.59,
+        "deliv_cr": 7.65
+      },
+      "ACUTAAS": {
+        "deliv_pct": 27.95,
+        "deliv_cr": 87.77
+      },
+      "ADANIENSOL": {
+        "deliv_pct": 29.1,
+        "deliv_cr": 71.79
+      },
+      "ADANIENT": {
+        "deliv_pct": 35.78,
+        "deliv_cr": 121.43
+      },
+      "ADANIGREEN": {
+        "deliv_pct": 31.83,
+        "deliv_cr": 56.16
+      },
+      "ADANIPORTS": {
+        "deliv_pct": 55.17,
+        "deliv_cr": 105.13
+      },
+      "ADANIPOWER": {
+        "deliv_pct": 43.66,
+        "deliv_cr": 160.75
+      },
+      "ADVENZYMES": {
+        "deliv_pct": 51.35,
+        "deliv_cr": 2.88
+      },
+      "AEGISLOG": {
+        "deliv_pct": 22.45,
+        "deliv_cr": 78.41
+      },
+      "AEGISVOPAK": {
+        "deliv_pct": 44.8,
+        "deliv_cr": 42.64
+      },
+      "AEQUS": {
+        "deliv_pct": 37.7,
+        "deliv_cr": 11.57
+      },
+      "AEROFLEX": {
+        "deliv_pct": 16.98,
+        "deliv_cr": 33.01
+      },
+      "AETHER": {
+        "deliv_pct": 47.82,
+        "deliv_cr": 16.7
+      },
+      "AFCONS": {
+        "deliv_pct": 38.45,
+        "deliv_cr": 3.77
+      },
+      "AFFLE": {
+        "deliv_pct": 32.63,
+        "deliv_cr": 4.22
+      },
+      "AIAENG": {
+        "deliv_pct": 84.68,
+        "deliv_cr": 76.95
+      },
+      "AIIL": {
+        "deliv_pct": 47.26,
+        "deliv_cr": 2.86
+      },
+      "AJANTPHARM": {
+        "deliv_pct": 60.47,
+        "deliv_cr": 17.67
+      },
+      "AKUMS": {
+        "deliv_pct": 45.8,
+        "deliv_cr": 9.32
+      },
+      "ALKEM": {
+        "deliv_pct": 45.99,
+        "deliv_cr": 20.92
+      },
+      "ALKYLAMINE": {
+        "deliv_pct": 36.03,
+        "deliv_cr": 2.26
+      },
+      "AMAGI": {
+        "deliv_pct": 54.15,
+        "deliv_cr": 26.88
+      },
+      "AMBER": {
+        "deliv_pct": 18.5,
+        "deliv_cr": 14.13
+      },
+      "AMBUJACEM": {
+        "deliv_pct": 36.22,
+        "deliv_cr": 95.32
+      },
+      "ANANDRATHI": {
+        "deliv_pct": 56.07,
+        "deliv_cr": 29.08
+      },
+      "ANANTRAJ": {
+        "deliv_pct": 27.82,
+        "deliv_cr": 29.24
+      },
+      "ANGELONE": {
+        "deliv_pct": 42.17,
+        "deliv_cr": 104.1
+      },
+      "ANTHEM": {
+        "deliv_pct": 41.11,
+        "deliv_cr": 45.27
+      },
+      "ANURAS": {
+        "deliv_pct": 30.72,
+        "deliv_cr": 14.85
+      },
+      "APARINDS": {
+        "deliv_pct": 20.48,
+        "deliv_cr": 37.01
+      },
+      "APLAPOLLO": {
+        "deliv_pct": 46.85,
+        "deliv_cr": 108.43
+      },
+      "APOLLO": {
+        "deliv_pct": 38.31,
+        "deliv_cr": 24.16
+      },
+      "APOLLOHOSP": {
+        "deliv_pct": 53.45,
+        "deliv_cr": 210.88
+      },
+      "APOLLOTYRE": {
+        "deliv_pct": 57.26,
+        "deliv_cr": 21.76
+      },
+      "APTUS": {
+        "deliv_pct": 55.17,
+        "deliv_cr": 29.31
+      },
+      "ARE&M": {
+        "deliv_pct": 55.03,
+        "deliv_cr": 9.86
+      },
+      "ARVIND": {
+        "deliv_pct": 33.21,
+        "deliv_cr": 5.69
+      },
+      "ARVINDFASN": {
+        "deliv_pct": 63.64,
+        "deliv_cr": 12.84
+      },
+      "ASAHIINDIA": {
+        "deliv_pct": 51.23,
+        "deliv_cr": 1.16
+      },
+      "ASHAPURMIN": {
+        "deliv_pct": 21.91,
+        "deliv_cr": 11.23
+      },
+      "ASHOKA": {
+        "deliv_pct": 40.47,
+        "deliv_cr": 1.31
+      },
+      "ASHOKLEY": {
+        "deliv_pct": 54.17,
+        "deliv_cr": 178.35
+      },
+      "ASIANPAINT": {
+        "deliv_pct": 51.1,
+        "deliv_cr": 174.22
+      },
+      "ASTERDM": {
+        "deliv_pct": 50.84,
+        "deliv_cr": 22.62
+      },
+      "ASTRAL": {
+        "deliv_pct": 38.48,
+        "deliv_cr": 19.49
+      },
+      "ASTRAMICRO": {
+        "deliv_pct": 43.98,
+        "deliv_cr": 34.08
+      },
+      "ATGL": {
+        "deliv_pct": 21.1,
+        "deliv_cr": 11.35
+      },
+      "ATHERENERG": {
+        "deliv_pct": 34.1,
+        "deliv_cr": 83.7
+      },
+      "ATLANTAELE": {
+        "deliv_pct": 42.29,
+        "deliv_cr": 4.08
+      },
+      "ATUL": {
+        "deliv_pct": 51.98,
+        "deliv_cr": 5.21
+      },
+      "AUBANK": {
+        "deliv_pct": 39.49,
+        "deliv_cr": 65.73
+      },
+      "AURIONPRO": {
+        "deliv_pct": 52.05,
+        "deliv_cr": 10.36
+      },
+      "AUROPHARMA": {
+        "deliv_pct": 58.54,
+        "deliv_cr": 145.13
+      },
+      "AVALON": {
+        "deliv_pct": 28.9,
+        "deliv_cr": 25.29
+      },
+      "AVANTIFEED": {
+        "deliv_pct": 26.29,
+        "deliv_cr": 8.67
+      },
+      "AVL": {
+        "deliv_pct": 41.81,
+        "deliv_cr": 1.35
+      },
+      "AWL": {
+        "deliv_pct": 35.24,
+        "deliv_cr": 5.39
+      },
+      "AXISBANK": {
+        "deliv_pct": 54.51,
+        "deliv_cr": 395.97
+      },
+      "AXISCADES": {
+        "deliv_pct": 46.14,
+        "deliv_cr": 7.72
+      },
+      "AZAD": {
+        "deliv_pct": 47.55,
+        "deliv_cr": 46.55
+      },
+      "BAJAJ-AUTO": {
+        "deliv_pct": 60.84,
+        "deliv_cr": 163.1
+      },
+      "BAJAJCON": {
+        "deliv_pct": 29.81,
+        "deliv_cr": 3.09
+      },
+      "BAJAJFINSV": {
+        "deliv_pct": 47.57,
+        "deliv_cr": 41.43
+      },
+      "BAJAJHFL": {
+        "deliv_pct": 54.48,
+        "deliv_cr": 7.37
+      },
+      "BAJAJHLDNG": {
+        "deliv_pct": 32.67,
+        "deliv_cr": 9.36
+      },
+      "BAJFINANCE": {
+        "deliv_pct": 51.05,
+        "deliv_cr": 215.76
+      },
+      "BALAMINES": {
+        "deliv_pct": 51.06,
+        "deliv_cr": 19.81
+      },
+      "BALKRISIND": {
+        "deliv_pct": 59.53,
+        "deliv_cr": 11.44
+      },
+      "BALRAMCHIN": {
+        "deliv_pct": 48.54,
+        "deliv_cr": 9.13
+      },
+      "BALUFORGE": {
+        "deliv_pct": 28.88,
+        "deliv_cr": 7.46
+      },
+      "BANCOINDIA": {
+        "deliv_pct": 46.23,
+        "deliv_cr": 3.96
+      },
+      "BANDHANBNK": {
+        "deliv_pct": 29.08,
+        "deliv_cr": 25.95
+      },
+      "BANKBARODA": {
+        "deliv_pct": 41.18,
+        "deliv_cr": 68.95
+      },
+      "BANKINDIA": {
+        "deliv_pct": 37.79,
+        "deliv_cr": 44.63
+      },
+      "BATAINDIA": {
+        "deliv_pct": 48.03,
+        "deliv_cr": 2.1
+      },
+      "BBOX": {
+        "deliv_pct": 18.63,
+        "deliv_cr": 19.72
+      },
+      "BDL": {
+        "deliv_pct": 32.51,
+        "deliv_cr": 15.52
+      },
+      "BECTORFOOD": {
+        "deliv_pct": 21.72,
+        "deliv_cr": 13.38
+      },
+      "BEL": {
+        "deliv_pct": 51.56,
+        "deliv_cr": 195.29
+      },
+      "BELRISE": {
+        "deliv_pct": 24.81,
+        "deliv_cr": 142.67
+      },
+      "BEML": {
+        "deliv_pct": 31.09,
+        "deliv_cr": 20.24
+      },
+      "BERGEPAINT": {
+        "deliv_pct": 55.03,
+        "deliv_cr": 8.21
+      },
+      "BHARATCOAL": {
+        "deliv_pct": 27.29,
+        "deliv_cr": 4.14
+      },
+      "BHARATFORG": {
+        "deliv_pct": 49.35,
+        "deliv_cr": 58.22
+      },
+      "BHARTIARTL": {
+        "deliv_pct": 70.75,
+        "deliv_cr": 710.12
+      },
+      "BHARTIHEXA": {
+        "deliv_pct": 58.74,
+        "deliv_cr": 8.42
+      },
+      "BHEL": {
+        "deliv_pct": 34.72,
+        "deliv_cr": 77.43
+      },
+      "BIOCON": {
+        "deliv_pct": 40.73,
+        "deliv_cr": 40.33
+      },
+      "BIRLACORPN": {
+        "deliv_pct": 53.01,
+        "deliv_cr": 0.64
+      },
+      "BLACKBUCK": {
+        "deliv_pct": 42.26,
+        "deliv_cr": 3.52
+      },
+      "BLS": {
+        "deliv_pct": 22.11,
+        "deliv_cr": 79.02
+      },
+      "BLUEJET": {
+        "deliv_pct": 50.62,
+        "deliv_cr": 6.74
+      },
+      "BLUESTARCO": {
+        "deliv_pct": 28.48,
+        "deliv_cr": 24.12
+      },
+      "BLUESTONE": {
+        "deliv_pct": 40.9,
+        "deliv_cr": 21.87
+      },
+      "BORORENEW": {
+        "deliv_pct": 51.03,
+        "deliv_cr": 8.09
+      },
+      "BOSCHLTD": {
+        "deliv_pct": 15.6,
+        "deliv_cr": 322.25
+      },
+      "BPCL": {
+        "deliv_pct": 56.25,
+        "deliv_cr": 71.9
+      },
+      "BRIGADE": {
+        "deliv_pct": 45.03,
+        "deliv_cr": 2.49
+      },
+      "BRITANNIA": {
+        "deliv_pct": 41.07,
+        "deliv_cr": 19.56
+      },
+      "BSE": {
+        "deliv_pct": 35.66,
+        "deliv_cr": 301.0
+      },
+      "BSOFT": {
+        "deliv_pct": 57.3,
+        "deliv_cr": 18.63
+      },
+      "CAMPUS": {
+        "deliv_pct": 37.31,
+        "deliv_cr": 8.5
+      },
+      "CAMS": {
+        "deliv_pct": 26.37,
+        "deliv_cr": 28.11
+      },
+      "CANBK": {
+        "deliv_pct": 39.2,
+        "deliv_cr": 79.14
+      },
+      "CANFINHOME": {
+        "deliv_pct": 53.12,
+        "deliv_cr": 5.53
+      },
+      "CANHLIFE": {
+        "deliv_pct": 54.9,
+        "deliv_cr": 3.99
+      },
+      "CAPILLARY": {
+        "deliv_pct": 57.65,
+        "deliv_cr": 0.65
+      },
+      "CAPLIPOINT": {
+        "deliv_pct": 41.72,
+        "deliv_cr": 2.81
+      },
+      "CARBORUNIV": {
+        "deliv_pct": 49.92,
+        "deliv_cr": 4.39
+      },
+      "CARTRADE": {
+        "deliv_pct": 65.86,
+        "deliv_cr": 31.73
+      },
+      "CASTROLIND": {
+        "deliv_pct": 86.48,
+        "deliv_cr": 19.25
+      },
+      "CCL": {
+        "deliv_pct": 54.67,
+        "deliv_cr": 5.62
+      },
+      "CDSL": {
+        "deliv_pct": 30.43,
+        "deliv_cr": 30.43
+      },
+      "CEATLTD": {
+        "deliv_pct": 52.22,
+        "deliv_cr": 9.5
+      },
+      "CEIGALL": {
+        "deliv_pct": 64.13,
+        "deliv_cr": 1.32
+      },
+      "CELLO": {
+        "deliv_pct": 44.54,
+        "deliv_cr": 1.4
+      },
+      "CEMPRO": {
+        "deliv_pct": 47.62,
+        "deliv_cr": 10.75
+      },
+      "CENTRALBK": {
+        "deliv_pct": 31.4,
+        "deliv_cr": 5.33
+      },
+      "CENTUM": {
+        "deliv_pct": 32.71,
+        "deliv_cr": 20.26
+      },
+      "CERA": {
+        "deliv_pct": 53.87,
+        "deliv_cr": 0.83
+      },
+      "CESC": {
+        "deliv_pct": 76.61,
+        "deliv_cr": 34.86
+      },
+      "CGCL": {
+        "deliv_pct": 10.92,
+        "deliv_cr": 244.26
+      },
+      "CGPOWER": {
+        "deliv_pct": 51.59,
+        "deliv_cr": 77.69
+      },
+      "CHALET": {
+        "deliv_pct": 66.98,
+        "deliv_cr": 29.48
+      },
+      "CHAMBLFERT": {
+        "deliv_pct": 58.25,
+        "deliv_cr": 6.28
+      },
+      "CHENNPETRO": {
+        "deliv_pct": 39.31,
+        "deliv_cr": 15.15
+      },
+      "CHOICEIN": {
+        "deliv_pct": 28.38,
+        "deliv_cr": 12.01
+      },
+      "CHOLAFIN": {
+        "deliv_pct": 57.17,
+        "deliv_cr": 103.07
+      },
+      "CHOLAHLDNG": {
+        "deliv_pct": 57.84,
+        "deliv_cr": 5.03
+      },
+      "CIEINDIA": {
+        "deliv_pct": 55.76,
+        "deliv_cr": 1.45
+      },
+      "CIPLA": {
+        "deliv_pct": 37.48,
+        "deliv_cr": 141.61
+      },
+      "CLEAN": {
+        "deliv_pct": 67.43,
+        "deliv_cr": 12.24
+      },
+      "CLEANMAX": {
+        "deliv_pct": 63.93,
+        "deliv_cr": 14.3
+      },
+      "CMSINFO": {
+        "deliv_pct": 39.8,
+        "deliv_cr": 5.91
+      },
+      "COALINDIA": {
+        "deliv_pct": 57.87,
+        "deliv_cr": 198.7
+      },
+      "COCHINSHIP": {
+        "deliv_pct": 35.81,
+        "deliv_cr": 19.52
+      },
+      "COFORGE": {
+        "deliv_pct": 48.07,
+        "deliv_cr": 300.69
+      },
+      "COHANCE": {
+        "deliv_pct": 24.35,
+        "deliv_cr": 54.24
+      },
+      "COLPAL": {
+        "deliv_pct": 49.85,
+        "deliv_cr": 37.14
+      },
+      "CONCOR": {
+        "deliv_pct": 48.18,
+        "deliv_cr": 22.93
+      },
+      "CONCORDBIO": {
+        "deliv_pct": 57.79,
+        "deliv_cr": 20.53
+      },
+      "COROMANDEL": {
+        "deliv_pct": 33.62,
+        "deliv_cr": 9.94
+      },
+      "CPPLUS": {
+        "deliv_pct": 50.66,
+        "deliv_cr": 57.27
+      },
+      "CRAFTSMAN": {
+        "deliv_pct": 46.39,
+        "deliv_cr": 16.05
+      },
+      "CRAMC": {
+        "deliv_pct": 61.52,
+        "deliv_cr": 1.04
+      },
+      "CREDITACC": {
+        "deliv_pct": 82.41,
+        "deliv_cr": 45.69
+      },
+      "CRISIL": {
+        "deliv_pct": 50.8,
+        "deliv_cr": 2.78
+      },
+      "CROMPTON": {
+        "deliv_pct": 30.39,
+        "deliv_cr": 31.46
+      },
+      "CSBBANK": {
+        "deliv_pct": 47.17,
+        "deliv_cr": 2.44
+      },
+      "CUB": {
+        "deliv_pct": 24.74,
+        "deliv_cr": 45.73
+      },
+      "CUMMINSIND": {
+        "deliv_pct": 55.19,
+        "deliv_cr": 52.89
+      },
+      "CUPID": {
+        "deliv_pct": 29.82,
+        "deliv_cr": 170.92
+      },
+      "CYIENT": {
+        "deliv_pct": 35.29,
+        "deliv_cr": 38.4
+      },
+      "DABUR": {
+        "deliv_pct": 30.97,
+        "deliv_cr": 23.97
+      },
+      "DALBHARAT": {
+        "deliv_pct": 56.43,
+        "deliv_cr": 26.0
+      },
+      "DATAMATICS": {
+        "deliv_pct": 49.54,
+        "deliv_cr": 0.86
+      },
+      "DATAPATTNS": {
+        "deliv_pct": 21.21,
+        "deliv_cr": 67.77
+      },
+      "DBL": {
+        "deliv_pct": 34.72,
+        "deliv_cr": 2.61
+      },
+      "DBREALTY": {
+        "deliv_pct": 37.97,
+        "deliv_cr": 0.74
+      },
+      "DCBBANK": {
+        "deliv_pct": 48.11,
+        "deliv_cr": 3.49
+      },
+      "DEEPAKFERT": {
+        "deliv_pct": 49.23,
+        "deliv_cr": 6.58
+      },
+      "DEEPAKNTR": {
+        "deliv_pct": 54.81,
+        "deliv_cr": 9.8
+      },
+      "DELHIVERY": {
+        "deliv_pct": 52.23,
+        "deliv_cr": 49.37
+      },
+      "DEVYANI": {
+        "deliv_pct": 42.41,
+        "deliv_cr": 2.19
+      },
+      "DIACABS": {
+        "deliv_pct": 50.64,
+        "deliv_cr": 22.74
+      },
+      "DIVISLAB": {
+        "deliv_pct": 54.55,
+        "deliv_cr": 343.16
+      },
+      "DIXON": {
+        "deliv_pct": 23.83,
+        "deliv_cr": 127.55
+      },
+      "DLF": {
+        "deliv_pct": 47.63,
+        "deliv_cr": 58.16
+      },
+      "DMART": {
+        "deliv_pct": 41.21,
+        "deliv_cr": 26.68
+      },
+      "DOMS": {
+        "deliv_pct": 43.81,
+        "deliv_cr": 6.26
+      },
+      "DRREDDY": {
+        "deliv_pct": 53.77,
+        "deliv_cr": 208.12
+      },
+      "DYNAMATECH": {
+        "deliv_pct": 47.93,
+        "deliv_cr": 10.54
+      },
+      "E2E": {
+        "deliv_pct": 40.37,
+        "deliv_cr": 12.41
+      },
+      "EBGNG": {
+        "deliv_pct": 52.6,
+        "deliv_cr": 4.01
+      },
+      "ECLERX": {
+        "deliv_pct": 30.27,
+        "deliv_cr": 13.03
+      },
+      "EDELWEISS": {
+        "deliv_pct": 46.28,
+        "deliv_cr": 18.03
+      },
+      "EICHERMOT": {
+        "deliv_pct": 54.99,
+        "deliv_cr": 114.58
+      },
+      "EIDPARRY": {
+        "deliv_pct": 60.59,
+        "deliv_cr": 4.38
+      },
+      "EIEL": {
+        "deliv_pct": 51.81,
+        "deliv_cr": 9.72
+      },
+      "EIHOTEL": {
+        "deliv_pct": 53.78,
+        "deliv_cr": 2.16
+      },
+      "ELECON": {
+        "deliv_pct": 53.6,
+        "deliv_cr": 8.44
+      },
+      "ELECTCAST": {
+        "deliv_pct": 52.24,
+        "deliv_cr": 3.2
+      },
+      "ELGIEQUIP": {
+        "deliv_pct": 50.99,
+        "deliv_cr": 3.19
+      },
+      "ELLEN": {
+        "deliv_pct": 59.16,
+        "deliv_cr": 3.55
+      },
+      "EMAMILTD": {
+        "deliv_pct": 62.12,
+        "deliv_cr": 3.81
+      },
+      "EMBDL": {
+        "deliv_pct": 46.03,
+        "deliv_cr": 2.73
+      },
+      "EMCURE": {
+        "deliv_pct": 62.57,
+        "deliv_cr": 24.03
+      },
+      "EMIL": {
+        "deliv_pct": 56.32,
+        "deliv_cr": 10.59
+      },
+      "EMMVEE": {
+        "deliv_pct": 39.01,
+        "deliv_cr": 19.43
+      },
+      "ENDURANCE": {
+        "deliv_pct": 46.84,
+        "deliv_cr": 6.71
+      },
+      "ENGINERSIN": {
+        "deliv_pct": 31.29,
+        "deliv_cr": 20.64
+      },
+      "ENRIN": {
+        "deliv_pct": 35.51,
+        "deliv_cr": 22.86
+      },
+      "ENTERO": {
+        "deliv_pct": 49.18,
+        "deliv_cr": 5.92
+      },
+      "EPL": {
+        "deliv_pct": 50.84,
+        "deliv_cr": 5.42
+      },
+      "EQUITASBNK": {
+        "deliv_pct": 43.25,
+        "deliv_cr": 17.46
+      },
+      "ERIS": {
+        "deliv_pct": 61.82,
+        "deliv_cr": 4.41
+      },
+      "ESCORTS": {
+        "deliv_pct": 25.83,
+        "deliv_cr": 29.87
+      },
+      "ETERNAL": {
+        "deliv_pct": 56.85,
+        "deliv_cr": 485.11
+      },
+      "EXIDEIND": {
+        "deliv_pct": 47.04,
+        "deliv_cr": 21.99
+      },
+      "FACT": {
+        "deliv_pct": 30.08,
+        "deliv_cr": 2.61
+      },
+      "FEDERALBNK": {
+        "deliv_pct": 60.67,
+        "deliv_cr": 82.85
+      },
+      "FEDFINA": {
+        "deliv_pct": 47.6,
+        "deliv_cr": 13.21
+      },
+      "FIEMIND": {
+        "deliv_pct": 48.98,
+        "deliv_cr": 6.2
+      },
+      "FINCABLES": {
+        "deliv_pct": 46.46,
+        "deliv_cr": 12.36
+      },
+      "FINPIPE": {
+        "deliv_pct": 61.21,
+        "deliv_cr": 4.77
+      },
+      "FIRSTCRY": {
+        "deliv_pct": 22.95,
+        "deliv_cr": 19.46
+      },
+      "FIVESTAR": {
+        "deliv_pct": 59.89,
+        "deliv_cr": 6.71
+      },
+      "FLUOROCHEM": {
+        "deliv_pct": 33.04,
+        "deliv_cr": 26.2
+      },
+      "FORCEMOT": {
+        "deliv_pct": 23.2,
+        "deliv_cr": 92.41
+      },
+      "FORTIS": {
+        "deliv_pct": 38.39,
+        "deliv_cr": 57.1
+      },
+      "FRACTAL": {
+        "deliv_pct": 64.4,
+        "deliv_cr": 13.12
+      },
+      "FSL": {
+        "deliv_pct": 31.27,
+        "deliv_cr": 14.77
+      },
+      "GABRIEL": {
+        "deliv_pct": 42.84,
+        "deliv_cr": 7.9
+      },
+      "GAEL": {
+        "deliv_pct": 45.55,
+        "deliv_cr": 5.28
+      },
+      "GAIL": {
+        "deliv_pct": 44.6,
+        "deliv_cr": 33.85
+      },
+      "GALLANTT": {
+        "deliv_pct": 45.12,
+        "deliv_cr": 0.97
+      },
+      "GENUSPOWER": {
+        "deliv_pct": 70.86,
+        "deliv_cr": 67.16
+      },
+      "GESHIP": {
+        "deliv_pct": 42.83,
+        "deliv_cr": 21.02
+      },
+      "GICRE": {
+        "deliv_pct": 44.29,
+        "deliv_cr": 1.49
+      },
+      "GILLETTE": {
+        "deliv_pct": 48.05,
+        "deliv_cr": 2.02
+      },
+      "GLAND": {
+        "deliv_pct": 51.64,
+        "deliv_cr": 41.01
+      },
+      "GLAXO": {
+        "deliv_pct": 59.23,
+        "deliv_cr": 8.91
+      },
+      "GLENMARK": {
+        "deliv_pct": 54.77,
+        "deliv_cr": 171.54
+      },
+      "GMDCLTD": {
+        "deliv_pct": 48.96,
+        "deliv_cr": 27.83
+      },
+      "GMRAIRPORT": {
+        "deliv_pct": 60.59,
+        "deliv_cr": 119.0
+      },
+      "GMRP&UI": {
+        "deliv_pct": 55.63,
+        "deliv_cr": 12.13
+      },
+      "GNFC": {
+        "deliv_pct": 40.77,
+        "deliv_cr": 1.88
+      },
+      "GODFRYPHLP": {
+        "deliv_pct": 24.9,
+        "deliv_cr": 8.44
+      },
+      "GODREJAGRO": {
+        "deliv_pct": 60.39,
+        "deliv_cr": 7.83
+      },
+      "GODREJCP": {
+        "deliv_pct": 48.44,
+        "deliv_cr": 41.09
+      },
+      "GODREJIND": {
+        "deliv_pct": 32.78,
+        "deliv_cr": 0.9
+      },
+      "GODREJPROP": {
+        "deliv_pct": 40.6,
+        "deliv_cr": 28.01
+      },
+      "GOKEX": {
+        "deliv_pct": 46.3,
+        "deliv_cr": 10.2
+      },
+      "GOKULAGRO": {
+        "deliv_pct": 45.74,
+        "deliv_cr": 0.53
+      },
+      "GOLDIAM": {
+        "deliv_pct": 41.44,
+        "deliv_cr": 2.42
+      },
+      "GPIL": {
+        "deliv_pct": 49.29,
+        "deliv_cr": 4.76
+      },
+      "GPPL": {
+        "deliv_pct": 59.1,
+        "deliv_cr": 3.05
+      },
+      "GRANULES": {
+        "deliv_pct": 45.96,
+        "deliv_cr": 17.01
+      },
+      "GRAPHITE": {
+        "deliv_pct": 36.55,
+        "deliv_cr": 9.29
+      },
+      "GRASIM": {
+        "deliv_pct": 55.87,
+        "deliv_cr": 135.44
+      },
+      "GRAVITA": {
+        "deliv_pct": 45.77,
+        "deliv_cr": 13.8
+      },
+      "GREAVESCOT": {
+        "deliv_pct": 39.19,
+        "deliv_cr": 39.0
+      },
+      "GRINDWELL": {
+        "deliv_pct": 52.7,
+        "deliv_cr": 5.68
+      },
+      "GROWW": {
+        "deliv_pct": 42.9,
+        "deliv_cr": 187.81
+      },
+      "GRSE": {
+        "deliv_pct": 30.05,
+        "deliv_cr": 13.23
+      },
+      "GRWRHITECH": {
+        "deliv_pct": 40.36,
+        "deliv_cr": 22.62
+      },
+      "GSFC": {
+        "deliv_pct": 48.08,
+        "deliv_cr": 1.72
+      },
+      "GUJALKALI": {
+        "deliv_pct": 37.55,
+        "deliv_cr": 1.39
+      },
+      "GVT&D": {
+        "deliv_pct": 56.22,
+        "deliv_cr": 56.73
+      },
+      "HAL": {
+        "deliv_pct": 35.59,
+        "deliv_cr": 97.02
+      },
+      "HAPPSTMNDS": {
+        "deliv_pct": 39.68,
+        "deliv_cr": 2.01
+      },
+      "HAPPYFORGE": {
+        "deliv_pct": 49.98,
+        "deliv_cr": 27.05
+      },
+      "HAVELLS": {
+        "deliv_pct": 27.72,
+        "deliv_cr": 21.26
+      },
+      "HBLENGINE": {
+        "deliv_pct": 49.49,
+        "deliv_cr": 12.51
+      },
+      "HCC": {
+        "deliv_pct": 39.02,
+        "deliv_cr": 5.43
+      },
+      "HCG": {
+        "deliv_pct": 52.52,
+        "deliv_cr": 3.85
+      },
+      "HCLTECH": {
+        "deliv_pct": 41.0,
+        "deliv_cr": 67.36
+      },
+      "HDBFS": {
+        "deliv_pct": 59.46,
+        "deliv_cr": 10.49
+      },
+      "HDFCAMC": {
+        "deliv_pct": 57.38,
+        "deliv_cr": 64.78
+      },
+      "HDFCBANK": {
+        "deliv_pct": 51.88,
+        "deliv_cr": 885.62
+      },
+      "HDFCLIFE": {
+        "deliv_pct": 45.49,
+        "deliv_cr": 22.84
+      },
+      "HEGAM": {
+        "deliv_pct": 31.15,
+        "deliv_cr": 23.52
+      },
+      "HERITGFOOD": {
+        "deliv_pct": 51.73,
+        "deliv_cr": 1.71
+      },
+      "HEROMOTOCO": {
+        "deliv_pct": 50.12,
+        "deliv_cr": 98.15
+      },
+      "HEXT": {
+        "deliv_pct": 46.32,
+        "deliv_cr": 13.16
+      },
+      "HFCL": {
+        "deliv_pct": 58.36,
+        "deliv_cr": 56.31
+      },
+      "HGINFRA": {
+        "deliv_pct": 18.54,
+        "deliv_cr": 1.81
+      },
+      "HINDALCO": {
+        "deliv_pct": 48.09,
+        "deliv_cr": 85.85
+      },
+      "HINDCOPPER": {
+        "deliv_pct": 43.74,
+        "deliv_cr": 45.3
+      },
+      "HINDPETRO": {
+        "deliv_pct": 53.46,
+        "deliv_cr": 83.21
+      },
+      "HINDUNILVR": {
+        "deliv_pct": 63.69,
+        "deliv_cr": 114.16
+      },
+      "HINDZINC": {
+        "deliv_pct": 37.16,
+        "deliv_cr": 31.35
+      },
+      "HOMEFIRST": {
+        "deliv_pct": 65.11,
+        "deliv_cr": 6.36
+      },
+      "HONASA": {
+        "deliv_pct": 39.45,
+        "deliv_cr": 36.68
+      },
+      "HONAUT": {
+        "deliv_pct": 44.29,
+        "deliv_cr": 4.49
+      },
+      "HSCL": {
+        "deliv_pct": 43.82,
+        "deliv_cr": 16.29
+      },
+      "HUDCO": {
+        "deliv_pct": 51.96,
+        "deliv_cr": 11.85
+      },
+      "HYUNDAI": {
+        "deliv_pct": 54.87,
+        "deliv_cr": 47.15
+      },
+      "ICICIAMC": {
+        "deliv_pct": 74.89,
+        "deliv_cr": 55.11
+      },
+      "ICICIBANK": {
+        "deliv_pct": 64.08,
+        "deliv_cr": 884.46
+      },
+      "ICICIGI": {
+        "deliv_pct": 60.01,
+        "deliv_cr": 66.71
+      },
+      "ICICILIFE": {
+        "deliv_pct": 55.15,
+        "deliv_cr": 87.65
+      },
+      "ICIL": {
+        "deliv_pct": 45.99,
+        "deliv_cr": 6.95
+      },
+      "IDBI": {
+        "deliv_pct": 43.52,
+        "deliv_cr": 5.54
+      },
+      "IDEA": {
+        "deliv_pct": 21.45,
+        "deliv_cr": 84.12
+      },
+      "IDFCFIRSTB": {
+        "deliv_pct": 65.9,
+        "deliv_cr": 158.77
+      },
+      "IEX": {
+        "deliv_pct": 51.17,
+        "deliv_cr": 8.3
+      },
+      "IFBIND": {
+        "deliv_pct": 55.53,
+        "deliv_cr": 1.54
+      },
+      "IFCI": {
+        "deliv_pct": 22.43,
+        "deliv_cr": 8.31
+      },
+      "IGIL": {
+        "deliv_pct": 57.29,
+        "deliv_cr": 23.36
+      },
+      "IGL": {
+        "deliv_pct": 56.04,
+        "deliv_cr": 4.45
+      },
+      "IIFL": {
+        "deliv_pct": 30.71,
+        "deliv_cr": 195.14
+      },
+      "IIFLCAPS": {
+        "deliv_pct": 74.71,
+        "deliv_cr": 26.83
+      },
+      "IKS": {
+        "deliv_pct": 57.08,
+        "deliv_cr": 5.39
+      },
+      "IMFA": {
+        "deliv_pct": 57.4,
+        "deliv_cr": 3.22
+      },
+      "INDGN": {
+        "deliv_pct": 64.94,
+        "deliv_cr": 24.62
+      },
+      "INDHOTEL": {
+        "deliv_pct": 68.17,
+        "deliv_cr": 98.92
+      },
+      "INDIACEM": {
+        "deliv_pct": 34.92,
+        "deliv_cr": 1.78
+      },
+      "INDIAGLYCO": {
+        "deliv_pct": 34.01,
+        "deliv_cr": 1.1
+      },
+      "INDIAMART": {
+        "deliv_pct": 57.5,
+        "deliv_cr": 5.58
+      },
+      "INDIANB": {
+        "deliv_pct": 41.54,
+        "deliv_cr": 33.61
+      },
+      "INDIGO": {
+        "deliv_pct": 62.2,
+        "deliv_cr": 774.17
+      },
+      "INDIGOPNTS": {
+        "deliv_pct": 45.37,
+        "deliv_cr": 1.73
+      },
+      "INDUSINDBK": {
+        "deliv_pct": 46.15,
+        "deliv_cr": 57.41
+      },
+      "INDUSTOWER": {
+        "deliv_pct": 65.17,
+        "deliv_cr": 73.56
+      },
+      "INFY": {
+        "deliv_pct": 43.66,
+        "deliv_cr": 224.86
+      },
+      "INOXINDIA": {
+        "deliv_pct": 37.2,
+        "deliv_cr": 25.46
+      },
+      "INOXWIND": {
+        "deliv_pct": 33.35,
+        "deliv_cr": 53.14
+      },
+      "INTELLECT": {
+        "deliv_pct": 46.09,
+        "deliv_cr": 8.99
+      },
+      "IOB": {
+        "deliv_pct": 43.87,
+        "deliv_cr": 4.44
+      },
+      "IOC": {
+        "deliv_pct": 49.9,
+        "deliv_cr": 62.19
+      },
+      "IONEXCHANG": {
+        "deliv_pct": 15.59,
+        "deliv_cr": 5.97
+      },
+      "IPCALAB": {
+        "deliv_pct": 73.19,
+        "deliv_cr": 42.1
+      },
+      "IRB": {
+        "deliv_pct": 46.5,
+        "deliv_cr": 2.69
+      },
+      "IRCON": {
+        "deliv_pct": 22.06,
+        "deliv_cr": 6.32
+      },
+      "IRCTC": {
+        "deliv_pct": 48.41,
+        "deliv_cr": 13.09
+      },
+      "IREDA": {
+        "deliv_pct": 5.76,
+        "deliv_cr": 44.51
+      },
+      "IRFC": {
+        "deliv_pct": 17.24,
+        "deliv_cr": 26.85
+      },
+      "ITC": {
+        "deliv_pct": 45.93,
+        "deliv_cr": 152.62
+      },
+      "ITCHOTELS": {
+        "deliv_pct": 54.17,
+        "deliv_cr": 16.19
+      },
+      "ITI": {
+        "deliv_pct": 30.68,
+        "deliv_cr": 1.14
+      },
+      "IXIGO": {
+        "deliv_pct": 44.52,
+        "deliv_cr": 4.93
+      },
+      "J&KBANK": {
+        "deliv_pct": 39.52,
+        "deliv_cr": 9.05
+      },
+      "JAIBALAJI": {
+        "deliv_pct": 29.45,
+        "deliv_cr": 3.95
+      },
+      "JAINREC": {
+        "deliv_pct": 37.71,
+        "deliv_cr": 6.63
+      },
+      "JAMNAAUTO": {
+        "deliv_pct": 44.94,
+        "deliv_cr": 4.73
+      },
+      "JAYNECOIND": {
+        "deliv_pct": 46.88,
+        "deliv_cr": 12.72
+      },
+      "JBMA": {
+        "deliv_pct": 9.22,
+        "deliv_cr": 81.59
+      },
+      "JINDALSAW": {
+        "deliv_pct": 47.63,
+        "deliv_cr": 2.73
+      },
+      "JINDALSTEL": {
+        "deliv_pct": 40.92,
+        "deliv_cr": 19.02
+      },
+      "JIOFIN": {
+        "deliv_pct": 40.52,
+        "deliv_cr": 109.12
+      },
+      "JKCEMENT": {
+        "deliv_pct": 43.46,
+        "deliv_cr": 3.84
+      },
+      "JKPAPER": {
+        "deliv_pct": 53.42,
+        "deliv_cr": 5.26
+      },
+      "JKTYRE": {
+        "deliv_pct": 40.9,
+        "deliv_cr": 3.32
+      },
+      "JMFINANCIL": {
+        "deliv_pct": 52.22,
+        "deliv_cr": 11.02
+      },
+      "JPPOWER": {
+        "deliv_pct": 25.43,
+        "deliv_cr": 10.68
+      },
+      "JSFB": {
+        "deliv_pct": 60.01,
+        "deliv_cr": 4.29
+      },
+      "JSL": {
+        "deliv_pct": 54.06,
+        "deliv_cr": 7.29
+      },
+      "JSLL": {
+        "deliv_pct": 34.06,
+        "deliv_cr": 3.49
+      },
+      "JSWCEMENT": {
+        "deliv_pct": 44.81,
+        "deliv_cr": 2.94
+      },
+      "JSWENERGY": {
+        "deliv_pct": 48.82,
+        "deliv_cr": 18.11
+      },
+      "JSWINFRA": {
+        "deliv_pct": 68.52,
+        "deliv_cr": 38.35
+      },
+      "JSWSTEEL": {
+        "deliv_pct": 47.08,
+        "deliv_cr": 59.95
+      },
+      "JUBLFOOD": {
+        "deliv_pct": 43.38,
+        "deliv_cr": 30.68
+      },
+      "JUBLINGREA": {
+        "deliv_pct": 48.48,
+        "deliv_cr": 15.68
+      },
+      "JUBLPHARMA": {
+        "deliv_pct": 40.03,
+        "deliv_cr": 14.89
+      },
+      "JUSTDIAL": {
+        "deliv_pct": 49.77,
+        "deliv_cr": 1.22
+      },
+      "JWL": {
+        "deliv_pct": 29.37,
+        "deliv_cr": 5.21
+      },
+      "JYOTHYLAB": {
+        "deliv_pct": 48.38,
+        "deliv_cr": 2.38
+      },
+      "JYOTICNC": {
+        "deliv_pct": 46.62,
+        "deliv_cr": 33.43
+      },
+      "KAJARIACER": {
+        "deliv_pct": 54.04,
+        "deliv_cr": 8.15
+      },
+      "KALYANKJIL": {
+        "deliv_pct": 16.42,
+        "deliv_cr": 126.68
+      },
+      "KANSAINER": {
+        "deliv_pct": 60.79,
+        "deliv_cr": 0.75
+      },
+      "KARURVYSYA": {
+        "deliv_pct": 51.92,
+        "deliv_cr": 113.34
+      },
+      "KAYNES": {
+        "deliv_pct": 14.41,
+        "deliv_cr": 91.98
+      },
+      "KEC": {
+        "deliv_pct": 29.5,
+        "deliv_cr": 18.54
+      },
+      "KEI": {
+        "deliv_pct": 34.28,
+        "deliv_cr": 53.82
+      },
+      "KFINTECH": {
+        "deliv_pct": 41.97,
+        "deliv_cr": 30.16
+      },
+      "KIMS": {
+        "deliv_pct": 45.0,
+        "deliv_cr": 5.17
+      },
+      "KIRLOSBROS": {
+        "deliv_pct": 56.63,
+        "deliv_cr": 1.03
+      },
+      "KIRLOSENG": {
+        "deliv_pct": 48.65,
+        "deliv_cr": 16.53
+      },
+      "KIRLPNU": {
+        "deliv_pct": 41.77,
+        "deliv_cr": 5.41
+      },
+      "KITEX": {
+        "deliv_pct": 24.08,
+        "deliv_cr": 3.86
+      },
+      "KMEW": {
+        "deliv_pct": 29.16,
+        "deliv_cr": 16.4
+      },
+      "KNRCON": {
+        "deliv_pct": 24.07,
+        "deliv_cr": 2.11
+      },
+      "KOTAKBANK": {
+        "deliv_pct": 74.1,
+        "deliv_cr": 685.82
+      },
+      "KPIGREEN": {
+        "deliv_pct": 39.47,
+        "deliv_cr": 4.4
+      },
+      "KPIL": {
+        "deliv_pct": 58.12,
+        "deliv_cr": 7.94
+      },
+      "KPITTECH": {
+        "deliv_pct": 33.11,
+        "deliv_cr": 14.77
+      },
+      "KPRMILL": {
+        "deliv_pct": 56.23,
+        "deliv_cr": 13.23
+      },
+      "KRBL": {
+        "deliv_pct": 43.06,
+        "deliv_cr": 3.59
+      },
+      "KRN": {
+        "deliv_pct": 54.46,
+        "deliv_cr": 21.28
+      },
+      "KSB": {
+        "deliv_pct": 45.18,
+        "deliv_cr": 1.34
+      },
+      "KSCL": {
+        "deliv_pct": 21.67,
+        "deliv_cr": 6.59
+      },
+      "KTKBANK": {
+        "deliv_pct": 38.48,
+        "deliv_cr": 11.21
+      },
+      "KWIL": {
+        "deliv_pct": 37.09,
+        "deliv_cr": 8.96
+      },
+      "LALPATHLAB": {
+        "deliv_pct": 62.4,
+        "deliv_cr": 19.92
+      },
+      "LATENTVIEW": {
+        "deliv_pct": 47.22,
+        "deliv_cr": 1.85
+      },
+      "LAURUSLABS": {
+        "deliv_pct": 33.54,
+        "deliv_cr": 255.23
+      },
+      "LEMONTREE": {
+        "deliv_pct": 58.71,
+        "deliv_cr": 9.99
+      },
+      "LENSKART": {
+        "deliv_pct": 49.2,
+        "deliv_cr": 84.02
+      },
+      "LGEINDIA": {
+        "deliv_pct": 65.46,
+        "deliv_cr": 64.75
+      },
+      "LICHSGFIN": {
+        "deliv_pct": 40.17,
+        "deliv_cr": 39.91
+      },
+      "LICI": {
+        "deliv_pct": 53.43,
+        "deliv_cr": 89.24
+      },
+      "LINDEINDIA": {
+        "deliv_pct": 43.65,
+        "deliv_cr": 3.35
+      },
+      "LLOYDSENGG": {
+        "deliv_pct": 32.71,
+        "deliv_cr": 7.16
+      },
+      "LLOYDSENT": {
+        "deliv_pct": 50.66,
+        "deliv_cr": 2.31
+      },
+      "LLOYDSME": {
+        "deliv_pct": 45.4,
+        "deliv_cr": 43.35
+      },
+      "LODHA": {
+        "deliv_pct": 41.93,
+        "deliv_cr": 46.25
+      },
+      "LOTUSDEV": {
+        "deliv_pct": 55.12,
+        "deliv_cr": 38.7
+      },
+      "LT": {
+        "deliv_pct": 56.59,
+        "deliv_cr": 275.04
+      },
+      "LTF": {
+        "deliv_pct": 40.71,
+        "deliv_cr": 17.39
+      },
+      "LTFOODS": {
+        "deliv_pct": 55.78,
+        "deliv_cr": 6.25
+      },
+      "LTM": {
+        "deliv_pct": 31.86,
+        "deliv_cr": 23.03
+      },
+      "LTTS": {
+        "deliv_pct": 43.84,
+        "deliv_cr": 47.37
+      },
+      "LUMAXIND": {
+        "deliv_pct": 38.54,
+        "deliv_cr": 3.68
+      },
+      "LUMAXTECH": {
+        "deliv_pct": 55.95,
+        "deliv_cr": 40.41
+      },
+      "LUPIN": {
+        "deliv_pct": 46.11,
+        "deliv_cr": 87.88
+      },
+      "LXCHEM": {
+        "deliv_pct": 47.34,
+        "deliv_cr": 2.81
+      },
+      "M&M": {
+        "deliv_pct": 55.97,
+        "deliv_cr": 232.89
+      },
+      "M&MFIN": {
+        "deliv_pct": 62.69,
+        "deliv_cr": 110.32
+      },
+      "MAHABANK": {
+        "deliv_pct": 21.16,
+        "deliv_cr": 123.28
+      },
+      "MANAPPURAM": {
+        "deliv_pct": 29.39,
+        "deliv_cr": 80.87
+      },
+      "MANKIND": {
+        "deliv_pct": 54.58,
+        "deliv_cr": 53.78
+      },
+      "MANORAMA": {
+        "deliv_pct": 53.59,
+        "deliv_cr": 5.11
+      },
+      "MANYAVAR": {
+        "deliv_pct": 59.8,
+        "deliv_cr": 1.25
+      },
+      "MAPMYINDIA": {
+        "deliv_pct": 27.27,
+        "deliv_cr": 4.67
+      },
+      "MARICO": {
+        "deliv_pct": 59.31,
+        "deliv_cr": 60.37
+      },
+      "MARKSANS": {
+        "deliv_pct": 40.1,
+        "deliv_cr": 8.32
+      },
+      "MARUTI": {
+        "deliv_pct": 52.51,
+        "deliv_cr": 357.75
+      },
+      "MASTEK": {
+        "deliv_pct": 47.6,
+        "deliv_cr": 1.91
+      },
+      "MAXHEALTH": {
+        "deliv_pct": 61.95,
+        "deliv_cr": 208.55
+      },
+      "MAZDOCK": {
+        "deliv_pct": 27.66,
+        "deliv_cr": 21.01
+      },
+      "MBAPL": {
+        "deliv_pct": 56.38,
+        "deliv_cr": 5.71
+      },
+      "MCX": {
+        "deliv_pct": 36.15,
+        "deliv_cr": 205.0
+      },
+      "MEDANTA": {
+        "deliv_pct": 54.73,
+        "deliv_cr": 22.33
+      },
+      "MEDPLUS": {
+        "deliv_pct": 56.28,
+        "deliv_cr": 1.09
+      },
+      "MEESHO": {
+        "deliv_pct": 53.51,
+        "deliv_cr": 158.46
+      },
+      "METROPOLIS": {
+        "deliv_pct": 48.86,
+        "deliv_cr": 14.61
+      },
+      "MFSL": {
+        "deliv_pct": 57.18,
+        "deliv_cr": 26.56
+      },
+      "MGL": {
+        "deliv_pct": 53.45,
+        "deliv_cr": 5.49
+      },
+      "MIDHANI": {
+        "deliv_pct": 49.84,
+        "deliv_cr": 6.97
+      },
+      "MINDACORP": {
+        "deliv_pct": 50.27,
+        "deliv_cr": 7.43
+      },
+      "MMTC": {
+        "deliv_pct": 36.42,
+        "deliv_cr": 1.08
+      },
+      "MOIL": {
+        "deliv_pct": 56.37,
+        "deliv_cr": 6.57
+      },
+      "MOTHERSON": {
+        "deliv_pct": 58.85,
+        "deliv_cr": 122.02
+      },
+      "MOTILALOFS": {
+        "deliv_pct": 34.15,
+        "deliv_cr": 31.0
+      },
+      "MPHASIS": {
+        "deliv_pct": 42.23,
+        "deliv_cr": 33.62
+      },
+      "MRF": {
+        "deliv_pct": 37.68,
+        "deliv_cr": 7.12
+      },
+      "MRPL": {
+        "deliv_pct": 28.37,
+        "deliv_cr": 5.91
+      },
+      "MSTCLTD": {
+        "deliv_pct": 38.02,
+        "deliv_cr": 1.62
+      },
+      "MSUMI": {
+        "deliv_pct": 56.89,
+        "deliv_cr": 30.11
+      },
+      "MTARTECH": {
+        "deliv_pct": 47.13,
+        "deliv_cr": 42.01
+      },
+      "MUTHOOTFIN": {
+        "deliv_pct": 42.71,
+        "deliv_cr": 57.97
+      },
+      "NAM-INDIA": {
+        "deliv_pct": 36.95,
+        "deliv_cr": 18.05
+      },
+      "NATCOPHARM": {
+        "deliv_pct": 14.6,
+        "deliv_cr": 59.21
+      },
+      "NATIONALUM": {
+        "deliv_pct": 54.58,
+        "deliv_cr": 70.24
+      },
+      "NAUKRI": {
+        "deliv_pct": 39.77,
+        "deliv_cr": 53.67
+      },
+      "NAVA": {
+        "deliv_pct": 60.11,
+        "deliv_cr": 2.88
+      },
+      "NAVINFLUOR": {
+        "deliv_pct": 41.02,
+        "deliv_cr": 36.63
+      },
+      "NAZARA": {
+        "deliv_pct": 45.28,
+        "deliv_cr": 26.16
+      },
+      "NBCC": {
+        "deliv_pct": 14.04,
+        "deliv_cr": 20.44
+      },
+      "NCC": {
+        "deliv_pct": 47.41,
+        "deliv_cr": 9.86
+      },
+      "NEOGEN": {
+        "deliv_pct": 47.32,
+        "deliv_cr": 5.75
+      },
+      "NEPHROPLUS": {
+        "deliv_pct": 61.63,
+        "deliv_cr": 1.46
+      },
+      "NESTLEIND": {
+        "deliv_pct": 47.95,
+        "deliv_cr": 43.77
+      },
+      "NETWEB": {
+        "deliv_pct": 28.61,
+        "deliv_cr": 26.64
+      },
+      "NETWORK18": {
+        "deliv_pct": 31.58,
+        "deliv_cr": 3.53
+      },
+      "NEULANDLAB": {
+        "deliv_pct": 43.71,
+        "deliv_cr": 71.06
+      },
+      "NEWGEN": {
+        "deliv_pct": 38.79,
+        "deliv_cr": 5.49
+      },
+      "NFL": {
+        "deliv_pct": 40.65,
+        "deliv_cr": 1.11
+      },
+      "NH": {
+        "deliv_pct": 48.39,
+        "deliv_cr": 14.79
+      },
+      "NHPC": {
+        "deliv_pct": 27.62,
+        "deliv_cr": 17.89
+      },
+      "NIACL": {
+        "deliv_pct": 37.16,
+        "deliv_cr": 0.96
+      },
+      "NIVABUPA": {
+        "deliv_pct": 53.0,
+        "deliv_cr": 3.22
+      },
+      "NLCINDIA": {
+        "deliv_pct": 41.99,
+        "deliv_cr": 6.78
+      },
+      "NMDC": {
+        "deliv_pct": 43.55,
+        "deliv_cr": 13.92
+      },
+      "NORTHARC": {
+        "deliv_pct": 47.22,
+        "deliv_cr": 7.76
+      },
+      "NSLNISP": {
+        "deliv_pct": 43.14,
+        "deliv_cr": 2.65
+      },
+      "NTPC": {
+        "deliv_pct": 51.84,
+        "deliv_cr": 116.81
+      },
+      "NTPCGREEN": {
+        "deliv_pct": 39.88,
+        "deliv_cr": 3.55
+      },
+      "NUVAMA": {
+        "deliv_pct": 46.06,
+        "deliv_cr": 17.01
+      },
+      "NUVOCO": {
+        "deliv_pct": 44.91,
+        "deliv_cr": 0.9
+      },
+      "NYKAA": {
+        "deliv_pct": 52.75,
+        "deliv_cr": 84.65
+      },
+      "OBEROIRLTY": {
+        "deliv_pct": 29.07,
+        "deliv_cr": 14.33
+      },
+      "OFSS": {
+        "deliv_pct": 31.5,
+        "deliv_cr": 39.85
+      },
+      "OIL": {
+        "deliv_pct": 61.68,
+        "deliv_cr": 104.16
+      },
+      "OLAELEC": {
+        "deliv_pct": 25.68,
+        "deliv_cr": 72.04
+      },
+      "OLECTRA": {
+        "deliv_pct": 5.8,
+        "deliv_cr": 99.11
+      },
+      "ONESOURCE": {
+        "deliv_pct": 54.9,
+        "deliv_cr": 17.52
+      },
+      "ONGC": {
+        "deliv_pct": 51.05,
+        "deliv_cr": 64.01
+      },
+      "OSWALPUMPS": {
+        "deliv_pct": 21.51,
+        "deliv_cr": 5.35
+      },
+      "PAGEIND": {
+        "deliv_pct": 40.73,
+        "deliv_cr": 37.89
+      },
+      "PAISALO": {
+        "deliv_pct": 44.32,
+        "deliv_cr": 31.21
+      },
+      "PARADEEP": {
+        "deliv_pct": 40.84,
+        "deliv_cr": 10.67
+      },
+      "PARAS": {
+        "deliv_pct": 24.97,
+        "deliv_cr": 47.39
+      },
+      "PARKHOSPS": {
+        "deliv_pct": 58.04,
+        "deliv_cr": 3.11
+      },
+      "PATANJALI": {
+        "deliv_pct": 41.57,
+        "deliv_cr": 106.76
+      },
+      "PAYTM": {
+        "deliv_pct": 57.32,
+        "deliv_cr": 302.72
+      },
+      "PCBL": {
+        "deliv_pct": 35.8,
+        "deliv_cr": 3.82
+      },
+      "PCJEWELLER": {
+        "deliv_pct": 18.81,
+        "deliv_cr": 51.93
+      },
+      "PDSL": {
+        "deliv_pct": 45.4,
+        "deliv_cr": 4.57
+      },
+      "PERSISTENT": {
+        "deliv_pct": 33.47,
+        "deliv_cr": 38.06
+      },
+      "PETRONET": {
+        "deliv_pct": 56.51,
+        "deliv_cr": 62.12
+      },
+      "PFC": {
+        "deliv_pct": 34.44,
+        "deliv_cr": 115.95
+      },
+      "PFIZER": {
+        "deliv_pct": 50.83,
+        "deliv_cr": 1.4
+      },
+      "PFOCUS": {
+        "deliv_pct": 6.35,
+        "deliv_cr": 4.7
+      },
+      "PGEL": {
+        "deliv_pct": 30.92,
+        "deliv_cr": 13.51
+      },
+      "PGHL": {
+        "deliv_pct": 67.55,
+        "deliv_cr": 1.28
+      },
+      "PGIL": {
+        "deliv_pct": 32.88,
+        "deliv_cr": 7.59
+      },
+      "PHOENIXLTD": {
+        "deliv_pct": 54.14,
+        "deliv_cr": 194.86
+      },
+      "PICCADIL": {
+        "deliv_pct": 55.5,
+        "deliv_cr": 3.72
+      },
+      "PIDILITIND": {
+        "deliv_pct": 46.75,
+        "deliv_cr": 18.19
+      },
+      "PIIND": {
+        "deliv_pct": 24.2,
+        "deliv_cr": 22.05
+      },
+      "PINELABS": {
+        "deliv_pct": 35.55,
+        "deliv_cr": 21.2
+      },
+      "PIRAMALFIN": {
+        "deliv_pct": 49.22,
+        "deliv_cr": 9.17
+      },
+      "PNB": {
+        "deliv_pct": 23.76,
+        "deliv_cr": 36.49
+      },
+      "PNBHOUSING": {
+        "deliv_pct": 49.8,
+        "deliv_cr": 13.17
+      },
+      "PNCINFRA": {
+        "deliv_pct": 39.51,
+        "deliv_cr": 1.25
+      },
+      "PNGJL": {
+        "deliv_pct": 40.41,
+        "deliv_cr": 3.11
+      },
+      "POLICYBZR": {
+        "deliv_pct": 37.83,
+        "deliv_cr": 81.48
+      },
+      "POLYCAB": {
+        "deliv_pct": 41.55,
+        "deliv_cr": 89.65
+      },
+      "POLYMED": {
+        "deliv_pct": 36.04,
+        "deliv_cr": 32.94
+      },
+      "POONAWALLA": {
+        "deliv_pct": 47.78,
+        "deliv_cr": 38.35
+      },
+      "POWERGRID": {
+        "deliv_pct": 54.34,
+        "deliv_cr": 95.73
+      },
+      "POWERINDIA": {
+        "deliv_pct": 41.92,
+        "deliv_cr": 98.93
+      },
+      "POWERMECH": {
+        "deliv_pct": 49.51,
+        "deliv_cr": 3.16
+      },
+      "PPLPHARMA": {
+        "deliv_pct": 42.0,
+        "deliv_cr": 25.81
+      },
+      "PRAJIND": {
+        "deliv_pct": 36.08,
+        "deliv_cr": 4.47
+      },
+      "PRECWIRE": {
+        "deliv_pct": 42.58,
+        "deliv_cr": 2.34
+      },
+      "PREMIERENE": {
+        "deliv_pct": 32.5,
+        "deliv_cr": 61.49
+      },
+      "PRESTIGE": {
+        "deliv_pct": 52.61,
+        "deliv_cr": 68.77
+      },
+      "PRICOLLTD": {
+        "deliv_pct": 53.83,
+        "deliv_cr": 11.25
+      },
+      "PRIVISCL": {
+        "deliv_pct": 69.02,
+        "deliv_cr": 16.26
+      },
+      "PTC": {
+        "deliv_pct": 57.65,
+        "deliv_cr": 3.54
+      },
+      "PTCIL": {
+        "deliv_pct": 41.66,
+        "deliv_cr": 14.91
+      },
+      "PURVA": {
+        "deliv_pct": 43.02,
+        "deliv_cr": 0.27
+      },
+      "PVRINOX": {
+        "deliv_pct": 46.34,
+        "deliv_cr": 23.24
+      },
+      "PWL": {
+        "deliv_pct": 42.1,
+        "deliv_cr": 51.11
+      },
+      "QPOWER": {
+        "deliv_pct": 37.96,
+        "deliv_cr": 9.61
+      },
+      "QUESS": {
+        "deliv_pct": 48.17,
+        "deliv_cr": 0.94
+      },
+      "RADICO": {
+        "deliv_pct": 61.69,
+        "deliv_cr": 63.26
+      },
+      "RAILTEL": {
+        "deliv_pct": 17.49,
+        "deliv_cr": 4.21
+      },
+      "RAIN": {
+        "deliv_pct": 50.81,
+        "deliv_cr": 22.96
+      },
+      "RAINBOW": {
+        "deliv_pct": 59.84,
+        "deliv_cr": 10.38
+      },
+      "RALLIS": {
+        "deliv_pct": 57.28,
+        "deliv_cr": 1.96
+      },
+      "RAMCOCEM": {
+        "deliv_pct": 70.49,
+        "deliv_cr": 16.97
+      },
+      "RATEGAIN": {
+        "deliv_pct": 47.43,
+        "deliv_cr": 27.47
+      },
+      "RATNAMANI": {
+        "deliv_pct": 81.03,
+        "deliv_cr": 4.72
+      },
+      "RAYMONDLSL": {
+        "deliv_pct": 32.97,
+        "deliv_cr": 3.33
+      },
+      "RBA": {
+        "deliv_pct": 71.47,
+        "deliv_cr": 17.43
+      },
+      "RBLBANK": {
+        "deliv_pct": 37.27,
+        "deliv_cr": 38.06
+      },
+      "RCF": {
+        "deliv_pct": 41.78,
+        "deliv_cr": 2.2
+      },
+      "RECLTD": {
+        "deliv_pct": 22.59,
+        "deliv_cr": 25.39
+      },
+      "REDINGTON": {
+        "deliv_pct": 35.7,
+        "deliv_cr": 33.3
+      },
+      "REFEX": {
+        "deliv_pct": 34.3,
+        "deliv_cr": 1.68
+      },
+      "RELAXO": {
+        "deliv_pct": 35.72,
+        "deliv_cr": 1.87
+      },
+      "RELIANCE": {
+        "deliv_pct": 53.18,
+        "deliv_cr": 424.52
+      },
+      "RELIGARE": {
+        "deliv_pct": 67.71,
+        "deliv_cr": 6.48
+      },
+      "RENUKA": {
+        "deliv_pct": 34.74,
+        "deliv_cr": 2.93
+      },
+      "RESPONIND": {
+        "deliv_pct": 59.22,
+        "deliv_cr": 0.88
+      },
+      "RHIM": {
+        "deliv_pct": 58.62,
+        "deliv_cr": 2.55
+      },
+      "RITES": {
+        "deliv_pct": 35.17,
+        "deliv_cr": 1.73
+      },
+      "RKFORGE": {
+        "deliv_pct": 44.89,
+        "deliv_cr": 12.53
+      },
+      "ROUTE": {
+        "deliv_pct": 42.91,
+        "deliv_cr": 1.21
+      },
+      "RPOWER": {
+        "deliv_pct": 26.21,
+        "deliv_cr": 5.36
+      },
+      "RRKABEL": {
+        "deliv_pct": 36.37,
+        "deliv_cr": 9.65
+      },
+      "RTNPOWER": {
+        "deliv_pct": 51.88,
+        "deliv_cr": 2.95
+      },
+      "RUBICON": {
+        "deliv_pct": 43.56,
+        "deliv_cr": 13.21
+      },
+      "RVNL": {
+        "deliv_pct": 16.04,
+        "deliv_cr": 23.29
+      },
+      "SAFARI": {
+        "deliv_pct": 40.42,
+        "deliv_cr": 4.58
+      },
+      "SAGILITY": {
+        "deliv_pct": 57.1,
+        "deliv_cr": 34.43
+      },
+      "SAIL": {
+        "deliv_pct": 42.55,
+        "deliv_cr": 69.35
+      },
+      "SAILIFE": {
+        "deliv_pct": 54.18,
+        "deliv_cr": 133.04
+      },
+      "SAMHI": {
+        "deliv_pct": 50.91,
+        "deliv_cr": 2.95
+      },
+      "SAMMAANCAP": {
+        "deliv_pct": 52.43,
+        "deliv_cr": 42.48
+      },
+      "SANDUMA": {
+        "deliv_pct": 51.23,
+        "deliv_cr": 3.17
+      },
+      "SANSERA": {
+        "deliv_pct": 51.41,
+        "deliv_cr": 40.63
+      },
+      "SAPPHIRE": {
+        "deliv_pct": 39.44,
+        "deliv_cr": 1.01
+      },
+      "SARDAEN": {
+        "deliv_pct": 53.37,
+        "deliv_cr": 2.11
+      },
+      "SAREGAMA": {
+        "deliv_pct": 41.42,
+        "deliv_cr": 7.9
+      },
+      "SBFC": {
+        "deliv_pct": 60.3,
+        "deliv_cr": 2.1
+      },
+      "SBICARD": {
+        "deliv_pct": 53.5,
+        "deliv_cr": 36.3
+      },
+      "SBILIFE": {
+        "deliv_pct": 53.69,
+        "deliv_cr": 66.26
+      },
+      "SBIN": {
+        "deliv_pct": 39.7,
+        "deliv_cr": 215.65
+      },
+      "SCHAEFFLER": {
+        "deliv_pct": 57.47,
+        "deliv_cr": 8.94
+      },
+      "SCHNEIDER": {
+        "deliv_pct": 40.68,
+        "deliv_cr": 4.21
+      },
+      "SCI": {
+        "deliv_pct": 16.59,
+        "deliv_cr": 54.46
+      },
+      "SENCO": {
+        "deliv_pct": 32.26,
+        "deliv_cr": 3.64
+      },
+      "SENORES": {
+        "deliv_pct": 42.14,
+        "deliv_cr": 3.9
+      },
+      "SFL": {
+        "deliv_pct": 29.56,
+        "deliv_cr": 3.65
+      },
+      "SGMART": {
+        "deliv_pct": 62.97,
+        "deliv_cr": 54.63
+      },
+      "SHADOWFAX": {
+        "deliv_pct": 46.61,
+        "deliv_cr": 13.86
+      },
+      "SHAILY": {
+        "deliv_pct": 44.01,
+        "deliv_cr": 22.11
+      },
+      "SHAKTIPUMP": {
+        "deliv_pct": 4.79,
+        "deliv_cr": 20.19
+      },
+      "SHARDACROP": {
+        "deliv_pct": 52.35,
+        "deliv_cr": 2.78
+      },
+      "SHAREINDIA": {
+        "deliv_pct": 33.83,
+        "deliv_cr": 3.35
+      },
+      "SHILCTECH": {
+        "deliv_pct": 66.09,
+        "deliv_cr": 1.12
+      },
+      "SHILPAMED": {
+        "deliv_pct": 48.87,
+        "deliv_cr": 15.85
+      },
+      "SHREECEM": {
+        "deliv_pct": 42.76,
+        "deliv_cr": 19.42
+      },
+      "SHREEJISPG": {
+        "deliv_pct": 20.68,
+        "deliv_cr": 25.75
+      },
+      "SHRIPISTON": {
+        "deliv_pct": 49.18,
+        "deliv_cr": 9.48
+      },
+      "SHRIRAMFIN": {
+        "deliv_pct": 61.2,
+        "deliv_cr": 352.97
+      },
+      "SHYAMMETL": {
+        "deliv_pct": 49.94,
+        "deliv_cr": 10.08
+      },
+      "SIEMENS": {
+        "deliv_pct": 36.44,
+        "deliv_cr": 36.42
+      },
+      "SIGNATURE": {
+        "deliv_pct": 16.02,
+        "deliv_cr": 3.87
+      },
+      "SJS": {
+        "deliv_pct": 51.16,
+        "deliv_cr": 12.76
+      },
+      "SJVN": {
+        "deliv_pct": 7.97,
+        "deliv_cr": 85.69
+      },
+      "SKIPPER": {
+        "deliv_pct": 46.08,
+        "deliv_cr": 3.39
+      },
+      "SKYGOLD": {
+        "deliv_pct": 44.31,
+        "deliv_cr": 20.24
+      },
+      "SMLMAH": {
+        "deliv_pct": 31.76,
+        "deliv_cr": 7.65
+      },
+      "SOBHA": {
+        "deliv_pct": 38.34,
+        "deliv_cr": 5.16
+      },
+      "SOLARINDS": {
+        "deliv_pct": 31.29,
+        "deliv_cr": 22.91
+      },
+      "SONACOMS": {
+        "deliv_pct": 54.01,
+        "deliv_cr": 56.49
+      },
+      "SONATSOFTW": {
+        "deliv_pct": 35.55,
+        "deliv_cr": 3.12
+      },
+      "SOUTHBANK": {
+        "deliv_pct": 52.61,
+        "deliv_cr": 58.1
+      },
+      "SPARC": {
+        "deliv_pct": 40.62,
+        "deliv_cr": 2.49
+      },
+      "SPLPETRO": {
+        "deliv_pct": 80.89,
+        "deliv_cr": 5.26
+      },
+      "SRF": {
+        "deliv_pct": 32.7,
+        "deliv_cr": 71.16
+      },
+      "STAR": {
+        "deliv_pct": 48.27,
+        "deliv_cr": 12.34
+      },
+      "STARHEALTH": {
+        "deliv_pct": 64.91,
+        "deliv_cr": 29.44
+      },
+      "STYLAMIND": {
+        "deliv_pct": 65.74,
+        "deliv_cr": 7.66
+      },
+      "SUBROS": {
+        "deliv_pct": 45.23,
+        "deliv_cr": 2.42
+      },
+      "SUDARSCHEM": {
+        "deliv_pct": 44.34,
+        "deliv_cr": 9.81
+      },
+      "SUDEEPPHRM": {
+        "deliv_pct": 54.47,
+        "deliv_cr": 7.72
+      },
+      "SUMICHEM": {
+        "deliv_pct": 47.93,
+        "deliv_cr": 2.65
+      },
+      "SUNDARMFIN": {
+        "deliv_pct": 47.21,
+        "deliv_cr": 5.79
+      },
+      "SUNDRMFAST": {
+        "deliv_pct": 52.49,
+        "deliv_cr": 3.72
+      },
+      "SUNFLAG": {
+        "deliv_pct": 42.17,
+        "deliv_cr": 1.7
+      },
+      "SUNPHARMA": {
+        "deliv_pct": 61.15,
+        "deliv_cr": 225.26
+      },
+      "SUNTECK": {
+        "deliv_pct": 50.62,
+        "deliv_cr": 4.02
+      },
+      "SUNTV": {
+        "deliv_pct": 32.35,
+        "deliv_cr": 3.71
+      },
+      "SUPREMEIND": {
+        "deliv_pct": 48.64,
+        "deliv_cr": 21.08
+      },
+      "SUPRIYA": {
+        "deliv_pct": 57.91,
+        "deliv_cr": 4.7
+      },
+      "SURYAROSNI": {
+        "deliv_pct": 54.57,
+        "deliv_cr": 1.52
+      },
+      "SUVEN": {
+        "deliv_pct": 38.29,
+        "deliv_cr": 9.72
+      },
+      "SUZLON": {
+        "deliv_pct": 26.34,
+        "deliv_cr": 49.27
+      },
+      "SWANCORP": {
+        "deliv_pct": 35.86,
+        "deliv_cr": 5.31
+      },
+      "SWIGGY": {
+        "deliv_pct": 11.3,
+        "deliv_cr": 53.67
+      },
+      "SWSOLAR": {
+        "deliv_pct": 35.3,
+        "deliv_cr": 3.23
+      },
+      "SYNGENE": {
+        "deliv_pct": 45.81,
+        "deliv_cr": 9.49
+      },
+      "SYRMA": {
+        "deliv_pct": 34.89,
+        "deliv_cr": 94.34
+      },
+      "TANLA": {
+        "deliv_pct": 39.82,
+        "deliv_cr": 6.74
+      },
+      "TARC": {
+        "deliv_pct": 57.48,
+        "deliv_cr": 3.04
+      },
+      "TARIL": {
+        "deliv_pct": 38.26,
+        "deliv_cr": 11.75
+      },
+      "TATACAP": {
+        "deliv_pct": 49.34,
+        "deliv_cr": 7.1
+      },
+      "TATACHEM": {
+        "deliv_pct": 39.27,
+        "deliv_cr": 5.31
+      },
+      "TATACOMM": {
+        "deliv_pct": 61.82,
+        "deliv_cr": 35.39
+      },
+      "TATACONSUM": {
+        "deliv_pct": 58.74,
+        "deliv_cr": 74.25
+      },
+      "TATAELXSI": {
+        "deliv_pct": 18.59,
+        "deliv_cr": 20.74
+      },
+      "TATAINVEST": {
+        "deliv_pct": 42.99,
+        "deliv_cr": 3.39
+      },
+      "TATAPOWER": {
+        "deliv_pct": 35.01,
+        "deliv_cr": 33.47
+      },
+      "TATASTEEL": {
+        "deliv_pct": 41.16,
+        "deliv_cr": 63.81
+      },
+      "TATATECH": {
+        "deliv_pct": 45.63,
+        "deliv_cr": 9.65
+      },
+      "TBOTEK": {
+        "deliv_pct": 68.58,
+        "deliv_cr": 5.12
+      },
+      "TCS": {
+        "deliv_pct": 42.32,
+        "deliv_cr": 237.87
+      },
+      "TDPOWERSYS": {
+        "deliv_pct": 41.62,
+        "deliv_cr": 52.85
+      },
+      "TECHM": {
+        "deliv_pct": 35.05,
+        "deliv_cr": 121.47
+      },
+      "TECHNOE": {
+        "deliv_pct": 39.18,
+        "deliv_cr": 7.1
+      },
+      "TEGA": {
+        "deliv_pct": 46.75,
+        "deliv_cr": 11.5
+      },
+      "TEJASNET": {
+        "deliv_pct": 31.93,
+        "deliv_cr": 5.77
+      },
+      "TENNIND": {
+        "deliv_pct": 40.54,
+        "deliv_cr": 33.33
+      },
+      "TEXRAIL": {
+        "deliv_pct": 41.42,
+        "deliv_cr": 6.78
+      },
+      "THANGAMAYL": {
+        "deliv_pct": 38.21,
+        "deliv_cr": 7.62
+      },
+      "THELEELA": {
+        "deliv_pct": 63.71,
+        "deliv_cr": 17.4
+      },
+      "THERMAX": {
+        "deliv_pct": 48.53,
+        "deliv_cr": 8.53
+      },
+      "THOMASCOOK": {
+        "deliv_pct": 48.7,
+        "deliv_cr": 10.86
+      },
+      "THYROCARE": {
+        "deliv_pct": 60.9,
+        "deliv_cr": 13.74
+      },
+      "TI": {
+        "deliv_pct": 51.47,
+        "deliv_cr": 5.44
+      },
+      "TIINDIA": {
+        "deliv_pct": 50.79,
+        "deliv_cr": 17.12
+      },
+      "TIMETECHNO": {
+        "deliv_pct": 15.85,
+        "deliv_cr": 8.33
+      },
+      "TIMKEN": {
+        "deliv_pct": 62.36,
+        "deliv_cr": 5.13
+      },
+      "TIPSMUSIC": {
+        "deliv_pct": 32.4,
+        "deliv_cr": 24.81
+      },
+      "TITAGARH": {
+        "deliv_pct": 41.92,
+        "deliv_cr": 16.41
+      },
+      "TITAN": {
+        "deliv_pct": 59.49,
+        "deliv_cr": 316.89
+      },
+      "TMB": {
+        "deliv_pct": 43.24,
+        "deliv_cr": 4.57
+      },
+      "TMCV": {
+        "deliv_pct": 59.04,
+        "deliv_cr": 113.37
+      },
+      "TMPV": {
+        "deliv_pct": 30.56,
+        "deliv_cr": 45.52
+      },
+      "TORNTPHARM": {
+        "deliv_pct": 64.48,
+        "deliv_cr": 71.44
+      },
+      "TORNTPOWER": {
+        "deliv_pct": 59.62,
+        "deliv_cr": 6.97
+      },
+      "TRANSRAILL": {
+        "deliv_pct": 52.24,
+        "deliv_cr": 7.07
+      },
+      "TRENT": {
+        "deliv_pct": 46.51,
+        "deliv_cr": 103.1
+      },
+      "TRIDENT": {
+        "deliv_pct": 28.21,
+        "deliv_cr": 4.71
+      },
+      "TRITURBINE": {
+        "deliv_pct": 38.48,
+        "deliv_cr": 6.07
+      },
+      "TTKPRESTIG": {
+        "deliv_pct": 61.61,
+        "deliv_cr": 1.38
+      },
+      "TTML": {
+        "deliv_pct": 19.21,
+        "deliv_cr": 1.65
+      },
+      "TVSMOTOR": {
+        "deliv_pct": 59.14,
+        "deliv_cr": 96.78
+      },
+      "TVSSCS": {
+        "deliv_pct": 30.66,
+        "deliv_cr": 4.05
+      },
+      "UBL": {
+        "deliv_pct": 48.67,
+        "deliv_cr": 5.03
+      },
+      "UCOBANK": {
+        "deliv_pct": 35.36,
+        "deliv_cr": 2.75
+      },
+      "UJJIVANSFB": {
+        "deliv_pct": 43.47,
+        "deliv_cr": 27.78
+      },
+      "ULTRACEMCO": {
+        "deliv_pct": 58.49,
+        "deliv_cr": 130.4
+      },
+      "UNIMECH": {
+        "deliv_pct": 43.39,
+        "deliv_cr": 8.62
+      },
+      "UNIONBANK": {
+        "deliv_pct": 34.23,
+        "deliv_cr": 44.57
+      },
+      "UNITDSPR": {
+        "deliv_pct": 46.53,
+        "deliv_cr": 16.54
+      },
+      "UNOMINDA": {
+        "deliv_pct": 41.2,
+        "deliv_cr": 18.42
+      },
+      "UPL": {
+        "deliv_pct": 46.23,
+        "deliv_cr": 31.36
+      },
+      "URBANCO": {
+        "deliv_pct": 32.03,
+        "deliv_cr": 61.81
+      },
+      "USHAMART": {
+        "deliv_pct": 48.98,
+        "deliv_cr": 4.45
+      },
+      "UTIAMC": {
+        "deliv_pct": 57.39,
+        "deliv_cr": 1.61
+      },
+      "UTLSOLAR": {
+        "deliv_pct": 54.92,
+        "deliv_cr": 5.05
+      },
+      "V2RETAIL": {
+        "deliv_pct": 39.15,
+        "deliv_cr": 12.92
+      },
+      "VAIBHAVGBL": {
+        "deliv_pct": 32.05,
+        "deliv_cr": 1.48
+      },
+      "VBL": {
+        "deliv_pct": 59.45,
+        "deliv_cr": 78.39
+      },
+      "VEDL": {
+        "deliv_pct": 36.07,
+        "deliv_cr": 56.58
+      },
+      "VESUVIUS": {
+        "deliv_pct": 32.15,
+        "deliv_cr": 1.34
+      },
+      "VGUARD": {
+        "deliv_pct": 54.66,
+        "deliv_cr": 6.22
+      },
+      "VIJAYA": {
+        "deliv_pct": 48.8,
+        "deliv_cr": 6.45
+      },
+      "VIKRAMSOLR": {
+        "deliv_pct": 32.15,
+        "deliv_cr": 23.98
+      },
+      "VIPIND": {
+        "deliv_pct": 46.93,
+        "deliv_cr": 2.62
+      },
+      "VIYASH": {
+        "deliv_pct": 47.11,
+        "deliv_cr": 24.07
+      },
+      "VMART": {
+        "deliv_pct": 49.91,
+        "deliv_cr": 2.37
+      },
+      "VMM": {
+        "deliv_pct": 48.43,
+        "deliv_cr": 87.1
+      },
+      "VOLTAMP": {
+        "deliv_pct": 50.76,
+        "deliv_cr": 5.44
+      },
+      "VOLTAS": {
+        "deliv_pct": 25.71,
+        "deliv_cr": 17.95
+      },
+      "VTL": {
+        "deliv_pct": 66.33,
+        "deliv_cr": 14.51
+      },
+      "WAAREEENER": {
+        "deliv_pct": 23.94,
+        "deliv_cr": 137.32
+      },
+      "WAAREERTL": {
+        "deliv_pct": 51.17,
+        "deliv_cr": 12.86
+      },
+      "WABAG": {
+        "deliv_pct": 36.6,
+        "deliv_cr": 8.28
+      },
+      "WAKEFIT": {
+        "deliv_pct": 17.89,
+        "deliv_cr": 1.72
+      },
+      "WEBELSOLAR": {
+        "deliv_pct": 40.17,
+        "deliv_cr": 5.37
+      },
+      "WELCORP": {
+        "deliv_pct": 47.83,
+        "deliv_cr": 19.17
+      },
+      "WELENT": {
+        "deliv_pct": 50.93,
+        "deliv_cr": 1.28
+      },
+      "WELSPUNLIV": {
+        "deliv_pct": 26.23,
+        "deliv_cr": 19.58
+      },
+      "WESTLIFE": {
+        "deliv_pct": 61.87,
+        "deliv_cr": 5.17
+      },
+      "WEWORK": {
+        "deliv_pct": 53.24,
+        "deliv_cr": 3.03
+      },
+      "WHIRLPOOL": {
+        "deliv_pct": 68.33,
+        "deliv_cr": 17.31
+      },
+      "WIPRO": {
+        "deliv_pct": 27.91,
+        "deliv_cr": 21.66
+      },
+      "WOCKPHARMA": {
+        "deliv_pct": 32.34,
+        "deliv_cr": 47.69
+      },
+      "YATHARTH": {
+        "deliv_pct": 31.55,
+        "deliv_cr": 3.24
+      },
+      "YESBANK": {
+        "deliv_pct": 40.93,
+        "deliv_cr": 63.03
+      },
+      "ZAGGLE": {
+        "deliv_pct": 29.16,
+        "deliv_cr": 3.6
+      },
+      "ZEEL": {
+        "deliv_pct": 55.17,
+        "deliv_cr": 44.92
+      },
+      "ZENSARTECH": {
+        "deliv_pct": 51.01,
+        "deliv_cr": 15.07
+      },
+      "ZENTEC": {
+        "deliv_pct": 32.53,
+        "deliv_cr": 28.6
+      },
+      "ZFCVINDIA": {
+        "deliv_pct": 56.41,
+        "deliv_cr": 6.68
+      },
+      "ZYDUSLIFE": {
+        "deliv_pct": 48.26,
+        "deliv_cr": 31.67
+      },
+      "ZYDUSWELL": {
+        "deliv_pct": 43.19,
+        "deliv_cr": 1.6
       }
     }
   }
