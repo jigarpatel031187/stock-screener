@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 23, 2026 (11:31 PM IST)",
+  "generated_at": "Dec 23, 2026 (11:46 PM IST)",
   "market_date": "2026-12-23",
   "market_weekday": 2,
   "telegram_dispatched_market_date": "2026-12-23",
@@ -14,25 +14,25 @@
       "bodies": [
         {
           "body": "Sun",
-          "lon": 247.688,
+          "lon": 247.699,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
-          "pos": "7\u00b041' Sag",
+          "pos": "7\u00b042' Sag",
           "nak": "Mula",
           "motion": "Direct",
           "spd": 1.0186
         },
         {
           "body": "Mars",
-          "lon": 134.338,
+          "lon": 134.34,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
           "pos": "14\u00b020' Leo",
           "nak": "P.Phalguni",
           "motion": "Direct",
-          "spd": 0.1939
+          "spd": 0.1938
         },
         {
           "body": "Jupiter",
@@ -47,25 +47,25 @@
         },
         {
           "body": "Mercury",
-          "lon": 242.612,
+          "lon": 242.629,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
-          "pos": "2\u00b037' Sag",
+          "pos": "2\u00b038' Sag",
           "nak": "Mula",
           "motion": "Direct",
           "spd": 1.5693
         },
         {
           "body": "Venus",
-          "lon": 201.297,
+          "lon": 201.307,
           "signIdx": 6,
           "sign": "Lib",
           "rashi": "Tula",
           "pos": "21\u00b018' Lib",
           "nak": "Vishakha",
           "motion": "Direct",
-          "spd": 0.9329
+          "spd": 0.933
         },
         {
           "body": "Saturn",
@@ -80,7 +80,7 @@
         },
         {
           "body": "Rahu",
-          "lon": 299.045,
+          "lon": 299.044,
           "signIdx": 9,
           "sign": "Cap",
           "rashi": "Makara",
@@ -91,7 +91,7 @@
         },
         {
           "body": "Ketu",
-          "lon": 119.045,
+          "lon": 119.044,
           "signIdx": 3,
           "sign": "Can",
           "rashi": "Karka",
@@ -102,7 +102,7 @@
         }
       ],
       "satDirectEst": null,
-      "regimeNote": "Jupiter (2\u00b036' Leo) & Mars (14\u00b020' Leo) energize BSE fiery growth trines while Mercury (2\u00b037' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (13\u00b051' Pis, Direct) & Rahu in Makara (29\u00b003' Cap) enforce quality Stage-2 selectivity."
+      "regimeNote": "Jupiter (2\u00b036' Leo) & Mars (14\u00b020' Leo) energize BSE fiery growth trines while Mercury (2\u00b038' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (13\u00b051' Pis, Direct) & Rahu in Makara (29\u00b003' Cap) enforce quality Stage-2 selectivity."
     },
     "seg3": {
       "asOfDate": "2026-12-23",
@@ -115,7 +115,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (2\u00b037' Sag) & Venus (21\u00b018' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (2\u00b038' Sag) & Venus (21\u00b018' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         {
           "key": "Vina",
@@ -153,7 +153,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (2\u00b037' Sag) & Venus (21\u00b018' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (2\u00b038' Sag) & Venus (21\u00b018' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         "Vina": {
           "key": "Vina",
@@ -45143,30 +45143,6 @@
         "bulkDeals": [
           {
             "type": "BULK",
-            "side": "SELL",
-            "client": "QE SECURITIES LLP",
-            "qty": "543652",
-            "watp": "1013.64",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "JUMP TRADING FINANCIAL INDIA PRIVATE LIMITED",
-            "qty": "462543",
-            "watp": "1020.19",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "MICROCURVES TRADING PRIVATE LIMITED",
-            "qty": "611334",
-            "watp": "1022.77",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
             "side": "BUY",
             "client": "QE SECURITIES LLP",
             "qty": "528059",
@@ -45187,6 +45163,30 @@
             "client": "JUMP TRADING FINANCIAL INDIA PRIVATE LIMITED",
             "qty": "462543",
             "watp": "1025.37",
+            "date": "23-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "QE SECURITIES LLP",
+            "qty": "543652",
+            "watp": "1013.64",
+            "date": "23-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "JUMP TRADING FINANCIAL INDIA PRIVATE LIMITED",
+            "qty": "462543",
+            "watp": "1020.19",
+            "date": "23-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "MICROCURVES TRADING PRIVATE LIMITED",
+            "qty": "611334",
+            "watp": "1022.77",
             "date": "23-Dec-2026"
           }
         ]
@@ -63970,6 +63970,14 @@
         "bulkDeals": [
           {
             "type": "BULK",
+            "side": "BUY",
+            "client": "RELIANCE INDUSTRIES LIMITED",
+            "qty": "785568919",
+            "watp": "22.65",
+            "date": "23-Dec-2026"
+          },
+          {
+            "type": "BULK",
             "side": "SELL",
             "client": "ADVENTURE MARKETING PRIVATE LIMITED",
             "qty": "133586527",
@@ -64013,14 +64021,6 @@
             "side": "SELL",
             "client": "WATERMARK INFRATECH PRIVATE LIMITED",
             "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "BUY",
-            "client": "RELIANCE INDUSTRIES LIMITED",
-            "qty": "785568919",
             "watp": "22.65",
             "date": "23-Dec-2026"
           },
