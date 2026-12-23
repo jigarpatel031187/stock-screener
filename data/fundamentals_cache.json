@@ -1334,16 +1334,16 @@
     "ticker": "ZYDUSLIFE",
     "roePct": 14.7,
     "deRatio": 0.46,
-    "peRatio": 25.35,
-    "pbRatio": 4.49,
-    "pegRatio": 2.97,
+    "peRatio": 26.97,
+    "pbRatio": 4.77,
+    "pegRatio": 3.14,
     "earningsGrowthPct": -25.8,
     "isBfsi": false,
-    "mcapCr": 124867.5,
+    "mcapCr": 132817.6,
     "qualifiesCore": true,
-    "fundReason": "ROE 14.7% | D/E 0.46 | P/E 25.35 | PEG 2.97",
+    "fundReason": "ROE 14.7% | D/E 0.46 | P/E 26.97 | PEG 3.14",
     "fundSchema": 2,
-    "fetched_at": "2026-12-14"
+    "fetched_at": "2026-12-23"
   },
   "KMEW": {
     "ticker": "KMEW",
@@ -1859,16 +1859,16 @@
     "ticker": "SUDEEPPHRM",
     "roePct": 22.0,
     "deRatio": 0.19,
-    "peRatio": 73.11,
-    "pbRatio": 17.69,
-    "pegRatio": 2.2,
+    "peRatio": 72.09,
+    "pbRatio": 17.44,
+    "pegRatio": 2.24,
     "earningsGrowthPct": 9.3,
     "isBfsi": false,
-    "mcapCr": 17065.4,
+    "mcapCr": 16827.1,
     "qualifiesCore": true,
-    "fundReason": "ROE 22.0% | D/E 0.19 | P/E 73.11 | PEG 2.2",
+    "fundReason": "ROE 22.0% | D/E 0.19 | P/E 72.09 | PEG 2.24",
     "fundSchema": 2,
-    "fetched_at": "2026-12-14"
+    "fetched_at": "2026-12-23"
   },
   "VMART": {
     "ticker": "VMART",
@@ -11004,5 +11004,20 @@
     "fundReason": "ROE N/A% < 12.0%; Val P/E 104.2 P/B None out of bounds",
     "fundSchema": 2,
     "fetched_at": "2026-12-17"
+  },
+  "CLEANMAX": {
+    "ticker": "CLEANMAX",
+    "roePct": 4.0,
+    "deRatio": 2.98,
+    "peRatio": 42.26,
+    "pbRatio": 3.13,
+    "pegRatio": 0.31,
+    "earningsGrowthPct": 431.0,
+    "isBfsi": false,
+    "mcapCr": 15168.8,
+    "qualifiesCore": false,
+    "fundReason": "ROE 4.0% < 12.0%; D/E 2.98 > 1.8 (Capital Intensive)",
+    "fundSchema": 2,
+    "fetched_at": "2026-12-23"
   }
 }

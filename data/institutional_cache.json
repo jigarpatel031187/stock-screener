@@ -5627,5 +5627,70 @@
     "diiQoq": -1.23,
     "mfQoq": -0.23,
     "fetched_at": "2026-12-22"
+  },
+  "HINDUNILVR": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 61.9,
+    "fiiPct": 9.26,
+    "diiPct": 17.13,
+    "mfPct": 7.42,
+    "fiiQoq": -0.24,
+    "diiQoq": 0.14,
+    "mfQoq": 0.27,
+    "fetched_at": "2026-12-23"
+  },
+  "KSCL": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 60.5,
+    "fiiPct": 17.56,
+    "diiPct": 3.48,
+    "mfPct": 2.45,
+    "fiiQoq": 0.02,
+    "diiQoq": -0.02,
+    "mfQoq": 0.0,
+    "fetched_at": "2026-12-23"
+  },
+  "CRISIL": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 66.64,
+    "fiiPct": 6.94,
+    "diiPct": 12.63,
+    "mfPct": 6.84,
+    "fiiQoq": 0.56,
+    "diiQoq": -0.32,
+    "mfQoq": -0.36,
+    "fetched_at": "2026-12-23"
+  },
+  "ENRIN": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 75.0,
+    "fiiPct": 7.6,
+    "diiPct": 6.43,
+    "mfPct": 3.56,
+    "fiiQoq": -0.12,
+    "diiQoq": -0.02,
+    "mfQoq": -0.21,
+    "fetched_at": "2026-12-23"
+  },
+  "CLEANMAX": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 49.28,
+    "fiiPct": 13.88,
+    "diiPct": 19.44,
+    "mfPct": 6.19,
+    "fiiQoq": 2.67,
+    "diiQoq": 4.77,
+    "mfQoq": 3.03,
+    "fetched_at": "2026-12-23"
   }
 }
