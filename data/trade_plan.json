@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 24, 2026 (11:21 PM IST)",
+  "generated_at": "Dec 24, 2026 (11:28 PM IST)",
   "market_date": "2026-12-24",
   "market_weekday": 3,
   "telegram_dispatched_market_date": "2026-12-24",
@@ -14,7 +14,7 @@
       "bodies": [
         {
           "body": "Sun",
-          "lon": 248.7,
+          "lon": 248.705,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
@@ -25,14 +25,14 @@
         },
         {
           "body": "Mars",
-          "lon": 134.53,
+          "lon": 134.531,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
           "pos": "14\u00b032' Leo",
           "nak": "P.Phalguni",
           "motion": "Direct",
-          "spd": 0.1843
+          "spd": 0.1842
         },
         {
           "body": "Jupiter",
@@ -47,25 +47,25 @@
         },
         {
           "body": "Mercury",
-          "lon": 244.171,
+          "lon": 244.179,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
-          "pos": "4\u00b010' Sag",
+          "pos": "4\u00b011' Sag",
           "nak": "Mula",
           "motion": "Direct",
-          "spd": 1.5728
+          "spd": 1.5729
         },
         {
           "body": "Venus",
-          "lon": 202.224,
+          "lon": 202.228,
           "signIdx": 6,
           "sign": "Lib",
           "rashi": "Tula",
-          "pos": "22\u00b013' Lib",
+          "pos": "22\u00b014' Lib",
           "nak": "Vishakha",
           "motion": "Direct",
-          "spd": 0.9425
+          "spd": 0.9426
         },
         {
           "body": "Saturn",
@@ -102,7 +102,7 @@
         }
       ],
       "satDirectEst": null,
-      "regimeNote": "Jupiter (2\u00b034' Leo) & Mars (14\u00b032' Leo) energize BSE fiery growth trines while Mercury (4\u00b010' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (13\u00b053' Pis, Direct) & Rahu in Makara (29\u00b000' Cap) enforce quality Stage-2 selectivity."
+      "regimeNote": "Jupiter (2\u00b034' Leo) & Mars (14\u00b032' Leo) energize BSE fiery growth trines while Mercury (4\u00b011' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (13\u00b053' Pis, Direct) & Rahu in Makara (29\u00b000' Cap) enforce quality Stage-2 selectivity."
     },
     "seg3": {
       "asOfDate": "2026-12-24",
@@ -115,7 +115,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (4\u00b010' Sag) & Venus (22\u00b013' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (4\u00b011' Sag) & Venus (22\u00b014' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         {
           "key": "Vina",
@@ -153,7 +153,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (4\u00b010' Sag) & Venus (22\u00b013' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (4\u00b011' Sag) & Venus (22\u00b014' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         "Vina": {
           "key": "Vina",
