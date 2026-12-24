@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 24, 2026 (05:05 PM IST)",
+  "generated_at": "Dec 24, 2026 (11:21 PM IST)",
   "market_date": "2026-12-24",
   "market_weekday": 3,
   "benchmark_name": "NIFTY 500",
@@ -9,8 +9,8 @@
       "chg": -0.96
     },
     "sensex": {
-      "last": 82179.2,
-      "chg": -0.95
+      "last": 82141.19,
+      "chg": -0.99
     },
     "banknifty": {
       "last": 62977.1,
@@ -21,31 +21,31 @@
       "chg": -3.18
     },
     "usdinr": {
-      "last": 92.92,
-      "chg": 0.19
+      "last": 92.83,
+      "chg": 0.08
     },
     "adv": 223,
     "dec": 515,
-    "fii_day_cr": 14.33,
-    "dii_day_cr": 160.5,
-    "fii_dii_date": "23-Dec-2026",
+    "fii_day_cr": -1855.15,
+    "dii_day_cr": 2211.2,
+    "fii_dii_date": "24-Dec-2026",
     "fii_dii_rolling": {
-      "daysCount": 8,
-      "latestDate": "23-Dec-2026",
-      "fii1dCr": 14.33,
-      "dii1dCr": 160.5,
-      "fii5dCr": -6350.8,
-      "dii5dCr": 12346.3,
-      "net5dCr": 5995.5,
-      "fii20dCr": -67.7,
-      "dii20dCr": 18375.3,
-      "net20dCr": 18307.6,
+      "daysCount": 9,
+      "latestDate": "24-Dec-2026",
+      "fii1dCr": -1855.15,
+      "dii1dCr": 2211.2,
+      "fii5dCr": -9678.6,
+      "dii5dCr": 13207.0,
+      "net5dCr": 3528.4,
+      "fii20dCr": -1922.9,
+      "dii20dCr": 20586.5,
+      "net20dCr": 18663.6,
       "n5d": 5,
-      "n20d": 8,
+      "n20d": 9,
       "regime": "DII_ABSORBING_FII",
       "regimeLabel": "DII Absorbing FII"
     },
-    "date_label": "Dec 24, 2026 (05:05 PM IST)"
+    "date_label": "Dec 24, 2026 (11:21 PM IST)"
   },
   "universe_nodes": [
     {
@@ -34006,7 +34006,7 @@
           },
           {
             "x": -10.51,
-            "y": -11.31
+            "y": -11.32
           },
           {
             "x": -11.74,

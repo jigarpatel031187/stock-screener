@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 24, 2026 (05:05 PM IST)",
+  "generated_at": "Dec 24, 2026 (11:21 PM IST)",
   "market_date": "2026-12-24",
   "market_weekday": 3,
   "telegram_dispatched_market_date": "2026-12-24",
@@ -14,73 +14,73 @@
       "bodies": [
         {
           "body": "Sun",
-          "lon": 248.435,
+          "lon": 248.7,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
-          "pos": "8\u00b026' Sag",
+          "pos": "8\u00b042' Sag",
           "nak": "Mula",
           "motion": "Direct",
           "spd": 1.0187
         },
         {
           "body": "Mars",
-          "lon": 134.481,
+          "lon": 134.53,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
-          "pos": "14\u00b029' Leo",
+          "pos": "14\u00b032' Leo",
           "nak": "P.Phalguni",
           "motion": "Direct",
-          "spd": 0.1868
+          "spd": 0.1843
         },
         {
           "body": "Jupiter",
-          "lon": 122.572,
+          "lon": 122.562,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
           "pos": "2\u00b034' Leo",
           "nak": "Magha",
           "motion": "Retrograde",
-          "spd": -0.039
+          "spd": -0.0399
         },
         {
           "body": "Mercury",
-          "lon": 243.762,
+          "lon": 244.171,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
-          "pos": "3\u00b046' Sag",
+          "pos": "4\u00b010' Sag",
           "nak": "Mula",
           "motion": "Direct",
-          "spd": 1.5719
+          "spd": 1.5728
         },
         {
           "body": "Venus",
-          "lon": 201.98,
+          "lon": 202.224,
           "signIdx": 6,
           "sign": "Lib",
           "rashi": "Tula",
-          "pos": "21\u00b059' Lib",
+          "pos": "22\u00b013' Lib",
           "nak": "Vishakha",
           "motion": "Direct",
-          "spd": 0.94
+          "spd": 0.9425
         },
         {
           "body": "Saturn",
-          "lon": 343.875,
+          "lon": 343.881,
           "signIdx": 11,
           "sign": "Pis",
           "rashi": "Meena",
-          "pos": "13\u00b052' Pis",
+          "pos": "13\u00b053' Pis",
           "nak": "U.Bhadra",
           "motion": "Direct",
-          "spd": 0.0255
+          "spd": 0.026
         },
         {
           "body": "Rahu",
-          "lon": 299.006,
+          "lon": 298.992,
           "signIdx": 9,
           "sign": "Cap",
           "rashi": "Makara",
@@ -91,7 +91,7 @@
         },
         {
           "body": "Ketu",
-          "lon": 119.006,
+          "lon": 118.992,
           "signIdx": 3,
           "sign": "Can",
           "rashi": "Karka",
@@ -102,7 +102,7 @@
         }
       ],
       "satDirectEst": null,
-      "regimeNote": "Jupiter (2\u00b034' Leo) & Mars (14\u00b029' Leo) energize BSE fiery growth trines while Mercury (3\u00b046' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (13\u00b052' Pis, Direct) & Rahu in Makara (29\u00b000' Cap) enforce quality Stage-2 selectivity."
+      "regimeNote": "Jupiter (2\u00b034' Leo) & Mars (14\u00b032' Leo) energize BSE fiery growth trines while Mercury (4\u00b010' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (13\u00b053' Pis, Direct) & Rahu in Makara (29\u00b000' Cap) enforce quality Stage-2 selectivity."
     },
     "seg3": {
       "asOfDate": "2026-12-24",
@@ -115,7 +115,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (3\u00b046' Sag) & Venus (21\u00b059' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (4\u00b010' Sag) & Venus (22\u00b013' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         {
           "key": "Vina",
@@ -124,7 +124,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Jupiter (2\u00b034' Leo, 5H Trine Mesha) & Saturn (13\u00b052' Pis, 11H Gains from Rohini) \u2192 Financials, PSU Banks, CapGoods, Pharma."
+          "note": "Active: Jupiter (2\u00b034' Leo, 5H Trine Mesha) & Saturn (13\u00b053' Pis, 11H Gains from Rohini) \u2192 Financials, PSU Banks, CapGoods, Pharma."
         },
         {
           "key": "Jigar",
@@ -133,7 +133,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Saturn DIRECT in Meena (13\u00b052' Pis) + Rahu in 11H Makara (Labha Gains) \u2192 Textiles, Services & Logistics, Real Estate."
+          "note": "Active: Saturn DIRECT in Meena (13\u00b053' Pis) + Rahu in 11H Makara (Labha Gains) \u2192 Textiles, Services & Logistics, Real Estate."
         },
         {
           "key": "Dipak",
@@ -153,7 +153,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (3\u00b046' Sag) & Venus (21\u00b059' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (4\u00b010' Sag) & Venus (22\u00b013' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         "Vina": {
           "key": "Vina",
@@ -162,7 +162,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Jupiter (2\u00b034' Leo, 5H Trine Mesha) & Saturn (13\u00b052' Pis, 11H Gains from Rohini) \u2192 Financials, PSU Banks, CapGoods, Pharma."
+          "note": "Active: Jupiter (2\u00b034' Leo, 5H Trine Mesha) & Saturn (13\u00b053' Pis, 11H Gains from Rohini) \u2192 Financials, PSU Banks, CapGoods, Pharma."
         },
         "Jigar": {
           "key": "Jigar",
@@ -171,7 +171,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Saturn DIRECT in Meena (13\u00b052' Pis) + Rahu in 11H Makara (Labha Gains) \u2192 Textiles, Services & Logistics, Real Estate."
+          "note": "Active: Saturn DIRECT in Meena (13\u00b053' Pis) + Rahu in 11H Makara (Labha Gains) \u2192 Textiles, Services & Logistics, Real Estate."
         },
         "Dipak": {
           "key": "Dipak",
@@ -217,18 +217,18 @@
     }
   },
   "fii_dii_rolling": {
-    "daysCount": 8,
-    "latestDate": "23-Dec-2026",
-    "fii1dCr": 14.33,
-    "dii1dCr": 160.5,
-    "fii5dCr": -6350.8,
-    "dii5dCr": 12346.3,
-    "net5dCr": 5995.5,
-    "fii20dCr": -67.7,
-    "dii20dCr": 18375.3,
-    "net20dCr": 18307.6,
+    "daysCount": 9,
+    "latestDate": "24-Dec-2026",
+    "fii1dCr": -1855.15,
+    "dii1dCr": 2211.2,
+    "fii5dCr": -9678.6,
+    "dii5dCr": 13207.0,
+    "net5dCr": 3528.4,
+    "fii20dCr": -1922.9,
+    "dii20dCr": 20586.5,
+    "net20dCr": 18663.6,
     "n5d": 5,
-    "n20d": 8,
+    "n20d": 9,
     "regime": "DII_ABSORBING_FII",
     "regimeLabel": "DII Absorbing FII"
   },
@@ -7685,120 +7685,7 @@
         "surgePct": -8.9,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": [
-          {
-            "type": "BULK",
-            "side": "BUY",
-            "client": "RELIANCE INDUSTRIES LIMITED",
-            "qty": "785568919",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "ADVENTURE MARKETING PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "COLORFUL MEDIA PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "RB MEDIA HOLDINGS PRIVATE LIMITED",
-            "qty": "133586826",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "RB MEDIASOFT PRIVATE LIMITED",
-            "qty": "142706016",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "RRB MEDIASOFT PRIVATE LIMITED",
-            "qty": "108516496",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "WATERMARK INFRATECH PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "RELIANCE INDUSTRIES LIMITED",
-            "qty": "785568919",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "ADVENTURE MARKETING PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "COLORFUL MEDIA PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "RB MEDIA HOLDINGS PRIVATE LIMITED",
-            "qty": "133586826",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "RRB MEDIASOFT PRIVATE LIMITED",
-            "qty": "108516496",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "RB MEDIASOFT PRIVATE LIMITED",
-            "qty": "142706016",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "WATERMARK INFRATECH PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          }
-        ]
+        "bulkDeals": []
       },
       "inst": {
         "status": "Verified",
@@ -14440,7 +14327,24 @@
         "surgePct": 2.4,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": []
+        "bulkDeals": [
+          {
+            "type": "BLOCK",
+            "side": "BUY",
+            "client": "VALIANT CAPITAL MASTER FUND L P",
+            "qty": "108905",
+            "watp": "4802.9",
+            "date": "24-Dec-2026"
+          },
+          {
+            "type": "BLOCK",
+            "side": "SELL",
+            "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+            "qty": "108905",
+            "watp": "4802.9",
+            "date": "24-Dec-2026"
+          }
+        ]
       },
       "inst": {
         "status": "Verified",
@@ -20565,7 +20469,24 @@
         "surgePct": -1.5,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": []
+        "bulkDeals": [
+          {
+            "type": "BLOCK",
+            "side": "BUY",
+            "client": "VALIANT CAPITAL MASTER FUND L P",
+            "qty": "68025",
+            "watp": "12888",
+            "date": "24-Dec-2026"
+          },
+          {
+            "type": "BLOCK",
+            "side": "SELL",
+            "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+            "qty": "68025",
+            "watp": "12888",
+            "date": "24-Dec-2026"
+          }
+        ]
       },
       "inst": {
         "status": "Verified",
@@ -22888,120 +22809,7 @@
         "surgePct": -8.9,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": [
-          {
-            "type": "BULK",
-            "side": "BUY",
-            "client": "RELIANCE INDUSTRIES LIMITED",
-            "qty": "785568919",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "ADVENTURE MARKETING PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "COLORFUL MEDIA PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "RB MEDIA HOLDINGS PRIVATE LIMITED",
-            "qty": "133586826",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "RB MEDIASOFT PRIVATE LIMITED",
-            "qty": "142706016",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "RRB MEDIASOFT PRIVATE LIMITED",
-            "qty": "108516496",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "WATERMARK INFRATECH PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "BUY",
-            "client": "RELIANCE INDUSTRIES LIMITED",
-            "qty": "785568919",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "ADVENTURE MARKETING PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "COLORFUL MEDIA PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "RB MEDIA HOLDINGS PRIVATE LIMITED",
-            "qty": "133586826",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "RRB MEDIASOFT PRIVATE LIMITED",
-            "qty": "108516496",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "RB MEDIASOFT PRIVATE LIMITED",
-            "qty": "142706016",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BLOCK",
-            "side": "SELL",
-            "client": "WATERMARK INFRATECH PRIVATE LIMITED",
-            "qty": "133586527",
-            "watp": "22.65",
-            "date": "23-Dec-2026"
-          }
-        ]
+        "bulkDeals": []
       },
       "inst": {
         "status": "Verified",
@@ -33835,7 +33643,24 @@
         "surgePct": -9.9,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": []
+        "bulkDeals": [
+          {
+            "type": "BULK",
+            "side": "BUY",
+            "client": "MICROCURVES TRADING PRIVATE LIMITED",
+            "qty": "1122287",
+            "watp": "663.46",
+            "date": "24-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "MICROCURVES TRADING PRIVATE LIMITED",
+            "qty": "1122287",
+            "watp": "663.96",
+            "date": "24-Dec-2026"
+          }
+        ]
       },
       "inst": {
         "status": "Unverified",
@@ -48415,7 +48240,24 @@
         "surgePct": 2.8,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": []
+        "bulkDeals": [
+          {
+            "type": "BLOCK",
+            "side": "BUY",
+            "client": "VALIANT CAPITAL MASTER FUND L P",
+            "qty": "91382",
+            "watp": "3414",
+            "date": "24-Dec-2026"
+          },
+          {
+            "type": "BLOCK",
+            "side": "SELL",
+            "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+            "qty": "91382",
+            "watp": "3414",
+            "date": "24-Dec-2026"
+          }
+        ]
       },
       "inst": {
         "status": "Unverified",
@@ -48851,7 +48693,40 @@
         "surgePct": -3.4,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": []
+        "bulkDeals": [
+          {
+            "type": "BULK",
+            "side": "BUY",
+            "client": "QE SECURITIES LLP",
+            "qty": "1883985",
+            "watp": "473.4",
+            "date": "24-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "BUY",
+            "client": "MICROCURVES TRADING PRIVATE LIMITED",
+            "qty": "2006322",
+            "watp": "473.85",
+            "date": "24-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "MICROCURVES TRADING PRIVATE LIMITED",
+            "qty": "2006322",
+            "watp": "474.11",
+            "date": "24-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "QE SECURITIES LLP",
+            "qty": "1893672",
+            "watp": "474.7",
+            "date": "24-Dec-2026"
+          }
+        ]
       },
       "inst": {
         "status": "Verified",
@@ -48960,56 +48835,7 @@
         "surgePct": -5.3,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": [
-          {
-            "type": "BULK",
-            "side": "BUY",
-            "client": "QE SECURITIES LLP",
-            "qty": "528059",
-            "watp": "1017.07",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "BUY",
-            "client": "MICROCURVES TRADING PRIVATE LIMITED",
-            "qty": "611334",
-            "watp": "1022.23",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "BUY",
-            "client": "JUMP TRADING FINANCIAL INDIA PRIVATE LIMITED",
-            "qty": "462543",
-            "watp": "1025.37",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "QE SECURITIES LLP",
-            "qty": "543652",
-            "watp": "1013.64",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "JUMP TRADING FINANCIAL INDIA PRIVATE LIMITED",
-            "qty": "462543",
-            "watp": "1020.19",
-            "date": "23-Dec-2026"
-          },
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "MICROCURVES TRADING PRIVATE LIMITED",
-            "qty": "611334",
-            "watp": "1022.77",
-            "date": "23-Dec-2026"
-          }
-        ]
+        "bulkDeals": []
       },
       "inst": {
         "status": "Unverified",
@@ -61752,7 +61578,24 @@
         "surgePct": -3.1,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": []
+        "bulkDeals": [
+          {
+            "type": "BULK",
+            "side": "BUY",
+            "client": "SBI MUTUAL FUND",
+            "qty": "6875261",
+            "watp": "572.6",
+            "date": "24-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "SBI MUTUAL FUND",
+            "qty": "6875256",
+            "watp": "572.6",
+            "date": "24-Dec-2026"
+          }
+        ]
       },
       "inst": {
         "status": "Verified",
@@ -71727,7 +71570,24 @@
         "surgePct": 3.3,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": []
+        "bulkDeals": [
+          {
+            "type": "BLOCK",
+            "side": "BUY",
+            "client": "VALIANT CAPITAL MASTER FUND L P",
+            "qty": "337692",
+            "watp": "1225.2",
+            "date": "24-Dec-2026"
+          },
+          {
+            "type": "BLOCK",
+            "side": "SELL",
+            "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+            "qty": "337692",
+            "watp": "1225.2",
+            "date": "24-Dec-2026"
+          }
+        ]
       },
       "inst": {
         "status": "Unverified",
@@ -83305,7 +83165,24 @@
         "surgePct": 4.3,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": []
+        "bulkDeals": [
+          {
+            "type": "BLOCK",
+            "side": "BUY",
+            "client": "VALIANT CAPITAL MASTER FUND L P",
+            "qty": "1273502",
+            "watp": "254.05",
+            "date": "24-Dec-2026"
+          },
+          {
+            "type": "BLOCK",
+            "side": "SELL",
+            "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+            "qty": "1273502",
+            "watp": "254.05",
+            "date": "24-Dec-2026"
+          }
+        ]
       },
       "inst": {
         "status": "Unverified",
@@ -90151,16 +90028,7 @@
         "surgePct": 2.9,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": [
-          {
-            "type": "BULK",
-            "side": "SELL",
-            "client": "SANTOSH INDUSTRIES LTD",
-            "qty": "2597625",
-            "watp": "225.76",
-            "date": "23-Dec-2026"
-          }
-        ]
+        "bulkDeals": []
       },
       "inst": {
         "status": "Unverified",
@@ -90902,7 +90770,24 @@
         "surgePct": -3.3,
         "days": 25,
         "asOf": "2026-12-24",
-        "bulkDeals": []
+        "bulkDeals": [
+          {
+            "type": "BULK",
+            "side": "BUY",
+            "client": "PELICAN PORTFOLIO SERVICES PRIVATE LIMITED",
+            "qty": "2901000",
+            "watp": "103.81",
+            "date": "24-Dec-2026"
+          },
+          {
+            "type": "BULK",
+            "side": "SELL",
+            "client": "MAHOGANY SINGAPORE COMPANY PTE. LIMITED",
+            "qty": "18114625",
+            "watp": "102.82",
+            "date": "24-Dec-2026"
+          }
+        ]
       },
       "inst": {
         "status": "Unverified",
