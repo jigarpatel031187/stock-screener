@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 25, 2026 (11:23 PM IST)",
+  "generated_at": "Dec 25, 2026 (11:29 PM IST)",
   "market_date": "2026-12-24",
   "market_weekday": 3,
   "telegram_dispatched_market_date": "2026-12-24",
@@ -14,7 +14,7 @@
       "bodies": [
         {
           "body": "Sun",
-          "lon": 249.72,
+          "lon": 249.724,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
@@ -25,7 +25,7 @@
         },
         {
           "body": "Mars",
-          "lon": 134.715,
+          "lon": 134.716,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
@@ -47,7 +47,7 @@
         },
         {
           "body": "Mercury",
-          "lon": 245.746,
+          "lon": 245.752,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
@@ -58,7 +58,7 @@
         },
         {
           "body": "Venus",
-          "lon": 203.168,
+          "lon": 203.171,
           "signIdx": 6,
           "sign": "Lib",
           "rashi": "Tula",
@@ -76,7 +76,7 @@
           "pos": "13\u00b054' Pis",
           "nak": "U.Bhadra",
           "motion": "Direct",
-          "spd": 0.0277
+          "spd": 0.0278
         },
         {
           "body": "Rahu",
