@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 25, 2026 (05:05 PM IST)",
+  "generated_at": "Dec 25, 2026 (11:23 PM IST)",
   "market_date": "2026-12-24",
   "market_weekday": 3,
   "telegram_dispatched_market_date": "2026-12-24",
@@ -14,95 +14,95 @@
       "bodies": [
         {
           "body": "Sun",
-          "lon": 249.453,
+          "lon": 249.72,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
-          "pos": "9\u00b027' Sag",
+          "pos": "9\u00b043' Sag",
           "nak": "Mula",
           "motion": "Direct",
           "spd": 1.0188
         },
         {
           "body": "Mars",
-          "lon": 134.668,
+          "lon": 134.715,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
-          "pos": "14\u00b040' Leo",
+          "pos": "14\u00b043' Leo",
           "nak": "P.Phalguni",
           "motion": "Direct",
-          "spd": 0.177
+          "spd": 0.1744
         },
         {
           "body": "Jupiter",
-          "lon": 122.533,
+          "lon": 122.522,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
-          "pos": "2\u00b032' Leo",
+          "pos": "2\u00b031' Leo",
           "nak": "Magha",
           "motion": "Retrograde",
-          "spd": -0.0422
+          "spd": -0.0431
         },
         {
           "body": "Mercury",
-          "lon": 245.333,
+          "lon": 245.746,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
-          "pos": "5\u00b020' Sag",
+          "pos": "5\u00b045' Sag",
           "nak": "Mula",
           "motion": "Direct",
-          "spd": 1.5757
+          "spd": 1.5767
         },
         {
           "body": "Venus",
-          "lon": 202.92,
+          "lon": 203.168,
           "signIdx": 6,
           "sign": "Lib",
           "rashi": "Tula",
-          "pos": "22\u00b055' Lib",
+          "pos": "23\u00b010' Lib",
           "nak": "Vishakha",
           "motion": "Direct",
-          "spd": 0.9495
+          "spd": 0.9519
         },
         {
           "body": "Saturn",
-          "lon": 343.9,
+          "lon": 343.907,
           "signIdx": 11,
           "sign": "Pis",
           "rashi": "Meena",
           "pos": "13\u00b054' Pis",
           "nak": "U.Bhadra",
           "motion": "Direct",
-          "spd": 0.0273
+          "spd": 0.0277
         },
         {
           "body": "Rahu",
-          "lon": 298.953,
+          "lon": 298.939,
           "signIdx": 9,
           "sign": "Cap",
           "rashi": "Makara",
-          "pos": "28\u00b057' Cap",
+          "pos": "28\u00b056' Cap",
           "nak": "Dhanishta",
           "motion": "Mean",
           "spd": -0.053
         },
         {
           "body": "Ketu",
-          "lon": 118.953,
+          "lon": 118.939,
           "signIdx": 3,
           "sign": "Can",
           "rashi": "Karka",
-          "pos": "28\u00b057' Can",
+          "pos": "28\u00b056' Can",
           "nak": "Ashlesha",
           "motion": "Mean",
           "spd": -0.053
         }
       ],
       "satDirectEst": null,
-      "regimeNote": "Jupiter (2\u00b032' Leo) & Mars (14\u00b040' Leo) energize BSE fiery growth trines while Mercury (5\u00b020' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (13\u00b054' Pis, Direct) & Rahu in Makara (28\u00b057' Cap) enforce quality Stage-2 selectivity."
+      "regimeNote": "Jupiter (2\u00b031' Leo) & Mars (14\u00b043' Leo) energize BSE fiery growth trines while Mercury (5\u00b045' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (13\u00b054' Pis, Direct) & Rahu in Makara (28\u00b056' Cap) enforce quality Stage-2 selectivity."
     },
     "seg3": {
       "asOfDate": "2026-12-25",
@@ -115,7 +115,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (5\u00b020' Sag) & Venus (22\u00b055' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (5\u00b045' Sag) & Venus (23\u00b010' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         {
           "key": "Vina",
@@ -124,7 +124,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Jupiter (2\u00b032' Leo, 5H Trine Mesha) & Saturn (13\u00b054' Pis, 11H Gains from Rohini) \u2192 Financials, PSU Banks, CapGoods, Pharma."
+          "note": "Active: Jupiter (2\u00b031' Leo, 5H Trine Mesha) & Saturn (13\u00b054' Pis, 11H Gains from Rohini) \u2192 Financials, PSU Banks, CapGoods, Pharma."
         },
         {
           "key": "Jigar",
@@ -153,7 +153,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (5\u00b020' Sag) & Venus (22\u00b055' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (5\u00b045' Sag) & Venus (23\u00b010' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         "Vina": {
           "key": "Vina",
@@ -162,7 +162,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Jupiter (2\u00b032' Leo, 5H Trine Mesha) & Saturn (13\u00b054' Pis, 11H Gains from Rohini) \u2192 Financials, PSU Banks, CapGoods, Pharma."
+          "note": "Active: Jupiter (2\u00b031' Leo, 5H Trine Mesha) & Saturn (13\u00b054' Pis, 11H Gains from Rohini) \u2192 Financials, PSU Banks, CapGoods, Pharma."
         },
         "Jigar": {
           "key": "Jigar",
