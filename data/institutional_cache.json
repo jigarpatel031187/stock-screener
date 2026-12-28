@@ -5783,5 +5783,44 @@
     "diiQoq": -0.64,
     "mfQoq": -1.27,
     "fetched_at": "2026-12-24"
+  },
+  "TATACAP": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 85.41,
+    "fiiPct": 5.06,
+    "diiPct": 3.88,
+    "mfPct": 1.96,
+    "fiiQoq": -0.12,
+    "diiQoq": 0.32,
+    "mfQoq": 0.14,
+    "fetched_at": "2026-12-28"
+  },
+  "CUMMINSIND": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 51.0,
+    "fiiPct": 19.48,
+    "diiPct": 20.82,
+    "mfPct": 14.33,
+    "fiiQoq": -1.71,
+    "diiQoq": 1.66,
+    "mfQoq": 1.78,
+    "fetched_at": "2026-12-28"
+  },
+  "CMSINFO": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": null,
+    "fiiPct": 19.79,
+    "diiPct": 35.26,
+    "mfPct": 28.71,
+    "fiiQoq": -2.91,
+    "diiQoq": -0.74,
+    "mfQoq": -1.3,
+    "fetched_at": "2026-12-28"
   }
 }
