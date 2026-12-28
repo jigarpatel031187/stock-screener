@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 29, 2026 (03:07 AM IST)",
+  "generated_at": "Dec 29, 2026 (03:13 AM IST)",
   "market_date": "2026-12-24",
   "market_weekday": 3,
   "benchmark_name": "NIFTY 500",
@@ -45,7 +45,7 @@
       "regime": "DII_ABSORBING_FII",
       "regimeLabel": "DII Absorbing FII"
     },
-    "date_label": "Dec 29, 2026 (03:07 AM IST)"
+    "date_label": "Dec 29, 2026 (03:13 AM IST)"
   },
   "universe_nodes": [
     {
