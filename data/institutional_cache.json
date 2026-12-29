@@ -5822,5 +5822,57 @@
     "diiQoq": -0.74,
     "mfQoq": -1.3,
     "fetched_at": "2026-12-28"
+  },
+  "DATAPATTNS": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 42.41,
+    "fiiPct": 11.34,
+    "diiPct": 13.01,
+    "mfPct": 10.84,
+    "fiiQoq": -1.16,
+    "diiQoq": 1.03,
+    "mfQoq": 0.99,
+    "fetched_at": "2026-12-29"
+  },
+  "BAJAJ-AUTO": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 55.95,
+    "fiiPct": 8.87,
+    "diiPct": 13.31,
+    "mfPct": 5.89,
+    "fiiQoq": -0.14,
+    "diiQoq": -0.23,
+    "mfQoq": -0.12,
+    "fetched_at": "2026-12-29"
+  },
+  "GRWRHITECH": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 60.72,
+    "fiiPct": 4.6,
+    "diiPct": 7.27,
+    "mfPct": 4.63,
+    "fiiQoq": 0.38,
+    "diiQoq": 0.92,
+    "mfQoq": -0.32,
+    "fetched_at": "2026-12-29"
+  },
+  "SFL": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 65.39,
+    "fiiPct": 3.85,
+    "diiPct": 17.74,
+    "mfPct": 15.18,
+    "fiiQoq": -0.32,
+    "diiQoq": -0.78,
+    "mfQoq": -0.65,
+    "fetched_at": "2026-12-29"
   }
 }
