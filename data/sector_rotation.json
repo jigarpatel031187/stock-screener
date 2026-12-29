@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 30, 2026 (12:28 AM IST)",
+  "generated_at": "Dec 30, 2026 (12:45 AM IST)",
   "market_date": "2026-12-28",
   "market_weekday": 0,
   "benchmark_name": "NIFTY 500",
@@ -45,7 +45,7 @@
       "regime": "DUAL_INST_BUYING",
       "regimeLabel": "FII + DII Buying"
     },
-    "date_label": "Dec 30, 2026 (12:28 AM IST)"
+    "date_label": "Dec 30, 2026 (12:45 AM IST)"
   },
   "universe_nodes": [
     {
@@ -45091,7 +45091,7 @@
         "w1": 2.69,
         "m1": -0.77,
         "m3": 16.11,
-        "y1": 43.14,
+        "y1": 43.15,
         "alpha3m": 7.82,
         "atr14": 29.6,
         "dma20": 775.5,
@@ -64042,7 +64042,7 @@
       "w1": 2.69,
       "m1": -0.77,
       "m3": 16.11,
-      "y1": 43.14,
+      "y1": 43.15,
       "alpha3m": 7.82,
       "atr14": 29.6,
       "dma20": 775.5,

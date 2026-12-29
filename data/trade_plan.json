@@ -1,5 +1,5 @@
 {
-  "generated_at": "Dec 30, 2026 (12:28 AM IST)",
+  "generated_at": "Dec 30, 2026 (12:45 AM IST)",
   "market_date": "2026-12-29",
   "market_weekday": 1,
   "telegram_dispatched_market_date": "2026-12-29",
@@ -14,7 +14,7 @@
       "bodies": [
         {
           "body": "Sun",
-          "lon": 253.842,
+          "lon": 253.854,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
@@ -25,51 +25,51 @@
         },
         {
           "body": "Mars",
-          "lon": 135.358,
+          "lon": 135.359,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
-          "pos": "15\u00b021' Leo",
+          "pos": "15\u00b022' Leo",
           "nak": "P.Phalguni",
           "motion": "Direct",
-          "spd": 0.1325
+          "spd": 0.1324
         },
         {
           "body": "Jupiter",
-          "lon": 122.329,
+          "lon": 122.328,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
           "pos": "2\u00b020' Leo",
           "nak": "Magha",
           "motion": "Retrograde",
-          "spd": -0.0557
+          "spd": -0.0558
         },
         {
           "body": "Mercury",
-          "lon": 252.151,
+          "lon": 252.169,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
-          "pos": "12\u00b009' Sag",
+          "pos": "12\u00b010' Sag",
           "nak": "Mula",
           "motion": "Direct",
           "spd": 1.5948
         },
         {
           "body": "Venus",
-          "lon": 207.073,
+          "lon": 207.084,
           "signIdx": 6,
           "sign": "Lib",
           "rashi": "Tula",
-          "pos": "27\u00b004' Lib",
+          "pos": "27\u00b005' Lib",
           "nak": "Vishakha",
           "motion": "Direct",
-          "spd": 0.9864
+          "spd": 0.9865
         },
         {
           "body": "Saturn",
-          "lon": 344.03,
+          "lon": 344.031,
           "signIdx": 11,
           "sign": "Pis",
           "rashi": "Meena",
@@ -80,7 +80,7 @@
         },
         {
           "body": "Rahu",
-          "lon": 298.725,
+          "lon": 298.724,
           "signIdx": 9,
           "sign": "Cap",
           "rashi": "Makara",
@@ -91,7 +91,7 @@
         },
         {
           "body": "Ketu",
-          "lon": 118.725,
+          "lon": 118.724,
           "signIdx": 3,
           "sign": "Can",
           "rashi": "Karka",
@@ -102,7 +102,7 @@
         }
       ],
       "satDirectEst": null,
-      "regimeNote": "Jupiter (2\u00b020' Leo) & Mars (15\u00b021' Leo) energize BSE fiery growth trines while Mercury (12\u00b009' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (14\u00b002' Pis, Direct) & Rahu in Makara (28\u00b043' Cap) enforce quality Stage-2 selectivity."
+      "regimeNote": "Jupiter (2\u00b020' Leo) & Mars (15\u00b022' Leo) energize BSE fiery growth trines while Mercury (12\u00b010' Sag, Mula) drives NIFTY rotational flow. Saturn in Meena (14\u00b002' Pis, Direct) & Rahu in Makara (28\u00b043' Cap) enforce quality Stage-2 selectivity."
     },
     "seg3": {
       "asOfDate": "2026-12-30",
@@ -115,7 +115,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (12\u00b009' Sag) & Venus (27\u00b004' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (12\u00b010' Sag) & Venus (27\u00b005' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         {
           "key": "Vina",
@@ -153,7 +153,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (12\u00b009' Sag) & Venus (27\u00b004' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (12\u00b010' Sag) & Venus (27\u00b005' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         "Vina": {
           "key": "Vina",
@@ -25901,7 +25901,7 @@
       "w1": 2.69,
       "m1": -0.77,
       "m3": 16.11,
-      "y1": 43.14,
+      "y1": 43.15,
       "sectorTier": "PHASE_1",
       "sectorScore": 38,
       "sectorRsRatio": 94.84,
