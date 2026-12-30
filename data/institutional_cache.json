@@ -5874,5 +5874,70 @@
     "diiQoq": -0.78,
     "mfQoq": -0.65,
     "fetched_at": "2026-12-29"
+  },
+  "POLYMED": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 62.42,
+    "fiiPct": 5.35,
+    "diiPct": 15.9,
+    "mfPct": 9.77,
+    "fiiQoq": -0.22,
+    "diiQoq": -0.18,
+    "mfQoq": 0.16,
+    "fetched_at": "2026-12-30"
+  },
+  "BAJAJHLDNG": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 51.46,
+    "fiiPct": 9.57,
+    "diiPct": 8.43,
+    "mfPct": 7.55,
+    "fiiQoq": 0.11,
+    "diiQoq": 0.16,
+    "mfQoq": 0.35,
+    "fetched_at": "2026-12-30"
+  },
+  "FEDERALBNK": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": null,
+    "fiiPct": 28.55,
+    "diiPct": 49.28,
+    "mfPct": 37.69,
+    "fiiQoq": 0.84,
+    "diiQoq": 0.0,
+    "mfQoq": 0.0,
+    "fetched_at": "2026-12-30"
+  },
+  "ENDURANCE": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 75.0,
+    "fiiPct": 12.07,
+    "diiPct": 10.48,
+    "mfPct": 6.79,
+    "fiiQoq": -0.63,
+    "diiQoq": 0.42,
+    "mfQoq": 0.64,
+    "fetched_at": "2026-12-30"
+  },
+  "DALBHARAT": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 55.84,
+    "fiiPct": 7.42,
+    "diiPct": 18.91,
+    "mfPct": 15.59,
+    "fiiQoq": 0.61,
+    "diiQoq": -1.03,
+    "mfQoq": -1.03,
+    "fetched_at": "2026-12-30"
   }
 }
