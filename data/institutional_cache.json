@@ -5939,5 +5939,44 @@
     "diiQoq": -1.03,
     "mfQoq": -1.03,
     "fetched_at": "2026-12-30"
+  },
+  "ASTERDM": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "13-JUL-2026",
+    "promoterPct": 53.79,
+    "fiiPct": 12.26,
+    "diiPct": 21.67,
+    "mfPct": 20.76,
+    "fiiQoq": 1.95,
+    "diiQoq": 5.19,
+    "mfQoq": 4.83,
+    "fetched_at": "2026-12-31"
+  },
+  "OMNI": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 74.19,
+    "fiiPct": 3.72,
+    "diiPct": 11.18,
+    "mfPct": 10.24,
+    "fiiQoq": -0.59,
+    "diiQoq": 0.37,
+    "mfQoq": 0.05,
+    "fetched_at": "2026-12-31"
+  },
+  "PNBHOUSING": {
+    "shpStatus": "Verified",
+    "quarterDate": "30-SEP-2026",
+    "prevQuarterDate": "30-JUN-2026",
+    "promoterPct": 28.01,
+    "fiiPct": 14.19,
+    "diiPct": 49.29,
+    "mfPct": 36.46,
+    "fiiQoq": -2.62,
+    "diiQoq": 3.58,
+    "mfQoq": 2.84,
+    "fetched_at": "2026-12-31"
   }
 }
