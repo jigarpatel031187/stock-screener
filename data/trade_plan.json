@@ -1,5 +1,5 @@
 {
-  "generated_at": "Jan 01, 2027 (12:25 AM IST)",
+  "generated_at": "Jan 01, 2027 (12:36 AM IST)",
   "market_date": "2026-12-31",
   "market_weekday": 3,
   "telegram_dispatched_market_date": "2026-12-31",
@@ -14,7 +14,7 @@
       "bodies": [
         {
           "body": "Sun",
-          "lon": 255.878,
+          "lon": 255.886,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
@@ -25,14 +25,14 @@
         },
         {
           "body": "Mars",
-          "lon": 135.612,
+          "lon": 135.613,
           "signIdx": 4,
           "sign": "Leo",
           "rashi": "Simha",
           "pos": "15\u00b037' Leo",
           "nak": "P.Phalguni",
           "motion": "Direct",
-          "spd": 0.1107
+          "spd": 0.1106
         },
         {
           "body": "Jupiter",
@@ -47,7 +47,7 @@
         },
         {
           "body": "Mercury",
-          "lon": 255.342,
+          "lon": 255.354,
           "signIdx": 8,
           "sign": "Sag",
           "rashi": "Dhanu",
@@ -58,14 +58,14 @@
         },
         {
           "body": "Venus",
-          "lon": 209.051,
+          "lon": 209.059,
           "signIdx": 6,
           "sign": "Lib",
           "rashi": "Tula",
-          "pos": "29\u00b003' Lib",
+          "pos": "29\u00b004' Lib",
           "nak": "Vishakha",
           "motion": "Direct",
-          "spd": 1.0016
+          "spd": 1.0017
         },
         {
           "body": "Saturn",
@@ -76,11 +76,11 @@
           "pos": "14\u00b006' Pis",
           "nak": "U.Bhadra",
           "motion": "Direct",
-          "spd": 0.0383
+          "spd": 0.0384
         },
         {
           "body": "Rahu",
-          "lon": 298.619,
+          "lon": 298.618,
           "signIdx": 9,
           "sign": "Cap",
           "rashi": "Makara",
@@ -91,7 +91,7 @@
         },
         {
           "body": "Ketu",
-          "lon": 118.619,
+          "lon": 118.618,
           "signIdx": 3,
           "sign": "Can",
           "rashi": "Karka",
@@ -115,7 +115,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (15\u00b021' Sag) & Venus (29\u00b003' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (15\u00b021' Sag) & Venus (29\u00b004' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         {
           "key": "Vina",
@@ -153,7 +153,7 @@
           "status": "pass",
           "badge": "SEG-3 PASS",
           "pill": "pill-emerald",
-          "note": "Active: Mercury (15\u00b021' Sag) & Venus (29\u00b003' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
+          "note": "Active: Mercury (15\u00b021' Sag) & Venus (29\u00b004' Lib) \u00b7 Jupiter (Simha) 7H aspect on Lagna \u2192 Capital Markets, IT, Telecom, Auto."
         },
         "Vina": {
           "key": "Vina",
