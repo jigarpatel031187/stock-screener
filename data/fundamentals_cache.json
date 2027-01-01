@@ -5568,16 +5568,16 @@
     "ticker": "YESBANK",
     "roePct": 8.2,
     "deRatio": null,
-    "peRatio": 10.63,
-    "pbRatio": 1.07,
-    "pegRatio": 0.2,
+    "peRatio": 12.1,
+    "pbRatio": 1.22,
+    "pegRatio": 0.25,
     "earningsGrowthPct": 61.9,
     "isBfsi": true,
-    "mcapCr": 57982.0,
+    "mcapCr": 66238.2,
     "qualifiesCore": false,
     "fundReason": "ROE 8.2% < 12.0%",
     "fundSchema": 2,
-    "fetched_at": "2026-12-22"
+    "fetched_at": "2027-01-01"
   },
   "SUPRIYA": {
     "ticker": "SUPRIYA",
@@ -11053,5 +11053,20 @@
     "fundReason": "ROE 15.2% | D/E 0.7 | P/E 48.86 | PEG 1.76",
     "fundSchema": 2,
     "fetched_at": "2026-12-31"
+  },
+  "SEDEMAC": {
+    "ticker": "SEDEMAC",
+    "roePct": 24.7,
+    "deRatio": 0.67,
+    "peRatio": 67.59,
+    "pbRatio": 31.2,
+    "pegRatio": 1.02,
+    "earningsGrowthPct": 27.3,
+    "isBfsi": false,
+    "mcapCr": 16308.8,
+    "qualifiesCore": false,
+    "fundReason": "D/E 0.67 > 0.6 (Consumer)",
+    "fundSchema": 2,
+    "fetched_at": "2027-01-01"
   }
 }
