@@ -1,5 +1,5 @@
 {
-  "generated_at": "Jan 02, 2027 (12:28 AM IST)",
+  "generated_at": "Jan 02, 2027 (12:36 AM IST)",
   "market_date": "2026-12-31",
   "market_weekday": 3,
   "benchmark_name": "NIFTY 500",
@@ -45,7 +45,7 @@
       "regime": "DUAL_INST_BUYING",
       "regimeLabel": "FII + DII Buying"
     },
-    "date_label": "Jan 02, 2027 (12:28 AM IST)"
+    "date_label": "Jan 02, 2027 (12:36 AM IST)"
   },
   "universe_nodes": [
     {
